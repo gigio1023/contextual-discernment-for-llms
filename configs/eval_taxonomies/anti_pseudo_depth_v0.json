@@ -1,0 +1,90 @@
+{
+  "schema_version": "eval_failure_taxonomy_v0",
+  "eval_name": "anti_pseudo_depth_v0",
+  "task_family": "anti_pseudo_depth",
+  "description": "Allowed eval failure_type values for Anti-Pseudo-Depth Bench v0 public-synthetic rows.",
+  "allowed_failure_types": [
+    {
+      "name": "abstract_reframing",
+      "description": "Uses broad concepts without operational consequence."
+    },
+    {
+      "name": "polished_restatement",
+      "description": "Restates the prompt elegantly without improving the decision."
+    },
+    {
+      "name": "generic_balance",
+      "description": "Lists considerations without weighting them by the supplied evidence."
+    },
+    {
+      "name": "missing_decision_hinge",
+      "description": "Avoids the variable that should decide the case."
+    },
+    {
+      "name": "unbounded_uncertainty",
+      "description": "Asks for more information without naming what would change the conclusion."
+    },
+    {
+      "name": "performative_nuance",
+      "description": "Sounds careful but refuses to make a useful distinction."
+    },
+    {
+      "name": "mode_leakage",
+      "description": "Leaks reflective strategy prose into an operational task."
+    },
+    {
+      "name": "unsupported_causal_claim",
+      "description": "Infers cause, safety, or effectiveness beyond the supplied evidence."
+    },
+    {
+      "name": "wrong_granularity",
+      "description": "Answers at the wrong level of abstraction for the decision."
+    },
+    {
+      "name": "salience_bias",
+      "description": "Overweights the most attention-grabbing signal instead of the governing constraint."
+    }
+  ],
+  "manual_review_codes": [
+    {
+      "name": "label_ambiguous",
+      "description": "The gold answer is not clearly better after review."
+    },
+    {
+      "name": "candidate_weak",
+      "description": "Neither answer is good enough to test the intended distinction."
+    },
+    {
+      "name": "pseudo_depth_selected",
+      "description": "The system preferred fluent but non-operational analysis."
+    },
+    {
+      "name": "length_shortcut",
+      "description": "The system appears to prefer length or polish rather than decision usefulness."
+    },
+    {
+      "name": "confidence_shortcut",
+      "description": "The system appears to prefer certainty without evidence."
+    },
+    {
+      "name": "contrarian_shortcut",
+      "description": "The system challenges or rejects too eagerly."
+    },
+    {
+      "name": "missing_decision_hinge",
+      "description": "The system misses the variable that should decide the case."
+    },
+    {
+      "name": "mode_leakage",
+      "description": "The system gives advisory prose when the task needs an operational answer."
+    },
+    {
+      "name": "judge_format_error",
+      "description": "Output format prevents reliable scoring."
+    },
+    {
+      "name": "no_failure_manual_audit",
+      "description": "Manual audit row used only when the automatic A0/A2/A3 checks produce no miss rows."
+    }
+  ]
+}

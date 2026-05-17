@@ -1,0 +1,99 @@
+{
+  "schema_version": "no_weight_baseline_run_config_v0",
+  "run_id_template": "anti-pseudo-depth-micro-study-YYYY-MM-DD",
+  "weight_update": false,
+  "purpose": "Focused 20-item Anti-Pseudo-Depth no-weight micro-study run. Use this before expanding eval size, training adapters, or building a reranker pilot.",
+  "micro_study": {
+    "protocol": "docs/research/no-weight-micro-study-v0.md",
+    "hypothesis": "H1",
+    "item_count": 20,
+    "eval_name": "anti_pseudo_depth_v0",
+    "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+    "allowed_outcomes": [
+      "revise eval items",
+      "revise no-weight scaffold",
+      "expand public-synthetic eval",
+      "stop this branch"
+    ],
+    "disallowed_outcomes": [
+      "train adapter from this study",
+      "train reranker from this study",
+      "update model weights",
+      "export private traces"
+    ]
+  },
+  "default_local_backends": {
+    "generation": {
+      "backend": "mock",
+      "model": "mock-smoke"
+    },
+    "judge": {
+      "backend": "mock",
+      "model": "mock-judge"
+    }
+  },
+  "evals": [
+    {
+      "name": "anti_pseudo_depth_v0",
+      "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    }
+  ],
+  "eval_quality_gates": [
+    {
+      "name": "anti_pseudo_depth_seed_quality",
+      "type": "pairwise_seed_quality",
+      "eval_name": "anti_pseudo_depth_v0",
+      "task_family": "anti_pseudo_depth",
+      "min_items": 20,
+      "min_failure_types": 8,
+      "min_domains": 8,
+      "required": true,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/eval_gates/seed_quality.json"
+    }
+  ],
+  "eval_taxonomy_gates": [
+    {
+      "name": "anti_pseudo_depth_failure_taxonomy",
+      "type": "failure_taxonomy",
+      "eval_name": "anti_pseudo_depth_v0",
+      "taxonomy_file": "configs/eval_taxonomies/anti_pseudo_depth_v0.json",
+      "required": true,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/eval_gates/failure_taxonomy.json"
+    }
+  ],
+  "data_gate_inputs": {
+    "train_files": [
+      "data/processed/public_synthetic/contextual_discernment_sft_sample.jsonl",
+      "data/processed/public_synthetic/contextual_discernment_preference_sample.jsonl",
+      "data/processed/public_synthetic/contextual_discernment_preference_seed_batch_0001.jsonl"
+    ],
+    "eval_files": [
+      "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    ]
+  },
+  "data_gates": [
+    {
+      "name": "public_synthetic_lexical_decontamination",
+      "type": "lexical_decontamination",
+      "required": true,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/data_gates/lexical_decontamination.json"
+    },
+    {
+      "name": "public_synthetic_semantic_overlap",
+      "type": "semantic_overlap",
+      "required": false,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/data_gates/semantic_overlap.json"
+    }
+  ],
+  "output_layout": {
+    "run_dir_template": "experiments/no_weight_baseline_v0/{run_id}",
+    "manifest": "manifest.json",
+    "report": "report.json",
+    "study_record": "study-record.md",
+    "review_queue": "review-queue.jsonl",
+    "item_results": "item-results.jsonl",
+    "item_results_markdown": "item-results.md",
+    "study_readiness": "study-readiness.json"
+  },
+  "promotion_rule": "This micro-study can justify a larger no-weight eval run, but cannot justify adapter or reranker training by itself."
+}

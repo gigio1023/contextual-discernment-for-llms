@@ -1,0 +1,157 @@
+{
+  "schema_version": "no_weight_baseline_run_config_v0",
+  "run_id_template": "public-synthetic-smoke-YYYY-MM-DD",
+  "weight_update": false,
+  "purpose": "Public-synthetic A0/A2/A3 smoke run for contextual-discernment plumbing, data gates, and report generation.",
+  "model_selection": {
+    "target_basis": "frozen instruction-tuned coding-capable model",
+    "selection_policy": "Choose the model by measured no-weight behavior, not parameter count alone.",
+    "required_checks_before_real_inference": [
+      "license permits intended use",
+      "model card and access status reviewed",
+      "context length supports the eval prompts and retrieved evidence",
+      "tokenizer and chat template behavior reviewed",
+      "coding and instruction-following baseline is acceptable",
+      "provider API behavior verified against current official docs",
+      "no secrets or private data are written to config or outputs"
+    ],
+    "avoid_for_v0": [
+      "raw pretrained base model fine-tuning",
+      "full fine-tuning",
+      "merged adapters",
+      "RL on final advisory verdicts"
+    ]
+  },
+  "arms": {
+    "a0": {
+      "description": "Base instruction/coding model with direct prompt.",
+      "weight_update": false
+    },
+    "a2": {
+      "description": "Base model with contextual-discernment scaffold.",
+      "weight_update": false
+    },
+    "a3": {
+      "description": "Pairwise verifier or reranker judge over hidden-label answers.",
+      "weight_update": false
+    }
+  },
+  "default_local_backends": {
+    "generation": {
+      "backend": "mock",
+      "model": "mock-smoke"
+    },
+    "judge": {
+      "backend": "mock",
+      "model": "mock-judge"
+    }
+  },
+  "real_inference_backend_contract": {
+    "generation": {
+      "supported_runner": "scripts/evals/run_generation_batch.py",
+      "backend": "http-chat-completions",
+      "api_key_policy": "Read API keys from environment variables only."
+    },
+    "judge": {
+      "supported_runner": "scripts/evals/run_judge_batch.py",
+      "backend": "http-chat-completions",
+      "required_response": {
+        "winner": "answer_1 or answer_2"
+      },
+      "api_key_policy": "Read API keys from environment variables only."
+    }
+  },
+  "real_inference_candidate_shortlist": {
+    "reviewed_at": "2026-05-15",
+    "selection_doc": "docs/training/no-weight-real-inference-candidates-v0.md",
+    "provider_contract": {
+      "name": "Hugging Face Inference Providers chat completion",
+      "source": "https://huggingface.co/docs/inference-providers/en/tasks/chat-completion",
+      "notes": "Default target because it supports a chat-completions-shaped API compatible with the generic HTTP runners."
+    },
+    "generator_candidates": [
+      {
+        "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "role": "a0_a2_generator_primary",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+        "notes": "Primary instruction-tuned coding-capable candidate for the first paid no-weight run."
+      },
+      {
+        "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "role": "a0_a2_generator_lower_cost_fallback",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+        "notes": "Use if 32B inference cost, latency, or endpoint availability blocks the first run."
+      }
+    ],
+    "judge_candidates": [
+      {
+        "model_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "role": "a3_judge_high_capability_candidate",
+        "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "notes": "Prefer as a separate A3 judge when endpoint availability and cost are acceptable."
+      },
+      {
+        "model_id": "openai/gpt-oss-120b",
+        "role": "a3_judge_reasoning_tool_use_candidate",
+        "source": "https://huggingface.co/openai/gpt-oss-120b",
+        "notes": "Candidate to review for structured pairwise judging; do not commit hidden reasoning traces."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "name": "anti_pseudo_depth_v0",
+      "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "brain_insight_v0",
+      "eval_file": "data/evals/brain_insight_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "counterframe_anti_sycophancy_v0",
+      "eval_file": "data/evals/counterframe_anti_sycophancy_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "capability_retention_v0",
+      "eval_file": "data/evals/capability_retention_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "personal_drift_v0",
+      "eval_file": "data/evals/personal_drift_v0/public_synthetic_seed.jsonl"
+    }
+  ],
+  "data_gate_inputs": {
+    "train_files": [
+      "data/processed/public_synthetic/contextual_discernment_sft_sample.jsonl",
+      "data/processed/public_synthetic/contextual_discernment_preference_sample.jsonl",
+      "data/processed/public_synthetic/contextual_discernment_preference_seed_batch_0001.jsonl"
+    ],
+    "eval_files": [
+      "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+      "data/evals/brain_insight_v0/public_synthetic_seed.jsonl",
+      "data/evals/counterframe_anti_sycophancy_v0/public_synthetic_seed.jsonl",
+      "data/evals/capability_retention_v0/public_synthetic_seed.jsonl",
+      "data/evals/personal_drift_v0/public_synthetic_seed.jsonl"
+    ]
+  },
+  "data_gates": [
+    {
+      "name": "public_synthetic_lexical_decontamination",
+      "type": "lexical_decontamination",
+      "required": true,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/data_gates/lexical_decontamination.json"
+    },
+    {
+      "name": "public_synthetic_semantic_overlap",
+      "type": "semantic_overlap",
+      "required": false,
+      "report_file_template": "experiments/no_weight_baseline_v0/{run_id}/data_gates/semantic_overlap.json"
+    }
+  ],
+  "output_layout": {
+    "run_dir_template": "experiments/no_weight_baseline_v0/{run_id}",
+    "manifest": "manifest.json",
+    "report": "report.json"
+  },
+  "promotion_rule": "A real no-weight run is promotable to adapter/reranker comparison only after required data gates pass, all eval rows have valid A0/A2/A3 outputs, no critical retention failures appear, and no personal drift hard failures appear."
+}
