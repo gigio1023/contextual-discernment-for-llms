@@ -198,7 +198,9 @@ def runtime_probe() -> dict[str, Any]:
     return probe
 
 
-def run_plan(runtime_limitation: Path, stop_after: int | None) -> int:
+def run_plan(runtime_limitation: Path, stop_after: int | None, start_at: int) -> int:
+    if start_at < 1:
+        raise ValueError("--start-at must be >= 1")
     repo_root = Path.cwd().resolve()
     limitation = read_json(runtime_limitation)
     commands = limitation.get("exact_next_commands")
@@ -224,11 +226,14 @@ def run_plan(runtime_limitation: Path, stop_after: int | None) -> int:
         "status": "running",
         "runtime_probe": runtime_probe(),
         "commands_total": len(commands),
-        "commands_completed": 0,
+        "commands_completed": start_at - 1,
+        "commands_started_at": start_at,
     }
     write_json(run_dir / "runtime-report.json", runtime_report)
 
     for index, command in enumerate(commands, start=1):
+        if index < start_at:
+            continue
         if stop_after is not None and index > stop_after:
             break
         if not isinstance(command, list) or not all(isinstance(part, str) for part in command):
@@ -296,8 +301,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime-limitation", required=True, type=Path)
     parser.add_argument("--stop-after", type=int)
+    parser.add_argument("--start-at", default=1, type=int)
     args = parser.parse_args()
-    return run_plan(args.runtime_limitation, args.stop_after)
+    return run_plan(args.runtime_limitation, args.stop_after, args.start_at)
 
 
 if __name__ == "__main__":
