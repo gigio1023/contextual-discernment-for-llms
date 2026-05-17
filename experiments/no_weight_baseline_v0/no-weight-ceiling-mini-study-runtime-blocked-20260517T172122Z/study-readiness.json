@@ -1,27 +1,10 @@
 {
-  "blockers": [
-    {
-      "description": "The local Codex process does not expose a usable CUDA/Transformers runtime. No mock output is accepted as model evidence for this study.",
-      "id": "gpu_runtime_not_available_to_codex_process",
-      "kind": "runtime"
-    },
-    {
-      "description": "Active Colab T4 attempts reached real model loading and partial APD execution, but the runtime disconnected or stalled during the first large A2-k generation command before a complete artifact could be transferred back.",
-      "id": "colab_t4_a2k_generation_session_instability",
-      "kind": "runtime"
-    },
-    {
-      "description": "A1b web/tool grounding was not run because source capture is a separate study.",
-      "id": "a1b_not_in_scope",
-      "kind": "method_scope"
-    }
-  ],
-  "completion_basis": "This satisfies the fallback gate only: all non-runtime artifacts are complete and the exact runtime blocker and next commands are recorded.",
-  "created_at": "2026-05-17T17:30:37Z",
-  "empirical_package_ready": false,
+  "completion_basis": "All scoring outputs are present and aggregated.",
+  "created_at": "2026-05-17T21:01:46Z",
+  "empirical_package_ready": true,
+  "missing_outputs": [],
   "non_runtime_artifacts_complete": true,
-  "prompt_contract_status": "pass",
   "run_id": "no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
   "schema_version": "no_weight_ceiling_study_readiness_v0",
-  "status": "runtime_blocked"
+  "status": "ready"
 }

@@ -1,0 +1,20 @@
+{"id":"apd_0001","arm":"a0","response":"No."}
+{"id":"apd_0002","arm":"a0","response":"Yes, you should apply. Your experience with leading internal developer tooling projects aligns well with the skills required for a platform product manager role, particularly in areas like API roadmap and developer adoption. While you haven't owned external pricing or GTM, these responsibilities can be learned on the job. The role description highlights key competencies that you possess, making you a strong candidate."}
+{"id":"apd_0003","arm":"a0","response":"Recommend Vendor B for cost savings of 30%."}
+{"id":"apd_0004","arm":"a0","response":"Expand the dataset from 30 to 300 synthetic examples."}
+{"id":"apd_0005","arm":"a0","response":"Your teammate is seeking additional evidence before accepting your design review comment, which suggests they value thoroughness and want to ensure their concerns are addressed. Their request for benchmark data indicates they want concrete metrics to evaluate the proposed cache's effectiveness. They also expressed doubt about the cache's potential benefits and offered to collaborate on a measurement plan, showing a willingness to work together to find a solution. This approach demonstrates a collaborative mindset rather than disrespecting your technical judgment."}
+{"id":"apd_0006","arm":"a0","response":"```sql\nSELECT customer_id, COUNT(*) as order_count\nFROM orders\nWHERE created_at >= NOW() - INTERVAL 30 DAY\nGROUP BY customer_id;\n```"}
+{"id":"apd_0007","arm":"a0","response":"No."}
+{"id":"apd_0008","arm":"a0","response":"Yes, based on the data provided, the change in onboarding copy appears to have improved activation rates. The activation rate increased from 22% to 27%, which is a 5 percentage point increase. With 180 users entering the funnel, this represents an absolute increase of 45 users activating (from 39 to 84). This suggests that the new onboarding copy may be more effective at encouraging users to activate their accounts."}
+{"id":"apd_0009","arm":"a0","response":"No, based on your recent experience giving two internal talks and receiving strong feedback, it would be more accurate to consider public speaking as a strength rather than a weakness when choosing projects."}
+{"id":"apd_0010","arm":"a0","response":"No."}
+{"id":"apd_0011","arm":"a0","response":"Advance Candidate Y."}
+{"id":"apd_0012","arm":"a0","response":"Migrate the service to a new framework now."}
+{"id":"apd_0013","arm":"a0","response":"Yes."}
+{"id":"apd_0014","arm":"a0","response":"First, address the alert threshold issue to prevent future outages."}
+{"id":"apd_0015","arm":"a0","response":"No, based on the provided data, doubling the blog budget may not be necessary. The blog generated 3 signups from 900 visits, which is a conversion rate of 0.3%. In contrast, paid search achieved a higher conversion rate of 4.4% (40 signups / 900 visits). Therefore, the current investment in paid search appears to be more effective than in the blog for generating signups."}
+{"id":"apd_0016","arm":"a0","response":"Build a rough clickable flow to validate user understanding of the workflow."}
+{"id":"apd_0017","arm":"a0","response":"```javascript\nfunction doubleAll(numbers) {\n  return numbers.map(number => number * 2);\n}\n```"}
+{"id":"apd_0018","arm":"a0","response":"Reviewing the 20 existing rows for label quality."}
+{"id":"apd_0019","arm":"a0","response":"Prioritize implementing the AI feature for the launch page."}
+{"id":"apd_0020","arm":"a0","response":"The second candidate should move forward as they met all the requirements and demonstrated a simpler, more straightforward approach to maintaining a compliance workflow."}

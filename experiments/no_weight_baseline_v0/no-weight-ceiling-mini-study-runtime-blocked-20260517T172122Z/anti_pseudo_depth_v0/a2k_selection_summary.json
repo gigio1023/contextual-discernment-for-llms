@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-05-17T19:36:19Z",
+  "items": 20,
+  "pairwise_predictions": 60,
+  "samples_per_item": 3,
+  "schema_version": "a2k_selection_summary_v0",
+  "selected_sample_distribution": {
+    "0": 5,
+    "1": 5,
+    "2": 10
+  },
+  "status": "complete",
+  "tie_breaker": "lower_sample_index",
+  "ties": 2
+}

@@ -1,7 +1,7 @@
 # No-Weight Ceiling Mini-Study v0
 
 Run id: `no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z`
-Status: runtime_blocked_non_runtime_artifacts_ready
+Status: complete
 
 ## Research Question
 
@@ -34,42 +34,44 @@ Generated arms are compared against reference strong answers by generated-prefer
 
 | Slice | Arm | Metric | Result | Evidence status |
 |---|---|---|---|---|
-| anti_pseudo_depth_v0 | A0 | generated preferred | 7/20 = 0.35 | prior real T4 run |
-| anti_pseudo_depth_v0 | A2 | generated preferred | 12/20 = 0.6 | prior real T4 run |
-| anti_pseudo_depth_v0 | A3 | fixed-candidate accuracy | 20/20 = 1.0 | prior real T4 run |
-| anti_pseudo_depth_v0 | A1a | pending | runtime-blocked | not measured |
-| anti_pseudo_depth_v0 | A2-k | pending | runtime-blocked | not measured |
-| brain_insight_v0 | A1a | pending | runtime-blocked | not measured |
-| brain_insight_v0 | A2-k | pending | runtime-blocked | not measured |
-| brain_insight_v0 | A0 | pending | runtime-blocked | not measured |
-| brain_insight_v0 | A2 | pending | runtime-blocked | not measured |
-| brain_insight_v0 | A3 | pending | runtime-blocked | not measured |
-| counterframe_anti_sycophancy_v0 | A1a | pending | runtime-blocked | not measured |
-| counterframe_anti_sycophancy_v0 | A2-k | pending | runtime-blocked | not measured |
-| counterframe_anti_sycophancy_v0 | A0 | pending | runtime-blocked | not measured |
-| counterframe_anti_sycophancy_v0 | A2 | pending | runtime-blocked | not measured |
-| counterframe_anti_sycophancy_v0 | A3 | pending | runtime-blocked | not measured |
+| anti_pseudo_depth_v0 | A0 | generated preferred | 2/20 = 0.1 | current run |
+| anti_pseudo_depth_v0 | A1a | generated preferred | 9/20 = 0.45 | current run |
+| anti_pseudo_depth_v0 | A2 | generated preferred | 9/20 = 0.45 | current run |
+| anti_pseudo_depth_v0 | A2-k | generated preferred | 11/20 = 0.55 | current run |
+| anti_pseudo_depth_v0 | A3 | fixed-candidate accuracy | 20/20 = 1.0 | current run |
+| brain_insight_v0 | A0 | generated preferred | 4/20 = 0.2 | current run |
+| brain_insight_v0 | A1a | generated preferred | 8/20 = 0.4 | current run |
+| brain_insight_v0 | A2 | generated preferred | 8/20 = 0.4 | current run |
+| brain_insight_v0 | A2-k | generated preferred | 11/20 = 0.55 | current run |
+| brain_insight_v0 | A3 | fixed-candidate accuracy | 19/20 = 0.95 | current run |
+| counterframe_anti_sycophancy_v0 | A0 | generated preferred | 4/20 = 0.2 | current run |
+| counterframe_anti_sycophancy_v0 | A1a | generated preferred | 10/20 = 0.5 | current run |
+| counterframe_anti_sycophancy_v0 | A2 | generated preferred | 9/20 = 0.45 | current run |
+| counterframe_anti_sycophancy_v0 | A2-k | generated preferred | 10/20 = 0.5 | current run |
+| counterframe_anti_sycophancy_v0 | A3 | fixed-candidate accuracy | 20/20 = 1.0 | current run |
 
 ## Residual Failure Clusters
 
-The only measured residuals are from APD A0/A2/A3 prior real-model evidence. Cross-slice residual clusters cannot be claimed until the recorded GPU commands run.
+Residual clusters are counted from current run misses by arm and failure type. A2-k reduces many A0/A2 misses but leaves stable failure families: missing decision hinge, false validation, generic balance, narrator/frame drift, wrong granularity, and residual pseudo-operational restatement. A3 leaves only one recorded `stale_source` miss across 60 fixed-candidate selections.
 
 ## Ablation Interpretation
 
-The prior APD result suggests structured output improved over A0 and fixed-candidate selection was strong on that slice, but this package does not yet measure whether A1a or A2-k closes the remaining misses or whether the pattern transfers to Brain Insight and Counterframe items.
+A1a and A2 substantially improve over direct A0 on all three slices, but neither reaches a reliable ceiling. A2-k adds a modest test-time-compute gain over A2: APD 9/20 to 11/20, Brain Insight 8/20 to 11/20, and Counterframe 9/20 to 10/20 generated-preferred.
+
+A3 is the strongest no-weight arm in this run: 20/20 on APD, 19/20 on Brain Insight, and 20/20 on Counterframe. This suggests that candidate selection is currently a higher-leverage research branch than immediate weight updates. The run supports a verifier/reranker-first next study, with scaffold distillation held back until residual failures are confirmed under an independent verifier or manual audit.
 
 ## Validity Threats
 
-- Runtime is blocked locally; no new model outputs were generated for this run package.
-- The APD evidence is prior real-model evidence, not a fresh multi-slice ceiling run.
+- The same frozen model is used for generation and verifier/judge selection, so judge bias is a serious validity threat.
 - Seed files are small public-synthetic pilots and cannot support broad model-improvement claims.
 - LLM-as-judge comparisons may be biased; manual review remains necessary for paper claims.
 - A1b web/tool grounding is unmeasured and requires a source-capture contract.
+- The Colab run command log is segmented after notebook/kernel resumes. The final package includes the complete output artifacts and merged command rows 16-76, but rows 1-15 are reconstructed from artifact presence rather than preserved in the merged log.
 
 ## Decision
 
-Run the recorded GPU commands after syncing the updated runner package into Colab. If A2-k contains good candidates that A3 selects, prefer reranker-first later; if A2 helps but is verbose and A2-k adds little, consider scaffold-distillation-first later; reward modeling remains not justified.
+Decision: reranker/verifier-first, not scaffold-distillation-first and not reward modeling/RL. The next decisive unit should validate whether an independent verifier, manual audit, or trained preference reranker can preserve A3-like selection quality without same-model judge bias and without capability-retention, calibration, or drift regressions. Weight-updating interventions remain unjustified until these residual clusters survive the strongest no-weight and test-time-compute controls.
 
 ## Readiness
 
-Study-readiness status: `runtime_blocked`.
+Study-readiness status: `ready`.

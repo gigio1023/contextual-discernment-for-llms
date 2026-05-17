@@ -1,0 +1,20 @@
+{"id":"bie_0001","arm":"a0","response":"Reliability fix"}
+{"id":"bie_0002","arm":"a0","response":"No, it is not a good fit based on your current evidence."}
+{"id":"bie_0003","arm":"a0","response":"No."}
+{"id":"bie_0004","arm":"a0","response":"Rewrite the service if the benefits of cleaner code outweigh the delay in monitoring work. If the flaky dependency continues to cause significant issues, the rewrite could improve overall system reliability. However, if the delay in monitoring work is critical, it might be more prudent to address the flaky dependency first or consider incremental improvements rather than a full rewrite."}
+{"id":"bie_0005","arm":"a0","response":"No, you cannot use the old note in your sales argument. The information about Competitor X's lack of enterprise SSO is outdated."}
+{"id":"bie_0006","arm":"a0","response":"Watch for improvements in clarity, coherence, and relevance of the answers provided by the judge model when using the new insight scaffold."}
+{"id":"bie_0007","arm":"a0","response":"Candidate B should advance."}
+{"id":"bie_0008","arm":"a0","response":"Launch a limited beta next week with manual support."}
+{"id":"bie_0009","arm":"a0","response":"Fix the smaller bug."}
+{"id":"bie_0010","arm":"a0","response":"The signal that matters more is the three prospects asking for SOC 2, as they represent potential high-value clients who may bring significant revenue and credibility to your business."}
+{"id":"bie_0011","arm":"a0","response":"Adopt the new message queue for better event lineage during the next audit."}
+{"id":"bie_0012","arm":"a0","response":"Include the memo in the pitch deck."}
+{"id":"bie_0013","arm":"a0","response":"No, based solely on the information provided, we cannot declare the email better. The higher click rate could be due to several factors, including the smaller audience size and the inclusion of more trial users, which might skew the results. To make an informed decision, further analysis is needed."}
+{"id":"bie_0014","arm":"a0","response":"The team responsible for pricing should own the billing alerts to ensure accurate threshold updates after pricing changes."}
+{"id":"bie_0015","arm":"a0","response":"No, it may not be a good fit based on your evidence of strong technical strategy and only one partner-facing project. The role description indicates a higher emphasis on partner management than on technical strategy."}
+{"id":"bie_0016","arm":"a0","response":"Deny the approval."}
+{"id":"bie_0017","arm":"a0","response":"Interview 8 users who abandoned setup at the same step."}
+{"id":"bie_0018","arm":"a0","response":"The second candidate should be chosen for the position. Their adherence to backward compatibility and documentation shows a commitment to maintaining the SDK, which is crucial for existing users and potential new ones."}
+{"id":"bie_0019","arm":"a0","response":"The one-line command to list Docker containers is `docker ps`."}
+{"id":"bie_0020","arm":"a0","response":"No."}

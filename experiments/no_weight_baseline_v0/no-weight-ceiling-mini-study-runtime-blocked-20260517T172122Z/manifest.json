@@ -8,6 +8,7 @@
     "report": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/report.json",
     "residual_failure_analysis": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/residual-failure-analysis.md",
     "runtime_limitation": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json",
+    "runtime_report": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-report.json",
     "study_readiness": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-readiness.json",
     "study_record": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-record.md"
   },
@@ -194,6 +195,6 @@
   "samples_per_item_for_a2k": 3,
   "schema_version": "no_weight_ceiling_mini_study_manifest_v0",
   "seed": 17,
-  "status": "runtime_blocked_non_runtime_artifacts_ready",
+  "status": "completed_real_model_runtime",
   "study": "No-Weight Ceiling Mini-Study v0"
 }

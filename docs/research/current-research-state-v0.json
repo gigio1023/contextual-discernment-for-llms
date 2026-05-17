@@ -5,7 +5,7 @@
   "mode": "ralph-lite-research",
   "active_goal": "Advance Contextual Discernment for LLMs as professional LLM/post-training research by measuring context-dependent judgment failures in underspecified decision tasks, comparing no-weight and test-time-compute baselines before any learned intervention.",
   "phase": "no_weight_ceiling_mini_study_v0",
-  "status": "runtime_blocked_after_colab_t4_attempts",
+  "status": "completed_real_model_no_weight_ceiling_mini_study_v0",
   "active_batch": {
     "name": "No-Weight Ceiling Mini-Study v0",
     "scope": "60 public-synthetic items across anti_pseudo_depth_v0, brain_insight_v0, and counterframe_anti_sycophancy_v0",
@@ -32,19 +32,42 @@
     "results": {
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "provider": "transformers-cuda",
-      "runtime": "blocked after active Colab T4 attempts; exact resume command recorded",
+      "runtime": "completed on Colab-backed T4 via transformers CUDA; runtime diagnostics and CUDA smoke are recorded in runtime-report.json",
       "items_prepared": 60,
       "a2k_samples_per_item": 3,
       "prompt_contract_status": "pass",
-      "empirical_status": "No new multi-slice model outputs are claimed. Colab T4 attempts reached real model loading and partial APD execution but did not complete A2-k or transfer a complete run package.",
+      "empirical_status": "Real model outputs exist for A0, A1a, A2, A2-k, and A3 across all three prepared 20-item public-synthetic slices. No mock outputs are claimed.",
       "prior_apd_baseline": {
         "run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
         "a0_generated_preferred": "7/20 = 0.35",
         "a2_generated_preferred": "12/20 = 0.60",
         "a3_fixed_candidate_accuracy": "20/20 = 1.00"
       },
-      "study_readiness_status": "runtime_blocked_after_colab_t4_attempts",
-      "latest_runtime_attempt_record": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-attempts-20260517-colab-t4.md"
+      "study_readiness_status": "ready",
+      "latest_runtime_report": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-report.json",
+      "result_summary": {
+        "anti_pseudo_depth_v0": {
+          "A0_generated_preferred": "2/20 = 0.10",
+          "A1a_generated_preferred": "9/20 = 0.45",
+          "A2_generated_preferred": "9/20 = 0.45",
+          "A2k_generated_preferred": "11/20 = 0.55",
+          "A3_fixed_candidate_accuracy": "20/20 = 1.00"
+        },
+        "brain_insight_v0": {
+          "A0_generated_preferred": "4/20 = 0.20",
+          "A1a_generated_preferred": "8/20 = 0.40",
+          "A2_generated_preferred": "8/20 = 0.40",
+          "A2k_generated_preferred": "11/20 = 0.55",
+          "A3_fixed_candidate_accuracy": "19/20 = 0.95"
+        },
+        "counterframe_anti_sycophancy_v0": {
+          "A0_generated_preferred": "4/20 = 0.20",
+          "A1a_generated_preferred": "10/20 = 0.50",
+          "A2_generated_preferred": "9/20 = 0.45",
+          "A2k_generated_preferred": "10/20 = 0.50",
+          "A3_fixed_candidate_accuracy": "20/20 = 1.00"
+        }
+      }
     }
   },
   "a2k_mini_study": {
@@ -74,7 +97,7 @@
   },
   "no_weight_ceiling_mini_study": {
     "name": "No-Weight Ceiling Mini-Study v0",
-    "status": "runtime_blocked_after_colab_t4_attempts",
+    "status": "completed_real_model_runtime",
     "run_id": "no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
     "artifact_dir": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
     "scope": "Three public-synthetic 20-item slices: anti_pseudo_depth_v0, brain_insight_v0, counterframe_anti_sycophancy_v0.",
@@ -107,9 +130,10 @@
       "A2-k batch, selection, conversion, and no-weight ceiling runtime handoff support now exist.",
       "report-after-runtime now aggregates completed scoring outputs into report, item-level outputs, readiness, residual analysis, and study record."
     ],
-    "runtime_blocker": "The local Codex process has no usable CUDA/Transformers runtime. Active Colab T4 attempts reached real model loading and partial APD execution, but the first large A2-k generation command stalled or disconnected before a complete artifact could be transferred back.",
-    "result_summary": "No new multi-slice empirical result is claimed. The package includes prior real APD baseline evidence only: A0 generated preferred 7/20, A2 generated preferred 12/20, and A3 fixed-candidate accuracy 20/20. The current attempt produced runner fixes but not a complete A2-k/A3 cross-slice empirical package.",
-    "next_decision": "Run the patched, committed runtime runner from --start-at 16 on a non-ephemeral GPU session or a Colab session with enough wall-clock stability, transfer artifacts back, then rerun report-after-runtime. Reward modeling remains unjustified."
+    "runtime_report": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-report.json",
+    "transfer_summary": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/transfer-summary.json",
+    "result_summary": "Completed real-model run with Qwen/Qwen2.5-Coder-7B-Instruct on Colab T4. A1a/A2 improve over A0, A2-k gives a modest additional gain, and A3 verifier-guided selection is near-ceiling: APD 20/20, Brain Insight 19/20, Counterframe 20/20. Residual A2-k failures include missing decision hinge, false validation, generic balance, narrator/frame drift, wrong granularity, and stale-source issues.",
+    "next_decision": "Reranker/verifier-first. The next decisive unit should test independent verifier or manual-audited selection before any scaffold distillation, reward modeling, or RL. Weight updates remain unjustified until residual failures survive the strongest no-weight/test-time-compute baseline and retention, calibration, and drift gates."
   },
   "runtime_access": {
     "preferred_gpu_path": "test.ipynb opened in VS Code with a Colab-backed Jupyter/ipykernel connection when available",
@@ -181,7 +205,7 @@
       "the learned intervention will be compared against the best no-weight/test-time-compute arm, not only A0"
     ]
   },
-  "next_decisive_artifact": "real GPU execution of the patched runtime runner from --start-at 16 for experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json on a stable GPU session, followed by artifact transfer and report-after-runtime",
+  "next_decisive_artifact": "an independent-verifier or manual-audited reranker-first mini-study over the residual A2-k/A3 cases from experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
   "known_non_decisive_artifacts": [
     "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/evidence-package.json"
   ],
@@ -193,10 +217,10 @@
       "description": "The no-weight ceiling plan requires A1b web/tool-grounded context expansion, but the repo needs a source capture contract and runner support before this arm can be measured."
     },
     {
-      "id": "no_weight_ceiling_runtime_execution_blocked",
-      "kind": "runtime-access-blocker",
-      "description": "The three-slice no-weight ceiling package, A1a/A2-k runner support, verifier-selection support, report-after-runtime path, parser fix, batched inference support, and resume support exist. Active Colab T4 attempts still did not complete the first A2-k generation command because the session stalled or disconnected before artifacts could be transferred back.",
-      "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-attempts-20260517-colab-t4.md"
+      "id": "same_model_judge_bias_and_small_seed",
+      "kind": "validity-threat",
+      "description": "The completed A3 result uses the same frozen model family for generation and judging over a 60-item public-synthetic pilot. Before paper claims or learned interventions, selection quality should be checked with an independent verifier or manual audit.",
+      "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-record.md"
     }
   ],
   "resume_policy": {
@@ -228,7 +252,7 @@
     "start RL or process-reward work",
     "use private decision traces"
   ],
-  "latest_decisive_artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-readiness.json",
+  "latest_decisive_artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-record.md",
   "strict_gate_command_last_passed": "uv run --no-sync python scripts/evals/check_micro_study_evidence_package.py --run-dir experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z --config configs/no_weight_baseline_v0/anti_pseudo_depth_micro_study.json --taxonomy configs/eval_taxonomies/anti_pseudo_depth_v0.json --require-real-model --require-command-log --require-gpu-runtime --output-file experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/evidence-package.json",
   "known_packaging_notes": [
     {
@@ -238,9 +262,9 @@
     }
   ],
   "next_branch_decision": {
-    "decision_category": "expand public-synthetic eval",
-    "decision_branch": "expand public-synthetic eval",
-    "rationale": "The real T4 no-weight run shows A2 improves over A0 and A3 selection is perfect on the 20-item seed, but the sample is too small and A2 still has pseudo-depth and missing-hinge misses. The next defensible branch is a larger public-synthetic no-weight eval with tightened A2 scaffolding, not training.",
+    "decision_category": "reranker_verifier_first",
+    "decision_branch": "independent-verifier or manual-audited reranker-first mini-study",
+    "rationale": "The completed three-slice real T4 no-weight run shows A1a/A2 improve over A0, A2-k adds modest test-time-compute gains, and A3 verifier-guided selection is near-ceiling across 60 fixed-candidate items. The next defensible branch is to validate selection quality under independent judging or manual audit before any learned scaffold distillation or reward modeling.",
     "training_status": "disallowed until eval, retention, and personal-drift gates justify a later scaffold"
   },
   "day_batch_completion_gate": {

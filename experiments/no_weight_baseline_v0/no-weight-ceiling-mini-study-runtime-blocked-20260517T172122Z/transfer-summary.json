@@ -1,0 +1,37 @@
+{
+  "item-results.jsonl": {
+    "exists": true,
+    "size": 91499
+  },
+  "item-results.md": {
+    "exists": true,
+    "size": 7507
+  },
+  "missing_outputs": [],
+  "readiness": "ready",
+  "report.json": {
+    "exists": true,
+    "size": 17042
+  },
+  "report_status": "complete",
+  "residual-failure-analysis.md": {
+    "exists": true,
+    "size": 3123
+  },
+  "run-command-log.jsonl": {
+    "exists": true,
+    "size": 68216
+  },
+  "runtime-report.json": {
+    "exists": true,
+    "size": 2357
+  },
+  "study-readiness.json": {
+    "exists": true,
+    "size": 376
+  },
+  "study-record.md": {
+    "exists": true,
+    "size": 3814
+  }
+}
