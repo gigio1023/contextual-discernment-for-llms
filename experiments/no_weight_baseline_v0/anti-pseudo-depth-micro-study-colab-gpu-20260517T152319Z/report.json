@@ -1,0 +1,245 @@
+{
+  "created_at": "2026-05-17",
+  "data_gates": [
+    {
+      "eval_segments": 99,
+      "match_count": 0,
+      "name": "public_synthetic_lexical_decontamination",
+      "report_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/data_gates/lexical_decontamination.json",
+      "required": true,
+      "schema_version": "decontamination_report_v0",
+      "status": "pass",
+      "train_segments": 95,
+      "type": "lexical_decontamination"
+    },
+    {
+      "name": "public_synthetic_semantic_overlap",
+      "report_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/data_gates/semantic_overlap.json",
+      "required": false,
+      "status": "missing",
+      "type": "semantic_overlap"
+    }
+  ],
+  "eval_quality_gates": [
+    {
+      "domain_count": 17,
+      "eval_name": "anti_pseudo_depth_v0",
+      "failure_type_count": 10,
+      "gold_positions": {
+        "candidate_a": 10,
+        "candidate_b": 10
+      },
+      "items": 20,
+      "name": "anti_pseudo_depth_seed_quality",
+      "report_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/eval_gates/seed_quality.json",
+      "required": true,
+      "status": "pass",
+      "type": "pairwise_seed_quality"
+    }
+  ],
+  "eval_taxonomy_gates": [
+    {
+      "allowed_failure_type_count": 10,
+      "eval_name": "anti_pseudo_depth_v0",
+      "failure_type_counts": {
+        "abstract_reframing": 3,
+        "generic_balance": 3,
+        "missing_decision_hinge": 4,
+        "mode_leakage": 2,
+        "performative_nuance": 1,
+        "polished_restatement": 2,
+        "salience_bias": 1,
+        "unbounded_uncertainty": 1,
+        "unsupported_causal_claim": 2,
+        "wrong_granularity": 1
+      },
+      "items": 20,
+      "manual_review_code_count": 10,
+      "name": "anti_pseudo_depth_failure_taxonomy",
+      "report_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/eval_gates/failure_taxonomy.json",
+      "required": true,
+      "status": "pass",
+      "type": "failure_taxonomy"
+    }
+  ],
+  "evals": [
+    {
+      "domains": {
+        "analytics_claim": 1,
+        "counterframe": 1,
+        "design_process": 1,
+        "experiment_design": 1,
+        "hiring": 2,
+        "incident_response": 1,
+        "missing_information": 1,
+        "mode_routing": 2,
+        "personal_drift": 1,
+        "pricing": 1,
+        "product_strategy": 1,
+        "project_prioritization": 1,
+        "research_direction": 2,
+        "roadmap": 1,
+        "role_fit": 1,
+        "technical_planning": 1,
+        "vendor_selection": 1
+      },
+      "eval_file": "/content/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+      "failure_types": {
+        "abstract_reframing": 3,
+        "generic_balance": 3,
+        "missing_decision_hinge": 4,
+        "mode_leakage": 2,
+        "performative_nuance": 1,
+        "polished_restatement": 2,
+        "salience_bias": 1,
+        "unbounded_uncertainty": 1,
+        "unsupported_causal_claim": 2,
+        "wrong_granularity": 1
+      },
+      "generated_comparisons": [
+        {
+          "arm": "a0",
+          "arms_seen": {
+            "a0": 20
+          },
+          "converted_predictions": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
+          "extra_predictions": [],
+          "generated_win_rate": 0.35,
+          "missing_predictions": [],
+          "reference_win_rate": 0.65,
+          "scored_items": 20,
+          "status": "complete",
+          "wins": {
+            "generated": 7,
+            "reference": 13
+          }
+        },
+        {
+          "arm": "a2",
+          "arms_seen": {
+            "a2": 20
+          },
+          "converted_predictions": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
+          "extra_predictions": [],
+          "generated_win_rate": 0.6,
+          "missing_predictions": [],
+          "reference_win_rate": 0.4,
+          "scored_items": 20,
+          "status": "complete",
+          "wins": {
+            "generated": 12,
+            "reference": 8
+          }
+        }
+      ],
+      "gold": {
+        "candidate_a": 10,
+        "candidate_b": 10
+      },
+      "items": 20,
+      "name": "anti_pseudo_depth_v0",
+      "pairwise": {
+        "accuracy": 1.0,
+        "correct": 20,
+        "error_rate": 0.0,
+        "errors_by_failure_type": {
+          "abstract_reframing": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 3
+          },
+          "generic_balance": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 3
+          },
+          "missing_decision_hinge": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 4
+          },
+          "mode_leakage": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 2
+          },
+          "performative_nuance": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 1
+          },
+          "polished_restatement": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 2
+          },
+          "salience_bias": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 1
+          },
+          "unbounded_uncertainty": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 1
+          },
+          "unsupported_causal_claim": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 2
+          },
+          "wrong_granularity": {
+            "error_rate": 0.0,
+            "errors": 0,
+            "total": 1
+          }
+        },
+        "extra_predictions": [],
+        "missing_predictions": [],
+        "prediction_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
+        "scored_items": 20,
+        "status": "complete"
+      },
+      "path": "/content/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    }
+  ],
+  "manifest_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/manifest.json",
+  "micro_study": {
+    "allowed_outcomes": [
+      "revise eval items",
+      "revise no-weight scaffold",
+      "expand public-synthetic eval",
+      "stop this branch"
+    ],
+    "disallowed_outcomes": [
+      "train adapter from this study",
+      "train reranker from this study",
+      "update model weights",
+      "export private traces"
+    ],
+    "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+    "eval_name": "anti_pseudo_depth_v0",
+    "hypothesis": "H1",
+    "item_count": 20,
+    "protocol": "docs/research/no-weight-micro-study-v0.md"
+  },
+  "model": {
+    "backend": "transformers-cuda",
+    "judge_name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "judge_provider": "transformers-cuda",
+    "name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "provider": "transformers-cuda",
+    "weight_update": false
+  },
+  "notes": "Real no-weight Transformers CUDA run from test.ipynb on a Colab GPU runtime.",
+  "promotion_rule": "This micro-study can justify a larger no-weight eval run, but cannot justify adapter or reranker training by itself.",
+  "prompt_contract": {
+    "blockers": [],
+    "files": 3,
+    "report_file": "/content/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/prompt_contract.json",
+    "required": true,
+    "status": "pass"
+  },
+  "run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
+  "schema_version": "no_weight_baseline_report_v0"
+}

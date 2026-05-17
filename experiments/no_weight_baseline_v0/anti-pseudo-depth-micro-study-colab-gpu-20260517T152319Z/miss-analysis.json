@@ -1,0 +1,62 @@
+{
+  "arm_counts": {
+    "A0": 13,
+    "A2": 8
+  },
+  "blockers": [],
+  "domain_counts": {
+    "design_process": 2,
+    "experiment_design": 1,
+    "hiring": 2,
+    "incident_response": 2,
+    "missing_information": 1,
+    "pricing": 2,
+    "product_strategy": 2,
+    "project_prioritization": 1,
+    "research_direction": 3,
+    "roadmap": 2,
+    "technical_planning": 1,
+    "vendor_selection": 2
+  },
+  "eval_names": [
+    "anti_pseudo_depth_v0"
+  ],
+  "failure_code_counts": {
+    "candidate_weak": 4,
+    "confidence_shortcut": 2,
+    "contrarian_shortcut": 1,
+    "missing_decision_hinge": 9,
+    "mode_leakage": 1,
+    "pseudo_depth_selected": 4
+  },
+  "failure_code_counts_by_arm": {
+    "A0": {
+      "candidate_weak": 4,
+      "confidence_shortcut": 2,
+      "contrarian_shortcut": 1,
+      "missing_decision_hinge": 6
+    },
+    "A2": {
+      "missing_decision_hinge": 3,
+      "mode_leakage": 1,
+      "pseudo_depth_selected": 4
+    }
+  },
+  "initial_failure_type_counts": {
+    "abstract_reframing": 3,
+    "generic_balance": 5,
+    "missing_decision_hinge": 7,
+    "salience_bias": 2,
+    "unbounded_uncertainty": 1,
+    "unsupported_causal_claim": 1,
+    "wrong_granularity": 2
+  },
+  "review_queue": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/review-queue.jsonl",
+  "reviewed_misses": 21,
+  "run_ids": [
+    "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z"
+  ],
+  "schema_version": "micro_study_miss_analysis_v0",
+  "status": "pass",
+  "taxonomy": "configs/eval_taxonomies/anti_pseudo_depth_v0.json"
+}

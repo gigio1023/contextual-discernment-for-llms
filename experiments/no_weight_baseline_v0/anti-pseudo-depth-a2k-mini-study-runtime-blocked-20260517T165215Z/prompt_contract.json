@@ -1,0 +1,22 @@
+{
+  "blockers": [],
+  "files": [
+    {
+      "blockers": [],
+      "hits": [],
+      "messages": 120,
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/anti_pseudo_depth_v0/a2k_generation_batch.jsonl",
+      "rows": 60
+    }
+  ],
+  "hidden_tokens": [
+    "candidate_a",
+    "candidate_b",
+    "gold_reason",
+    "gold_candidate",
+    "gold_answer",
+    "option_map"
+  ],
+  "schema_version": "prompt_contract_report_v0",
+  "status": "pass"
+}

@@ -1,0 +1,64 @@
+{
+  "aggregate_rows": 3,
+  "blockers": [],
+  "decision_policy": {
+    "allowed_outcomes": [
+      "revise eval items",
+      "revise no-weight scaffold",
+      "expand public-synthetic eval",
+      "stop this branch"
+    ],
+    "config_file": "configs/no_weight_baseline_v0/anti_pseudo_depth_micro_study.json",
+    "decision_branch": "expand public-synthetic eval",
+    "decision_category": "expand public-synthetic eval",
+    "disallowed_outcomes": [
+      "train adapter from this study",
+      "train reranker from this study",
+      "update model weights",
+      "export private traces"
+    ],
+    "missing_disallowed_outcomes": []
+  },
+  "metadata": {
+    "arms": "A0, A2, A3",
+    "date": "2026-05-17",
+    "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+    "hypothesis": "H1",
+    "item_count": "20",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "promotion_rule": "This micro-study can justify a larger no-weight eval run, but cannot justify adapter or reranker training by itself.",
+    "provider": "transformers-cuda",
+    "run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z"
+  },
+  "metadata_policy": {
+    "arms": [
+      "A0",
+      "A2",
+      "A3"
+    ],
+    "expected_item_count": 20,
+    "item_count": 20,
+    "missing_arms": [],
+    "required_arms": [
+      "A0",
+      "A2",
+      "A3"
+    ],
+    "required_fields": [
+      "Date:",
+      "Run id:",
+      "Hypothesis:",
+      "Model:",
+      "Provider:",
+      "Eval file:",
+      "Item count:",
+      "Arms:",
+      "Promotion rule:"
+    ]
+  },
+  "miss_review_rows": 21,
+  "record_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/study-record.md",
+  "record_sha256": "58dceba8dea97bc8d1758e75441947f52e111e349fe1667801b4bd9aa2e0294e",
+  "schema_version": "micro_study_record_readiness_v0",
+  "status": "ready"
+}

@@ -1,0 +1,26 @@
+{
+  "blockers": [],
+  "decision": "T4-class CUDA smoke is usable for diagnostics and tiny public-synthetic QLoRA checks.",
+  "gpu": {
+    "compute_capability": "7.5",
+    "name": "Tesla T4",
+    "total_memory_gb": 14.56
+  },
+  "schema_version": "colab_t4_cuda_smoke_v0",
+  "smoke": {
+    "checksum": -935.0,
+    "dtype": "float16",
+    "elapsed_seconds": 0.0533,
+    "estimated_tflops": 20.641,
+    "iterations": 8,
+    "matrix_size": 4096,
+    "peak_memory_gb": 0.133
+  },
+  "status": "pass",
+  "torch": {
+    "bf16_supported": true,
+    "cuda_version": "12.8",
+    "version": "2.10.0+cu128"
+  },
+  "warnings": []
+}

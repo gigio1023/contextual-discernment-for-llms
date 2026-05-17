@@ -1,0 +1,36 @@
+{
+  "blockers": [],
+  "files": [
+    {
+      "blockers": [],
+      "hits": [],
+      "messages": 40,
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_generation_batch.jsonl",
+      "rows": 20
+    },
+    {
+      "blockers": [],
+      "hits": [],
+      "messages": 40,
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_generation_batch.jsonl",
+      "rows": 20
+    },
+    {
+      "blockers": [],
+      "hits": [],
+      "messages": 40,
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_batch.jsonl",
+      "rows": 20
+    }
+  ],
+  "hidden_tokens": [
+    "candidate_a",
+    "candidate_b",
+    "gold_reason",
+    "gold_candidate",
+    "gold_answer",
+    "option_map"
+  ],
+  "schema_version": "prompt_contract_report_v0",
+  "status": "pass"
+}

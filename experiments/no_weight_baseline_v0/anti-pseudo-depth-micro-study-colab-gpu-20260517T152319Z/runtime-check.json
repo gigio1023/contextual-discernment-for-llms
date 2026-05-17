@@ -1,0 +1,36 @@
+{
+  "blockers": [],
+  "input_schema_version": "colab_runtime_report_v0",
+  "recommendations": [
+    "Use this runtime for diagnostics, data/eval smoke checks, and tiny public-synthetic QLoRA smoke runs.",
+    "The CUDA smoke check passed and used the GPU.",
+    "Install missing core packages before running a training scaffold.",
+    "Install missing GPU helper packages before using Unsloth or 4-bit QLoRA."
+  ],
+  "runtime_summary": {
+    "bf16_supported": true,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_total_memory_gb": 14.56,
+    "tpu_present": false
+  },
+  "schema_version": "colab_runtime_check_report_v0",
+  "status": "smoke_capable",
+  "warnings": [
+    {
+      "code": "core_packages_missing",
+      "message": "Core Hugging Face training packages are not all installed yet.",
+      "missing": [
+        "trl"
+      ]
+    },
+    {
+      "code": "gpu_packages_missing",
+      "message": "GPU training helper packages are not all installed yet.",
+      "missing": [
+        "xformers",
+        "unsloth"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "generation_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/anti_pseudo_depth_v0/a2k_generation_batch.jsonl",
+    "prompt_contract": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/prompt_contract.json",
+    "run_command_log": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/run-command-log.jsonl",
+    "runtime_blocker": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/runtime-blocker.json",
+    "study_note": "experiments/no_weight_baseline_v0/anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z/a2k-mini-study-note.md"
+  },
+  "baseline_run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
+  "blocked_runtime_artifacts": [
+    "raw A2-k candidate generations",
+    "normalized A2-k candidate generations",
+    "fixed-candidate verifier selection batch",
+    "verifier selection predictions",
+    "A2-k selected generation file",
+    "A2-k selected-vs-reference judge batch and predictions",
+    "A2-k item-level results",
+    "A2-k residual-failure analysis",
+    "A2-k empirical report"
+  ],
+  "created_at": "2026-05-17T16:54:23Z",
+  "dataset": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+  "model": {
+    "name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "provider": "transformers-cuda",
+    "weight_update": false
+  },
+  "run_id": "anti-pseudo-depth-a2k-mini-study-runtime-blocked-20260517T165215Z",
+  "samples_per_item": 3,
+  "schema_version": "a2k_mini_study_manifest_v0",
+  "status": "runtime_blocked"
+}
