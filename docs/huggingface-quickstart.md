@@ -23,7 +23,7 @@ hf auth login --token "$HF_TOKEN"
 Verify from Python:
 
 ```bash
-python -c "from huggingface_hub import whoami; print(whoami()['name'])"
+uv run python -c "from huggingface_hub import whoami; print(whoami()['name'])"
 ```
 
 Do not put real tokens in `.env.example`, README files, notebooks, configs, or git history.
@@ -32,17 +32,18 @@ Do not put real tokens in `.env.example`, README files, notebooks, configs, or g
 
 ```bash
 uv venv --python 3.11
-source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 For Linux GPU machines:
 
 ```bash
-uv pip install -e ".[gpu]"
+uv sync --extra dev --extra gpu
 ```
 
-Mac is useful for data work, prompt/eval scaffolding, small inference, and notebooks. Serious QLoRA/GRPO work should be planned on Linux GPU instances.
+Mac is useful for data work, prompt/eval scaffolding, and notebooks. LLM operation testing for this project must run through `test.ipynb` on an actual GPU runtime, not local Ollama. Serious QLoRA/GRPO work should be planned on Linux GPU instances.
+
+Colab can be used as an opportunistic Linux GPU runtime. Start with `test.ipynb`, then follow `docs/training/colab-runtime-strategy-v0.md` before running any GPU-backed workflow.
 
 ## What To Reverify Before Running Anything Expensive
 
@@ -60,7 +61,7 @@ Do not rely on old notes for exact library versions or prices.
 
 ## Current Stack Preference
 
-[AI 판단] Initial stack should be:
+The initial stack should be:
 
 - `transformers` for model/tokenizer loading and chat templates
 - `datasets` for dataset IO and splits

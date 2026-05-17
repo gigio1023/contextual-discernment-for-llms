@@ -10,7 +10,25 @@ scope: "research/ tree"
 
 Read:
 
+- `docs/research/research-goal-prompt-v0.md`
+- `docs/research/research-process-review-v0.md`
+- `docs/training/ml-intern-harness-adaptation-v0.md`
 - `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
+
+Current framing: the project studies context-sensitive value judgment, not a vague latent ability. Read the current docs for the domain/task/failure-mode measurement framing before relying on older "value judgment RL" or "latent discernment" notes.
+
+## If You Need the Current Experiment Goal
+
+Read:
+
+- `docs/research/research-goal-prompt-v0.md`
+- `docs/research/hypothesis-registry-v0.md`
+- `docs/research/no-weight-micro-study-v0.md`
+- `docs/research/post-training-ablation-literature-and-day-plan-v0.md`
+- `docs/research/literature-anchor-anti-pseudo-depth-v0.md`
+- `docs/research/anti-pseudo-depth-seed-audit-v0.md`
+- `docs/research/anti-pseudo-depth-prompt-contract-audit-v0.md`
+- `docs/research/anti-pseudo-depth-real-run-readiness-v0.md`
 
 ## If You Need Feasibility
 
@@ -36,14 +54,13 @@ Read:
 - `research/llm-training-recipes/2026-05-14-recipe-compendium/30-analysis/2026-05-14-recipe-taxonomy.md`
 - `research/llm-training-recipes/2026-05-14-recipe-compendium/30-analysis/2026-05-14-cross-lab-patterns.md`
 
-## If You Need Claude Opus Supplementary Critique
+## If You Need Data Pipeline and Personal-Data Risk
 
 Read:
 
-- `research/llm-value-judgment-rl/2026-05-14-claude-opus-review/INDEX.md`
-- `research/llm-value-judgment-rl/2026-05-14-claude-opus-review/01-data-curation-synthetic-pipeline.md`
-- `research/llm-value-judgment-rl/2026-05-14-claude-opus-review/02-compute-stack-2026-sota.md`
-- `research/llm-value-judgment-rl/2026-05-14-claude-opus-review/03-personal-data-reward-risks.md`
+- `research/llm-value-judgment-rl/2026-05-14-feasibility/30-analysis/2026-05-14-data-curation-synthetic-pipeline.md`
+- `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-personal-data-reward-risks.md`
+- `research/llm-training-recipes/2026-05-14-recipe-compendium/30-analysis/2026-05-14-open-source-training-stack-compute.md`
 
 ## Research Assets
 
