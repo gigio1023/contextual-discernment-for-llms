@@ -705,7 +705,7 @@ def report_after_runtime(manifest_path: Path) -> int:
     write_json(run_dir / "report.json", report)
     write_jsonl(run_dir / "item-results.jsonl", item_rows)
     write_item_results_md(run_dir / "item-results.md", item_rows)
-    write_residual_analysis_md(run_dir / "residual-failure-analysis.md", residual_summary)
+    write_residual_analysis_md(run_dir / "residual-failure-analysis.md", residual_summary, status)
     readiness = {
         "schema_version": "no_weight_ceiling_study_readiness_v0",
         "created_at": utc_now(),
@@ -729,17 +729,46 @@ def report_after_runtime(manifest_path: Path) -> int:
     return 0
 
 
-def write_residual_analysis_md(path: Path, summary: dict[str, Any]) -> None:
+def write_residual_analysis_md(
+    path: Path, summary: dict[str, Any], status: str = "runtime_incomplete"
+) -> None:
+    if status == "complete":
+        status_lines = [
+            "Status: complete for the current no-weight ceiling run.",
+            "",
+            "Residual clusters below are from the current real-model run across the public-synthetic slices.",
+            "",
+            "## Current Run Residuals",
+            "",
+        ]
+        tail_lines = [
+            "## Still Unmeasured",
+            "",
+            "- A1b web/tool grounding remains out of scope for this unit because it needs a source-capture contract.",
+            "- Seed files are small public-synthetic pilots; residual clusters need manual review before paper claims.",
+        ]
+    else:
+        status_lines = [
+            "Status: runtime-blocked for the full no-weight ceiling.",
+            "",
+            "Residual clusters below are from completed prior APD real-model evidence only. "
+            "A1a, A2-k, and the Brain Insight / Counterframe slices remain unmeasured in this package.",
+            "",
+            "## APD Completed Evidence",
+            "",
+        ]
+        tail_lines = [
+            "## Unmeasured Residuals",
+            "",
+            "- A1a self-context expansion may reduce missing-hinge and under-context failures, but no model output exists yet.",
+            "- A2-k may expose pass@k-style latent good answers, but candidate generations and verifier selection are not yet run.",
+            "- Brain Insight and Counterframe slices need the same arm outputs before cross-slice residual clusters can be claimed.",
+            "- A1b web/tool grounding remains out of scope for this unit because it needs a source-capture contract.",
+        ]
     lines = [
         "# No-Weight Ceiling Residual-Failure Analysis",
         "",
-        "Status: runtime-blocked for the full no-weight ceiling.",
-        "",
-        "Residual clusters below are from completed prior APD real-model evidence only. "
-        "A1a, A2-k, and the Brain Insight / Counterframe slices remain unmeasured in this package.",
-        "",
-        "## APD Completed Evidence",
-        "",
+        *status_lines,
     ]
     misses = summary.get("misses_by_arm_and_failure_type", {})
     if not misses:
@@ -752,22 +781,17 @@ def write_residual_analysis_md(path: Path, summary: dict[str, Any]) -> None:
         for failure_type, count in counter.items():
             lines.append(f"- `{failure_type}`: {count} misses")
         lines.append("")
-    lines.extend(
-        [
-            "## Unmeasured Residuals",
-            "",
-            "- A1a self-context expansion may reduce missing-hinge and under-context failures, but no model output exists yet.",
-            "- A2-k may expose pass@k-style latent good answers, but candidate generations and verifier selection are not yet run.",
-            "- Brain Insight and Counterframe slices need the same arm outputs before cross-slice residual clusters can be claimed.",
-            "- A1b web/tool grounding remains out of scope for this unit because it needs a source-capture contract.",
-        ]
-    )
+    lines.extend(tail_lines)
     write_text(path, "\n".join(lines) + "\n")
 
 
 def write_study_record(path: Path, run_id: str, report: dict[str, Any], readiness: dict[str, Any]) -> None:
     baseline = report.get("completed_external_baselines", {}).get("anti_pseudo_depth_v0")
-    metrics = baseline.get("metrics", {}) if isinstance(baseline, dict) else {}
+    metrics = (
+        baseline.get("metrics", {})
+        if report.get("status") != "complete" and isinstance(baseline, dict)
+        else {}
+    )
     lines = [
         "# No-Weight Ceiling Mini-Study v0",
         "",
@@ -865,13 +889,20 @@ def write_study_record(path: Path, run_id: str, report: dict[str, Any], readines
             "",
             "## Residual Failure Clusters",
             "",
-            "The only measured residuals are from APD A0/A2/A3 prior real-model evidence. "
-            "Cross-slice residual clusters cannot be claimed until the recorded GPU commands run.",
+            (
+                "Residual clusters are counted from current run misses by arm and failure type."
+                if report.get("status") == "complete"
+                else "The only measured residuals are from APD A0/A2/A3 prior real-model evidence. "
+                "Cross-slice residual clusters cannot be claimed until the recorded GPU commands run."
+            ),
             "",
             "## Ablation Interpretation",
             "",
             (
-                "The prior APD result suggests structured output improved over A0 and fixed-candidate "
+                "Interpret A2-k and A3 as test-time-compute ceilings over the same frozen model. "
+                "A learned intervention is justified only for residual clusters that survive these arms."
+                if report.get("status") == "complete"
+                else "The prior APD result suggests structured output improved over A0 and fixed-candidate "
                 "selection was strong on that slice, but this package does not yet measure whether "
                 "A1a or A2-k closes the remaining misses or whether the pattern transfers to Brain "
                 "Insight and Counterframe items."
@@ -879,8 +910,16 @@ def write_study_record(path: Path, run_id: str, report: dict[str, Any], readines
             "",
             "## Validity Threats",
             "",
-            "- Runtime is blocked locally; no new model outputs were generated for this run package.",
-            "- The APD evidence is prior real-model evidence, not a fresh multi-slice ceiling run.",
+            *(
+                [
+                    "- The same frozen model is used for generation and verifier/judge selection, so judge bias is a serious validity threat.",
+                ]
+                if report.get("status") == "complete"
+                else [
+                    "- Runtime is blocked locally; no new model outputs were generated for this run package.",
+                    "- The APD evidence is prior real-model evidence, not a fresh multi-slice ceiling run.",
+                ]
+            ),
             "- Seed files are small public-synthetic pilots and cannot support broad model-improvement claims.",
             "- LLM-as-judge comparisons may be biased; manual review remains necessary for paper claims.",
             "- A1b web/tool grounding is unmeasured and requires a source-capture contract.",
