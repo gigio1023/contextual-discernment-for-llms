@@ -79,6 +79,7 @@ def parse_transformers_args(command: list[str]) -> SimpleNamespace:
         torch_dtype=str(flag_value(command, "--torch-dtype", "float16")),
         load_in_4bit=has_flag(command, "--load-in-4bit"),
         trust_remote_code=has_flag(command, "--trust-remote-code"),
+        batch_size=int(str(flag_value(command, "--batch-size", "4"))),
         limit=int(str(flag_value(command, "--limit"))) if flag_value(command, "--limit") else None,
         validate_only=has_flag(command, "--validate-only"),
         overwrite=has_flag(command, "--overwrite"),
@@ -104,27 +105,47 @@ def run_transformers_command(
     torch, tokenizer, model = model_cache[cache_key]
 
     output_rows: list[dict[str, Any]] = []
-    for row in rows:
-        item_id = str(row["id"])
-        text = transformers_batch.generate_response(
-            torch=torch,
-            tokenizer=tokenizer,
-            model=model,
-            messages=transformers_batch.normalized_messages(row, args.batch_file),
-            max_new_tokens=args.max_new_tokens,
-            temperature=args.temperature,
-        )
-        if args.mode == "generation":
-            output_rows.append(
-                {
-                    "id": item_id,
-                    "arm": row["arm"],
-                    "response": text,
-                    "backend": "transformers-cuda",
-                    "model": args.model,
-                }
+    for chunk in transformers_batch.chunk_rows(rows, args.batch_size):
+        messages_batch = [transformers_batch.normalized_messages(row, args.batch_file) for row in chunk]
+        try:
+            texts = transformers_batch.generate_responses(
+                torch=torch,
+                tokenizer=tokenizer,
+                model=model,
+                messages_batch=messages_batch,
+                max_new_tokens=args.max_new_tokens,
+                temperature=args.temperature,
             )
-        else:
+        except RuntimeError as exc:
+            if args.batch_size <= 1 or "out of memory" not in str(exc).lower():
+                raise
+            if hasattr(torch.cuda, "empty_cache"):
+                torch.cuda.empty_cache()
+            texts = [
+                transformers_batch.generate_response(
+                    torch=torch,
+                    tokenizer=tokenizer,
+                    model=model,
+                    messages=messages,
+                    max_new_tokens=args.max_new_tokens,
+                    temperature=args.temperature,
+                )
+                for messages in messages_batch
+            ]
+        for row, text in zip(chunk, texts, strict=True):
+            item_id = str(row["id"])
+            if args.mode == "generation":
+                output_rows.append(
+                    {
+                        "id": item_id,
+                        "arm": row["arm"],
+                        "response": text,
+                        "backend": "transformers-cuda",
+                        "model": args.model,
+                    }
+                )
+                continue
+
             from run_judge_batch import parse_judge_payload
 
             prediction = parse_judge_payload(text, item_id)

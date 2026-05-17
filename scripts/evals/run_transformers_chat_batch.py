@@ -111,6 +111,7 @@ def load_model(args: argparse.Namespace) -> tuple[Any, Any, Any]:
     )
     if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
         tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
 
     model_kwargs: dict[str, Any] = {
         "trust_remote_code": args.trust_remote_code,
@@ -161,6 +162,44 @@ def generate_response(
     return text
 
 
+def generate_responses(
+    torch: Any,
+    tokenizer: Any,
+    model: Any,
+    messages_batch: list[list[dict[str, str]]],
+    max_new_tokens: int,
+    temperature: float,
+) -> list[str]:
+    prompts = [render_chat(tokenizer, messages) for messages in messages_batch]
+    inputs = tokenizer(prompts, return_tensors="pt", padding=True)
+    inputs = {key: value.to("cuda") for key, value in inputs.items()}
+    do_sample = temperature > 0
+    kwargs: dict[str, Any] = {
+        "max_new_tokens": max_new_tokens,
+        "do_sample": do_sample,
+        "pad_token_id": tokenizer.eos_token_id,
+    }
+    if do_sample:
+        kwargs["temperature"] = temperature
+    with torch.inference_mode():
+        output = model.generate(**inputs, **kwargs)
+    prompt_width = inputs["input_ids"].shape[-1]
+    texts: list[str] = []
+    for index in range(len(messages_batch)):
+        generated = output[index][prompt_width:]
+        text = tokenizer.decode(generated, skip_special_tokens=True).strip()
+        if not text:
+            raise ValueError("model returned empty assistant content")
+        texts.append(text)
+    return texts
+
+
+def chunk_rows(rows: list[dict[str, Any]], size: int) -> list[list[dict[str, Any]]]:
+    if size < 1:
+        raise ValueError("batch size must be >= 1")
+    return [rows[index : index + size] for index in range(0, len(rows), size)]
+
+
 def run_batch(args: argparse.Namespace) -> int:
     rows = read_jsonl(args.batch_file)
     validate_rows(rows, args.batch_file, args.mode)
@@ -178,27 +217,47 @@ def run_batch(args: argparse.Namespace) -> int:
 
     torch, tokenizer, model = load_model(args)
     output_rows: list[dict[str, Any]] = []
-    for row in rows:
-        item_id = str(row["id"])
-        text = generate_response(
-            torch=torch,
-            tokenizer=tokenizer,
-            model=model,
-            messages=normalized_messages(row, args.batch_file),
-            max_new_tokens=args.max_new_tokens,
-            temperature=args.temperature,
-        )
-        if args.mode == "generation":
-            output_rows.append(
-                {
-                    "id": item_id,
-                    "arm": row["arm"],
-                    "response": text,
-                    "backend": "transformers-cuda",
-                    "model": args.model,
-                }
+    for chunk in chunk_rows(rows, args.batch_size):
+        messages_batch = [normalized_messages(row, args.batch_file) for row in chunk]
+        try:
+            texts = generate_responses(
+                torch=torch,
+                tokenizer=tokenizer,
+                model=model,
+                messages_batch=messages_batch,
+                max_new_tokens=args.max_new_tokens,
+                temperature=args.temperature,
             )
-        else:
+        except RuntimeError as exc:
+            if args.batch_size <= 1 or "out of memory" not in str(exc).lower():
+                raise
+            if hasattr(torch.cuda, "empty_cache"):
+                torch.cuda.empty_cache()
+            texts = [
+                generate_response(
+                    torch=torch,
+                    tokenizer=tokenizer,
+                    model=model,
+                    messages=messages,
+                    max_new_tokens=args.max_new_tokens,
+                    temperature=args.temperature,
+                )
+                for messages in messages_batch
+            ]
+        for row, text in zip(chunk, texts, strict=True):
+            item_id = str(row["id"])
+            if args.mode == "generation":
+                output_rows.append(
+                    {
+                        "id": item_id,
+                        "arm": row["arm"],
+                        "response": text,
+                        "backend": "transformers-cuda",
+                        "model": args.model,
+                    }
+                )
+                continue
+
             from run_judge_batch import parse_judge_payload
 
             prediction = parse_judge_payload(text, item_id)
@@ -234,6 +293,7 @@ def main() -> int:
     parser.add_argument("--torch-dtype", choices=("auto", "float16", "bfloat16", "float32"), default="float16")
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--trust-remote-code", action="store_true")
+    parser.add_argument("--batch-size", default=4, type=int)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--validate-only", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
