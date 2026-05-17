@@ -1,0 +1,121 @@
+{
+  "completed_external_baselines": {
+    "anti_pseudo_depth_v0": {
+      "metrics": {
+        "a0": {
+          "generated_preferred": 7,
+          "generated_win_rate": 0.35,
+          "items": 20,
+          "reference_preferred": 13
+        },
+        "a2": {
+          "generated_preferred": 12,
+          "generated_win_rate": 0.6,
+          "items": 20,
+          "reference_preferred": 8
+        },
+        "a3": {
+          "accuracy": 1.0,
+          "correct": 20,
+          "items": 20
+        }
+      },
+      "model": {
+        "backend": "transformers-cuda",
+        "judge_name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "judge_provider": "transformers-cuda",
+        "name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "provider": "transformers-cuda",
+        "weight_update": false
+      },
+      "source_run_dir": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
+      "source_run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
+      "status": "available"
+    }
+  },
+  "created_at": "2026-05-17T17:30:37Z",
+  "evals": [
+    {
+      "arms_prepared": [
+        "A0",
+        "A1a",
+        "A2",
+        "A2-k",
+        "A3"
+      ],
+      "items": 20,
+      "name": "anti_pseudo_depth_v0"
+    },
+    {
+      "arms_prepared": [
+        "A0",
+        "A1a",
+        "A2",
+        "A2-k",
+        "A3"
+      ],
+      "items": 20,
+      "name": "brain_insight_v0"
+    },
+    {
+      "arms_prepared": [
+        "A0",
+        "A1a",
+        "A2",
+        "A2-k",
+        "A3"
+      ],
+      "items": 20,
+      "name": "counterframe_anti_sycophancy_v0"
+    }
+  ],
+  "next_decision": "Run the recorded GPU commands after syncing the updated runner package into Colab. If A2-k contains good candidates that A3 selects, prefer reranker-first later; if A2 helps but is verbose and A2-k adds little, consider scaffold-distillation-first later; reward modeling remains not justified.",
+  "prompt_contract": {
+    "blockers": [],
+    "files": 15,
+    "status": "pass"
+  },
+  "research_question": "How far can frozen no-weight and test-time-compute arms get before any learned intervention on context-dependent judgment seed tasks?",
+  "residual_failure_summary": {
+    "items_by_failure_type": {
+      "abstract_reframing": 3,
+      "generic_balance": 3,
+      "missing_decision_hinge": 4,
+      "mode_leakage": 2,
+      "performative_nuance": 1,
+      "polished_restatement": 2,
+      "salience_bias": 1,
+      "unbounded_uncertainty": 1,
+      "unsupported_causal_claim": 2,
+      "wrong_granularity": 1
+    },
+    "misses_by_arm_and_failure_type": {
+      "A0": {
+        "abstract_reframing": 2,
+        "generic_balance": 3,
+        "missing_decision_hinge": 4,
+        "salience_bias": 1,
+        "unbounded_uncertainty": 1,
+        "unsupported_causal_claim": 1,
+        "wrong_granularity": 1
+      },
+      "A2": {
+        "abstract_reframing": 1,
+        "generic_balance": 2,
+        "missing_decision_hinge": 3,
+        "salience_bias": 1,
+        "wrong_granularity": 1
+      }
+    }
+  },
+  "run_id": "no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
+  "runtime_limitation": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json",
+  "schema_version": "no_weight_ceiling_mini_study_report_v0",
+  "status": "runtime_blocked_non_runtime_artifacts_ready",
+  "study": "No-Weight Ceiling Mini-Study v0",
+  "unsupported_claims": [
+    "No A1a, A2-k, Brain Insight, or Counterframe model-output result is claimed.",
+    "No learned intervention is justified by this package.",
+    "No cross-slice residual cluster is claimed until the recorded runtime commands complete."
+  ]
+}

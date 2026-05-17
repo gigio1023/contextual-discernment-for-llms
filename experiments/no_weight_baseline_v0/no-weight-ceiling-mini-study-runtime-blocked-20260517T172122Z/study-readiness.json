@@ -1,0 +1,22 @@
+{
+  "blockers": [
+    {
+      "description": "The local Codex process does not expose a usable CUDA/Transformers runtime. No mock output is accepted as model evidence for this study.",
+      "id": "gpu_runtime_not_available_to_codex_process",
+      "kind": "runtime"
+    },
+    {
+      "description": "A1b web/tool grounding was not run because source capture is a separate study.",
+      "id": "a1b_not_in_scope",
+      "kind": "method_scope"
+    }
+  ],
+  "completion_basis": "This satisfies the fallback gate only: all non-runtime artifacts are complete and the exact runtime blocker and next commands are recorded.",
+  "created_at": "2026-05-17T17:30:37Z",
+  "empirical_package_ready": false,
+  "non_runtime_artifacts_complete": true,
+  "prompt_contract_status": "pass",
+  "run_id": "no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
+  "schema_version": "no_weight_ceiling_study_readiness_v0",
+  "status": "runtime_blocked"
+}
