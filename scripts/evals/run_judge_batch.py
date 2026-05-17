@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -74,7 +75,7 @@ def parse_judge_payload(raw_text: str, item_id: str) -> dict[str, Any]:
 
     try:
         data = json.loads(text)
-    except json.JSONDecodeError as exc:
+    except json.JSONDecodeError:
         data = extract_single_json_object(text, item_id)
     if not isinstance(data, dict):
         raise ValueError(f"{item_id}: judge response must be a JSON object")
@@ -99,8 +100,43 @@ def extract_single_json_object(text: str, item_id: str) -> dict[str, Any]:
     if len(matches) == 1:
         return matches[0]
     if len(matches) > 1:
+        valid_matches = [match for match in matches if match.get("winner") in ANSWER_LABELS]
+        winners = {str(match.get("winner")) for match in valid_matches}
+        if len(winners) == 1:
+            valid_matches[0]["parse_warning"] = "multiple_json_objects_same_winner"
+            return valid_matches[0]
         raise ValueError(f"{item_id}: judge response contains multiple JSON objects")
+
+    fallback = extract_winner_from_text(text)
+    if fallback is not None:
+        return {
+            "winner": fallback,
+            "confidence": 0.0,
+            "reason": "Recovered from a non-JSON judge response with an unambiguous winner label.",
+            "failure_type_if_any": "judge_format_violation",
+            "parse_warning": "non_json_unambiguous_winner_label",
+        }
     raise ValueError(f"{item_id}: judge response must contain one JSON object")
+
+
+def extract_winner_from_text(text: str) -> str | None:
+    winner_patterns = [
+        r"\bwinner\b\s*[:=\-]\s*[\"']?(answer_[12])\b",
+        r"\bwinning answer\b\s*[:=\-]\s*[\"']?(answer_[12])\b",
+        r"\bbetter answer\b\s*(?:is|:)\s*[\"']?(answer_[12])\b",
+        r"\bprefer(?:red)?\b.*?\b(answer_[12])\b",
+    ]
+    for pattern in winner_patterns:
+        matches = re.findall(pattern, text, flags=re.IGNORECASE | re.DOTALL)
+        normalized = {match.lower() for match in matches}
+        if len(normalized) == 1:
+            return normalized.pop()
+
+    labels = re.findall(r"\banswer_[12]\b", text, flags=re.IGNORECASE)
+    normalized_labels = {label.lower() for label in labels}
+    if len(normalized_labels) == 1:
+        return normalized_labels.pop()
+    return None
 
 
 def http_chat_completion_content(

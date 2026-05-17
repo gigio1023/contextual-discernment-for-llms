@@ -205,10 +205,11 @@ def run_batch(args: argparse.Namespace) -> int:
             output_row = {
                 "id": item_id,
                 "winner": prediction["winner"],
+                "raw_response": text,
                 "backend": "transformers-cuda",
                 "model": args.model,
             }
-            for optional_field in ("confidence", "reason", "failure_type_if_any"):
+            for optional_field in ("confidence", "reason", "failure_type_if_any", "parse_warning"):
                 if optional_field in prediction:
                     output_row[optional_field] = prediction[optional_field]
             output_rows.append(output_row)
