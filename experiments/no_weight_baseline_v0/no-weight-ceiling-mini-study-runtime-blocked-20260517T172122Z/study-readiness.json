@@ -6,6 +6,11 @@
       "kind": "runtime"
     },
     {
+      "description": "Active Colab T4 attempts reached real model loading and partial APD execution, but the runtime disconnected or stalled during the first large A2-k generation command before a complete artifact could be transferred back.",
+      "id": "colab_t4_a2k_generation_session_instability",
+      "kind": "runtime"
+    },
+    {
       "description": "A1b web/tool grounding was not run because source capture is a separate study.",
       "id": "a1b_not_in_scope",
       "kind": "method_scope"

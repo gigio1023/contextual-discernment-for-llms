@@ -5,7 +5,7 @@
   "mode": "ralph-lite-research",
   "active_goal": "Advance Contextual Discernment for LLMs as professional LLM/post-training research by measuring context-dependent judgment failures in underspecified decision tasks, comparing no-weight and test-time-compute baselines before any learned intervention.",
   "phase": "no_weight_ceiling_mini_study_v0",
-  "status": "runtime_blocked_non_runtime_artifacts_ready",
+  "status": "runtime_blocked_after_colab_t4_attempts",
   "active_batch": {
     "name": "No-Weight Ceiling Mini-Study v0",
     "scope": "60 public-synthetic items across anti_pseudo_depth_v0, brain_insight_v0, and counterframe_anti_sycophancy_v0",
@@ -32,18 +32,19 @@
     "results": {
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "provider": "transformers-cuda",
-      "runtime": "blocked in local Codex process; exact Colab T4 commands recorded",
+      "runtime": "blocked after active Colab T4 attempts; exact resume command recorded",
       "items_prepared": 60,
       "a2k_samples_per_item": 3,
       "prompt_contract_status": "pass",
-      "empirical_status": "No new multi-slice model outputs are claimed in this package.",
+      "empirical_status": "No new multi-slice model outputs are claimed. Colab T4 attempts reached real model loading and partial APD execution but did not complete A2-k or transfer a complete run package.",
       "prior_apd_baseline": {
         "run_id": "anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z",
         "a0_generated_preferred": "7/20 = 0.35",
         "a2_generated_preferred": "12/20 = 0.60",
         "a3_fixed_candidate_accuracy": "20/20 = 1.00"
       },
-      "study_readiness_status": "runtime_blocked"
+      "study_readiness_status": "runtime_blocked_after_colab_t4_attempts",
+      "latest_runtime_attempt_record": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-attempts-20260517-colab-t4.md"
     }
   },
   "a2k_mini_study": {
@@ -73,7 +74,7 @@
   },
   "no_weight_ceiling_mini_study": {
     "name": "No-Weight Ceiling Mini-Study v0",
-    "status": "runtime_blocked_non_runtime_artifacts_ready",
+    "status": "runtime_blocked_after_colab_t4_attempts",
     "run_id": "no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
     "artifact_dir": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
     "scope": "Three public-synthetic 20-item slices: anti_pseudo_depth_v0, brain_insight_v0, counterframe_anti_sycophancy_v0.",
@@ -91,6 +92,7 @@
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/manifest.json",
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/prompt_contract.json",
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json",
+      "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-attempts-20260517-colab-t4.md",
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/run-command-log.jsonl",
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/report.json",
       "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/item-results.jsonl",
@@ -105,9 +107,9 @@
       "A2-k batch, selection, conversion, and no-weight ceiling runtime handoff support now exist.",
       "report-after-runtime now aggregates completed scoring outputs into report, item-level outputs, readiness, residual analysis, and study record."
     ],
-    "runtime_blocker": "The local Codex process has no usable CUDA/Transformers runtime. The package records exact_next_commands for the VS Code Colab T4 path.",
-    "result_summary": "No new multi-slice empirical result is claimed. The package includes prior real APD baseline evidence only: A0 generated preferred 7/20, A2 generated preferred 12/20, and A3 fixed-candidate accuracy 20/20.",
-    "next_decision": "Run runtime-limitation.json exact_next_commands on the Colab T4 clone after syncing the updated repository, then rerun report-after-runtime and decide whether residual failures justify reranker-first or scaffold-distillation-first work. Reward modeling remains unjustified."
+    "runtime_blocker": "The local Codex process has no usable CUDA/Transformers runtime. Active Colab T4 attempts reached real model loading and partial APD execution, but the first large A2-k generation command stalled or disconnected before a complete artifact could be transferred back.",
+    "result_summary": "No new multi-slice empirical result is claimed. The package includes prior real APD baseline evidence only: A0 generated preferred 7/20, A2 generated preferred 12/20, and A3 fixed-candidate accuracy 20/20. The current attempt produced runner fixes but not a complete A2-k/A3 cross-slice empirical package.",
+    "next_decision": "Run the patched, committed runtime runner from --start-at 16 on a non-ephemeral GPU session or a Colab session with enough wall-clock stability, transfer artifacts back, then rerun report-after-runtime. Reward modeling remains unjustified."
   },
   "runtime_access": {
     "preferred_gpu_path": "test.ipynb opened in VS Code with a Colab-backed Jupyter/ipykernel connection when available",
@@ -179,7 +181,7 @@
       "the learned intervention will be compared against the best no-weight/test-time-compute arm, not only A0"
     ]
   },
-  "next_decisive_artifact": "real GPU execution of experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json exact_next_commands after syncing the updated repo into the Colab T4 clone, followed by report-after-runtime",
+  "next_decisive_artifact": "real GPU execution of the patched runtime runner from --start-at 16 for experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json on a stable GPU session, followed by artifact transfer and report-after-runtime",
   "known_non_decisive_artifacts": [
     "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/evidence-package.json"
   ],
@@ -193,8 +195,8 @@
     {
       "id": "no_weight_ceiling_runtime_execution_blocked",
       "kind": "runtime-access-blocker",
-      "description": "The three-slice no-weight ceiling package, A1a/A2-k runner support, verifier-selection support, and report-after-runtime path exist, but no fresh multi-slice empirical run was completed because the local Codex process has no torch/CUDA runtime.",
-      "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-limitation.json"
+      "description": "The three-slice no-weight ceiling package, A1a/A2-k runner support, verifier-selection support, report-after-runtime path, parser fix, batched inference support, and resume support exist. Active Colab T4 attempts still did not complete the first A2-k generation command because the session stalled or disconnected before artifacts could be transferred back.",
+      "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/runtime-attempts-20260517-colab-t4.md"
     }
   ],
   "resume_policy": {
