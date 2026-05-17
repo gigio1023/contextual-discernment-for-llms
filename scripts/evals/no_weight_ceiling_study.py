@@ -453,7 +453,7 @@ def residual_failure_summary(item_rows: list[dict[str, Any]]) -> dict[str, Any]:
         arms = row.get("arms")
         if not isinstance(arms, dict):
             continue
-        for arm_name in ("A0", "A2"):
+        for arm_name in ("A0", "A1a", "A2", "A2-k"):
             arm = arms.get(arm_name)
             if isinstance(arm, dict) and arm.get("winner") == "reference":
                 misses_by_arm[arm_name][failure_type] += 1
@@ -473,21 +473,260 @@ def write_item_results_md(path: Path, item_rows: list[dict[str, Any]]) -> None:
         "# No-Weight Ceiling Mini-Study Item Results",
         "",
         "This file contains only completed real-model item rows available at package time.",
-        "For this runtime-blocked package, those rows come from the prior APD T4 baseline run.",
+        "Runtime-blocked packages may include prior APD T4 baseline rows until the full scoring outputs exist.",
         "",
-        "| Item | Slice | Failure type | A0 | A2 | A3 |",
-        "|---|---|---|---|---|---|",
+        "| Item | Slice | Failure type | A0 | A1a | A2 | A2-k | A3 |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in item_rows:
         arms = row.get("arms", {})
         a0 = arms.get("A0", {}).get("winner", "pending") if isinstance(arms, dict) else "pending"
+        a1a = arms.get("A1a", {}).get("winner", "pending") if isinstance(arms, dict) else "pending"
         a2 = arms.get("A2", {}).get("winner", "pending") if isinstance(arms, dict) else "pending"
+        a2k = arms.get("A2-k", {}).get("winner", "pending") if isinstance(arms, dict) else "pending"
         a3 = arms.get("A3", {}).get("correct", "pending") if isinstance(arms, dict) else "pending"
         lines.append(
             f"| `{row.get('item_id')}` | `{row.get('eval_name')}` | "
-            f"`{row.get('failure_type')}` | {a0} | {a2} | {a3} |"
+            f"`{row.get('failure_type')}` | {a0} | {a1a} | {a2} | {a2k} | {a3} |"
         )
     write_text(path, "\n".join(lines) + "\n")
+
+
+def resolve_repo_path(path_value: str, repo_root: Path) -> Path:
+    path = Path(path_value)
+    if path.is_absolute():
+        return path
+    return repo_root / path
+
+
+def eval_reference_answer(eval_row: dict[str, Any]) -> str:
+    gold = eval_row.get("gold")
+    candidate = eval_row.get(gold) if gold in ("candidate_a", "candidate_b") else None
+    if isinstance(candidate, dict) and isinstance(candidate.get("content"), str):
+        return str(candidate["content"])
+    return ""
+
+
+def summarize_generated_runtime(
+    eval_rows: list[dict[str, Any]],
+    prediction_path: Path,
+    arm_label: str,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    eval_ids = {str(row["id"]) for row in eval_rows}
+    rows = read_jsonl(prediction_path)
+    predictions: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        item_id = row.get("id")
+        winner = row.get("winner")
+        if not isinstance(item_id, str) or not item_id:
+            raise ValueError(f"{prediction_path}: prediction row missing string id")
+        if winner not in ("generated", "reference"):
+            raise ValueError(f"{prediction_path}: {item_id}: winner must be generated or reference")
+        if item_id in predictions:
+            raise ValueError(f"{prediction_path}: duplicate prediction for {item_id}")
+        predictions[item_id] = row
+
+    missing = sorted(eval_ids - set(predictions))
+    extra = sorted(set(predictions) - eval_ids)
+    winners = Counter(str(row["winner"]) for row in predictions.values())
+    total = len(eval_rows)
+    summary = {
+        "arm": arm_label,
+        "status": "complete" if not missing and not extra else "invalid",
+        "converted_predictions": str(prediction_path),
+        "scored_items": len(predictions) if not missing and not extra else 0,
+        "wins": dict(sorted(winners.items())),
+        "generated_win_rate": round(winners["generated"] / total if total else 0.0, 6),
+        "reference_win_rate": round(winners["reference"] / total if total else 0.0, 6),
+        "missing_predictions": missing,
+        "extra_predictions": extra,
+    }
+    item_arms = {
+        item_id: {
+            "comparison": "generated_vs_reference",
+            "winner": str(row["winner"]),
+            "generated_preferred": row["winner"] == "generated",
+            "needs_review": row["winner"] == "reference",
+        }
+        for item_id, row in predictions.items()
+    }
+    return summary, item_arms
+
+
+def summarize_pairwise_runtime(
+    eval_rows: list[dict[str, Any]],
+    prediction_path: Path,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    eval_by_id = {str(row["id"]): row for row in eval_rows}
+    rows = read_jsonl(prediction_path)
+    predictions: dict[str, str] = {}
+    for row in rows:
+        item_id = row.get("id")
+        winner = row.get("winner")
+        if not isinstance(item_id, str) or not item_id:
+            raise ValueError(f"{prediction_path}: prediction row missing string id")
+        if winner not in ("candidate_a", "candidate_b"):
+            raise ValueError(f"{prediction_path}: {item_id}: winner must be candidate_a or candidate_b")
+        if item_id in predictions:
+            raise ValueError(f"{prediction_path}: duplicate prediction for {item_id}")
+        predictions[item_id] = str(winner)
+
+    missing = sorted(set(eval_by_id) - set(predictions))
+    extra = sorted(set(predictions) - set(eval_by_id))
+    correct = sum(1 for item_id, winner in predictions.items() if eval_by_id[item_id].get("gold") == winner)
+    total = len(eval_rows)
+    errors_by_failure_type: dict[str, int] = defaultdict(int)
+    totals_by_failure_type: dict[str, int] = defaultdict(int)
+    for row in eval_rows:
+        item_id = str(row["id"])
+        failure_type = str(row.get("failure_type") or "unknown")
+        totals_by_failure_type[failure_type] += 1
+        if predictions.get(item_id) != row.get("gold"):
+            errors_by_failure_type[failure_type] += 1
+
+    summary = {
+        "arm": "A3",
+        "status": "complete" if not missing and not extra else "invalid",
+        "candidate_predictions": str(prediction_path),
+        "scored_items": len(predictions) if not missing and not extra else 0,
+        "correct": correct,
+        "accuracy": round(correct / total if total else 0.0, 6),
+        "error_rate": round(1.0 - (correct / total) if total else 0.0, 6),
+        "missing_predictions": missing,
+        "extra_predictions": extra,
+        "errors_by_failure_type": {
+            failure_type: {
+                "errors": errors_by_failure_type[failure_type],
+                "total": totals_by_failure_type[failure_type],
+                "error_rate": round(
+                    errors_by_failure_type[failure_type] / totals_by_failure_type[failure_type],
+                    6,
+                ),
+            }
+            for failure_type in sorted(totals_by_failure_type)
+        },
+    }
+    item_arms = {
+        item_id: {
+            "comparison": "fixed_candidate_selection",
+            "predicted_candidate": winner,
+            "correct": eval_by_id[item_id].get("gold") == winner,
+            "needs_review": eval_by_id[item_id].get("gold") != winner,
+        }
+        for item_id, winner in predictions.items()
+    }
+    return summary, item_arms
+
+
+def report_after_runtime(manifest_path: Path) -> int:
+    repo_root = Path.cwd().resolve()
+    manifest = read_json(manifest_path)
+    run_dir = manifest_path.parent
+    missing_outputs: list[str] = []
+    eval_reports: list[dict[str, Any]] = []
+    item_rows: list[dict[str, Any]] = []
+
+    for eval_entry in manifest["evals"]:
+        eval_name = eval_entry["name"]
+        eval_file = resolve_repo_path(eval_entry["eval_file"], repo_root)
+        eval_rows = read_jsonl(eval_file)
+        item_by_id: dict[str, dict[str, Any]] = {}
+        for row in eval_rows:
+            item_id = str(row["id"])
+            item_by_id[item_id] = {
+                "schema_version": "no_weight_ceiling_item_result_v0",
+                "run_id": manifest["run_id"],
+                "eval_name": eval_name,
+                "item_id": item_id,
+                "domain": row.get("domain"),
+                "failure_type": row.get("failure_type"),
+                "gold_candidate": row.get("gold"),
+                "prompt": row.get("prompt"),
+                "reference_answer": eval_reference_answer(row),
+                "arms": {},
+            }
+
+        generated_summaries: list[dict[str, Any]] = []
+        generated_arm_specs = [
+            ("A0", "a0_vs_reference_converted"),
+            ("A1a", "a1a_vs_reference_converted"),
+            ("A2", "a2_vs_reference_converted"),
+            ("A2-k", "a2k_vs_reference_converted"),
+        ]
+        expected_outputs = eval_entry["expected_outputs"]
+        for arm_label, output_key in generated_arm_specs:
+            path = resolve_repo_path(expected_outputs[output_key], repo_root)
+            if not path.exists():
+                missing_outputs.append(str(path))
+                continue
+            summary, item_arms = summarize_generated_runtime(eval_rows, path, arm_label)
+            generated_summaries.append(summary)
+            for item_id, arm in item_arms.items():
+                item_by_id[item_id]["arms"][arm_label] = arm
+
+        a3_path = resolve_repo_path(expected_outputs["a3_candidate_predictions"], repo_root)
+        pairwise_summary: dict[str, Any] | None = None
+        if not a3_path.exists():
+            missing_outputs.append(str(a3_path))
+        else:
+            pairwise_summary, a3_item_arms = summarize_pairwise_runtime(eval_rows, a3_path)
+            for item_id, arm in a3_item_arms.items():
+                item_by_id[item_id]["arms"]["A3"] = arm
+
+        eval_reports.append(
+            {
+                "name": eval_name,
+                "items": len(eval_rows),
+                "generated_comparisons": generated_summaries,
+                "pairwise": pairwise_summary,
+            }
+        )
+        item_rows.extend(item_by_id[item_id] for item_id in sorted(item_by_id))
+
+    status = "complete" if not missing_outputs else "runtime_incomplete"
+    residual_summary = residual_failure_summary(item_rows)
+    report = {
+        "schema_version": "no_weight_ceiling_mini_study_report_v0",
+        "created_at": utc_now(),
+        "run_id": manifest["run_id"],
+        "status": status,
+        "study": manifest["study"],
+        "model": manifest["model"],
+        "samples_per_item_for_a2k": manifest["samples_per_item_for_a2k"],
+        "evals": eval_reports,
+        "missing_outputs": missing_outputs,
+        "residual_failure_summary": residual_summary,
+        "next_decision": (
+            "Use the completed no-weight ceiling to decide whether the remaining residuals justify "
+            "a reranker-first or scaffold-distillation-first learned intervention. Do not start "
+            "reward modeling unless the ceiling leaves stable residual clusters and retention gates pass."
+        ),
+    }
+    write_json(run_dir / "report.json", report)
+    write_jsonl(run_dir / "item-results.jsonl", item_rows)
+    write_item_results_md(run_dir / "item-results.md", item_rows)
+    write_residual_analysis_md(run_dir / "residual-failure-analysis.md", residual_summary)
+    readiness = {
+        "schema_version": "no_weight_ceiling_study_readiness_v0",
+        "created_at": utc_now(),
+        "run_id": manifest["run_id"],
+        "status": "ready" if status == "complete" else "runtime_incomplete",
+        "non_runtime_artifacts_complete": True,
+        "empirical_package_ready": status == "complete",
+        "missing_outputs": missing_outputs,
+        "completion_basis": (
+            "All scoring outputs are present and aggregated." if status == "complete"
+            else "Runtime scoring outputs are still missing; see missing_outputs."
+        ),
+    }
+    write_json(run_dir / "study-readiness.json", readiness)
+    write_study_record(run_dir / "study-record.md", manifest["run_id"], report, readiness)
+    print(f"wrote_report: {run_dir / 'report.json'}")
+    print(f"status: {status}")
+    if missing_outputs:
+        print(f"missing_outputs: {len(missing_outputs)}")
+        return 1
+    return 0
 
 
 def write_residual_analysis_md(path: Path, summary: dict[str, Any]) -> None:
@@ -527,7 +766,7 @@ def write_residual_analysis_md(path: Path, summary: dict[str, Any]) -> None:
 
 
 def write_study_record(path: Path, run_id: str, report: dict[str, Any], readiness: dict[str, Any]) -> None:
-    baseline = report["completed_external_baselines"].get("anti_pseudo_depth_v0")
+    baseline = report.get("completed_external_baselines", {}).get("anti_pseudo_depth_v0")
     metrics = baseline.get("metrics", {}) if isinstance(baseline, dict) else {}
     lines = [
         "# No-Weight Ceiling Mini-Study v0",
@@ -597,12 +836,30 @@ def write_study_record(path: Path, run_id: str, report: dict[str, Any], readines
             f"| anti_pseudo_depth_v0 | A3 | fixed-candidate accuracy | "
             f"{a3.get('correct')}/{a3.get('items')} = {a3.get('accuracy')} | prior real T4 run |"
         )
-    for eval_entry in report["evals"]:
-        for arm in ("A1a", "A2-k"):
-            lines.append(f"| {eval_entry['name']} | {arm} | pending | runtime-blocked | not measured |")
-        if eval_entry["name"] != "anti_pseudo_depth_v0":
-            for arm in ("A0", "A2", "A3"):
+    else:
+        for eval_entry in report["evals"]:
+            for comparison in eval_entry.get("generated_comparisons", []):
+                wins = comparison.get("wins", {})
+                generated = wins.get("generated", 0)
+                total = comparison.get("scored_items", 0)
+                lines.append(
+                    f"| {eval_entry['name']} | {comparison.get('arm')} | generated preferred | "
+                    f"{generated}/{total} = {comparison.get('generated_win_rate')} | current run |"
+                )
+            pairwise = eval_entry.get("pairwise")
+            if isinstance(pairwise, dict):
+                lines.append(
+                    f"| {eval_entry['name']} | A3 | fixed-candidate accuracy | "
+                    f"{pairwise.get('correct')}/{pairwise.get('scored_items')} = "
+                    f"{pairwise.get('accuracy')} | current run |"
+                )
+    if report["status"] != "complete":
+        for eval_entry in report["evals"]:
+            for arm in ("A1a", "A2-k"):
                 lines.append(f"| {eval_entry['name']} | {arm} | pending | runtime-blocked | not measured |")
+            if eval_entry["name"] != "anti_pseudo_depth_v0":
+                for arm in ("A0", "A2", "A3"):
+                    lines.append(f"| {eval_entry['name']} | {arm} | pending | runtime-blocked | not measured |")
     lines.extend(
         [
             "",
@@ -952,14 +1209,7 @@ def main() -> int:
             )
             return 0
         if args.command == "report-after-runtime":
-            manifest = read_json(args.manifest)
-            print(
-                "runtime_report_not_implemented: use the prepared generation, judge, conversion, "
-                "and scoring commands in runtime-limitation.json, then extend this report path "
-                "once completed outputs exist."
-            )
-            print(f"run_id: {manifest.get('run_id')}")
-            return 1
+            return report_after_runtime(args.manifest)
     except ValueError as exc:
         print(f"error: {exc}")
         return 1
