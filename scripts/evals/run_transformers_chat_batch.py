@@ -36,6 +36,37 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
             handle.write(json.dumps(row, ensure_ascii=True, separators=(",", ":")) + "\n")
 
 
+def indexed_rows(rows: list[dict[str, Any]], source: Path) -> dict[str, dict[str, Any]]:
+    indexed: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        item_id = row.get("id")
+        if not isinstance(item_id, str) or not item_id:
+            raise ValueError(f"{source}: output row missing string id")
+        if item_id in indexed:
+            raise ValueError(f"{source}: duplicate output id {item_id}")
+        indexed[item_id] = row
+    return indexed
+
+
+def existing_output_index(output_file: Path, expected_ids: set[str]) -> dict[str, dict[str, Any]]:
+    if not output_file.exists():
+        return {}
+    existing = indexed_rows(read_jsonl(output_file), output_file)
+    extra = sorted(set(existing) - expected_ids)
+    if extra:
+        raise ValueError(f"{output_file}: existing output has unexpected ids: {', '.join(extra[:10])}")
+    return existing
+
+
+def ordered_output_rows(input_rows: list[dict[str, Any]], output_by_id: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for row in input_rows:
+        item_id = str(row["id"])
+        if item_id in output_by_id:
+            rows.append(output_by_id[item_id])
+    return rows
+
+
 def normalized_messages(row: dict[str, Any], source: Path) -> list[dict[str, str]]:
     item_id = row.get("id", "<unknown>")
     messages = row.get("messages")
@@ -215,9 +246,18 @@ def run_batch(args: argparse.Namespace) -> int:
     if args.output_file.exists() and not args.overwrite:
         raise ValueError(f"{args.output_file} already exists; pass --overwrite to replace it")
 
+    expected_ids = {str(row["id"]) for row in rows}
+    output_by_id = existing_output_index(args.output_file, expected_ids) if args.resume_existing else {}
+    remaining_rows = [row for row in rows if str(row["id"]) not in output_by_id]
+    if output_by_id:
+        print(f"resume_existing: {len(output_by_id)}/{len(rows)} rows already present", flush=True)
+    if not remaining_rows:
+        write_jsonl(args.output_file, ordered_output_rows(rows, output_by_id))
+        print(f"resume_existing: complete {len(output_by_id)}/{len(rows)} rows", flush=True)
+        return 0
+
     torch, tokenizer, model = load_model(args)
-    output_rows: list[dict[str, Any]] = []
-    for chunk in chunk_rows(rows, args.batch_size):
+    for chunk in chunk_rows(remaining_rows, args.batch_size):
         messages_batch = [normalized_messages(row, args.batch_file) for row in chunk]
         try:
             texts = generate_responses(
@@ -247,21 +287,19 @@ def run_batch(args: argparse.Namespace) -> int:
         for row, text in zip(chunk, texts, strict=True):
             item_id = str(row["id"])
             if args.mode == "generation":
-                output_rows.append(
-                    {
-                        "id": item_id,
-                        "arm": row["arm"],
-                        "response": text,
-                        "backend": "transformers-cuda",
-                        "model": args.model,
-                    }
-                )
+                output_by_id[item_id] = {
+                    "id": item_id,
+                    "arm": row["arm"],
+                    "response": text,
+                    "backend": "transformers-cuda",
+                    "model": args.model,
+                }
                 continue
 
             from run_judge_batch import parse_judge_payload
 
             prediction = parse_judge_payload(text, item_id)
-            output_row = {
+            output_by_id[item_id] = {
                 "id": item_id,
                 "winner": prediction["winner"],
                 "raw_response": text,
@@ -270,12 +308,15 @@ def run_batch(args: argparse.Namespace) -> int:
             }
             for optional_field in ("confidence", "reason", "failure_type_if_any", "parse_warning"):
                 if optional_field in prediction:
-                    output_row[optional_field] = prediction[optional_field]
-            output_rows.append(output_row)
+                    output_by_id[item_id][optional_field] = prediction[optional_field]
+        write_jsonl(args.output_file, ordered_output_rows(rows, output_by_id))
+        print(
+            f"progress: {args.output_file} {len(output_by_id)}/{len(rows)} rows",
+            flush=True,
+        )
 
-    write_jsonl(args.output_file, output_rows)
     print(f"mode: {args.mode}")
-    print(f"items: {len(output_rows)}")
+    print(f"items: {len(output_by_id)}")
     print(f"backend: transformers-cuda")
     print(f"model: {args.model}")
     print(f"output_file: {args.output_file}")
@@ -296,6 +337,7 @@ def main() -> int:
     parser.add_argument("--batch-size", default=4, type=int)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--resume-existing", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 

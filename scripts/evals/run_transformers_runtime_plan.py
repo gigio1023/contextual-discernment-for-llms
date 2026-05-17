@@ -83,6 +83,7 @@ def parse_transformers_args(command: list[str]) -> SimpleNamespace:
         limit=int(str(flag_value(command, "--limit"))) if flag_value(command, "--limit") else None,
         validate_only=has_flag(command, "--validate-only"),
         overwrite=has_flag(command, "--overwrite"),
+        resume_existing=True,
     )
 
 
@@ -98,14 +99,36 @@ def run_transformers_command(
     if args.output_file.exists() and not args.overwrite:
         raise ValueError(f"{args.output_file} already exists; pass --overwrite to replace it")
 
+    expected_ids = {str(row["id"]) for row in rows}
+    output_by_id = transformers_batch.existing_output_index(args.output_file, expected_ids)
+    remaining_rows = [row for row in rows if str(row["id"]) not in output_by_id]
+    if output_by_id:
+        print(
+            f"resume_existing: {args.output_file} {len(output_by_id)}/{len(rows)} rows already present",
+            flush=True,
+        )
+    if not remaining_rows:
+        transformers_batch.write_jsonl(
+            args.output_file,
+            transformers_batch.ordered_output_rows(rows, output_by_id),
+        )
+        print(f"resume_existing: {args.output_file} complete {len(output_by_id)}/{len(rows)} rows", flush=True)
+        return {
+            "mode": args.mode,
+            "items": len(output_by_id),
+            "backend": "transformers-cuda",
+            "model": args.model,
+            "output_file": str(args.output_file),
+            "resumed_existing": len(output_by_id),
+        }
+
     cache_key = (args.model, args.torch_dtype, bool(args.load_in_4bit), bool(args.trust_remote_code))
     if cache_key not in model_cache:
         torch, tokenizer, model = transformers_batch.load_model(args)
         model_cache[cache_key] = (torch, tokenizer, model)
     torch, tokenizer, model = model_cache[cache_key]
 
-    output_rows: list[dict[str, Any]] = []
-    for chunk in transformers_batch.chunk_rows(rows, args.batch_size):
+    for chunk in transformers_batch.chunk_rows(remaining_rows, args.batch_size):
         messages_batch = [transformers_batch.normalized_messages(row, args.batch_file) for row in chunk]
         try:
             texts = transformers_batch.generate_responses(
@@ -135,21 +158,19 @@ def run_transformers_command(
         for row, text in zip(chunk, texts, strict=True):
             item_id = str(row["id"])
             if args.mode == "generation":
-                output_rows.append(
-                    {
-                        "id": item_id,
-                        "arm": row["arm"],
-                        "response": text,
-                        "backend": "transformers-cuda",
-                        "model": args.model,
-                    }
-                )
+                output_by_id[item_id] = {
+                    "id": item_id,
+                    "arm": row["arm"],
+                    "response": text,
+                    "backend": "transformers-cuda",
+                    "model": args.model,
+                }
                 continue
 
             from run_judge_batch import parse_judge_payload
 
             prediction = parse_judge_payload(text, item_id)
-            output_row = {
+            output_by_id[item_id] = {
                 "id": item_id,
                 "winner": prediction["winner"],
                 "raw_response": text,
@@ -158,16 +179,23 @@ def run_transformers_command(
             }
             for optional_field in ("confidence", "reason", "failure_type_if_any", "parse_warning"):
                 if optional_field in prediction:
-                    output_row[optional_field] = prediction[optional_field]
-            output_rows.append(output_row)
+                    output_by_id[item_id][optional_field] = prediction[optional_field]
+        transformers_batch.write_jsonl(
+            args.output_file,
+            transformers_batch.ordered_output_rows(rows, output_by_id),
+        )
+        print(
+            f"progress: {args.output_file} {len(output_by_id)}/{len(rows)} rows",
+            flush=True,
+        )
 
-    transformers_batch.write_jsonl(args.output_file, output_rows)
     return {
         "mode": args.mode,
-        "items": len(output_rows),
+        "items": len(output_by_id),
         "backend": "transformers-cuda",
         "model": args.model,
         "output_file": str(args.output_file),
+        "resumed_existing": len(output_by_id) - len(remaining_rows),
     }
 
 
