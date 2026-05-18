@@ -1,0 +1,35 @@
+{
+  "blockers": [
+    {
+      "code": "mock_model_not_promotable",
+      "message": "Mock, smoke, fixture, or dummy model outputs can validate plumbing but cannot promote a pilot.",
+      "model_name": "mock-smoke",
+      "model_provider": null
+    },
+    {
+      "code": "materialization_only_report",
+      "message": "The report notes describe materialized prompts only, not completed model inference."
+    },
+    {
+      "code": "missing_required_eval",
+      "message": "The report is missing one or more required eval gates.",
+      "missing": [
+        "brain_insight_v0",
+        "capability_retention_v0",
+        "counterframe_anti_sycophancy_v0",
+        "personal_drift_v0"
+      ]
+    }
+  ],
+  "run_id": "anti-pseudo-depth-micro-study-local-mock",
+  "schema_version": "pilot_promotion_readiness_report_v0",
+  "source_report": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/report.json",
+  "status": "not_ready",
+  "target": "reranker",
+  "warnings": [
+    {
+      "code": "reranker_requires_candidate_pool_review",
+      "message": "A reranker pilot still requires a fixed candidate pool and preference-label audit."
+    }
+  ]
+}

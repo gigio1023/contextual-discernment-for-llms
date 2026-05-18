@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-05-17",
+  "data_gates": [
+    {
+      "name": "public_synthetic_lexical_decontamination",
+      "report_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/lexical_decontamination.json",
+      "required": true,
+      "type": "lexical_decontamination"
+    },
+    {
+      "name": "public_synthetic_semantic_overlap",
+      "report_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/semantic_overlap.json",
+      "required": false,
+      "type": "semantic_overlap"
+    }
+  ],
+  "eval_quality_gates": [
+    {
+      "eval_name": "anti_pseudo_depth_v0",
+      "name": "anti_pseudo_depth_seed_quality",
+      "report_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/seed_quality.json",
+      "required": true,
+      "status": "pass",
+      "type": "pairwise_seed_quality"
+    }
+  ],
+  "eval_taxonomy_gates": [
+    {
+      "eval_name": "anti_pseudo_depth_v0",
+      "name": "anti_pseudo_depth_failure_taxonomy",
+      "report_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/failure_taxonomy.json",
+      "required": true,
+      "status": "pass",
+      "type": "failure_taxonomy"
+    }
+  ],
+  "evals": [
+    {
+      "artifacts": {
+        "a0_generation_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_generation_batch.jsonl",
+        "a2_generation_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_generation_batch.jsonl",
+        "a3_judge_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_judge_batch.jsonl",
+        "a3_judge_key": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_judge_key.jsonl"
+      },
+      "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+      "expected_outputs": {
+        "a0_generations": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_generations.jsonl",
+        "a0_vs_reference_converted": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
+        "a0_vs_reference_judge_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_judge_batch.jsonl",
+        "a0_vs_reference_judge_predictions": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_judge_predictions.jsonl",
+        "a0_vs_reference_key": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_key.jsonl",
+        "a2_generations": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_generations.jsonl",
+        "a2_vs_reference_converted": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
+        "a2_vs_reference_judge_batch": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_judge_batch.jsonl",
+        "a2_vs_reference_judge_predictions": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_judge_predictions.jsonl",
+        "a2_vs_reference_key": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_key.jsonl",
+        "a3_candidate_predictions": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
+        "a3_judge_predictions": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_judge_predictions.jsonl"
+      },
+      "name": "anti_pseudo_depth_v0"
+    }
+  ],
+  "micro_study": {
+    "allowed_outcomes": [
+      "revise eval items",
+      "revise no-weight scaffold",
+      "expand public-synthetic eval",
+      "stop this branch"
+    ],
+    "disallowed_outcomes": [
+      "train adapter from this study",
+      "train reranker from this study",
+      "update model weights",
+      "export private traces"
+    ],
+    "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+    "eval_name": "anti_pseudo_depth_v0",
+    "hypothesis": "H1",
+    "item_count": 20,
+    "protocol": "docs/research/no-weight-micro-study-v0.md"
+  },
+  "model": {
+    "name": "mock-smoke",
+    "provider": null,
+    "weight_update": false
+  },
+  "notes": "Materialized prompt and judge batches only. No model inference has been run.",
+  "promotion_rule": "This micro-study can justify a larger no-weight eval run, but cannot justify adapter or reranker training by itself.",
+  "prompt_contract": {
+    "report_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/prompt_contract.json",
+    "required": true,
+    "status": "pass"
+  },
+  "run_config": {
+    "config_file": "configs/no_weight_baseline_v0/anti_pseudo_depth_micro_study.json",
+    "purpose": "Focused 20-item Anti-Pseudo-Depth no-weight micro-study run. Use this before expanding eval size, training adapters, or building a reranker pilot.",
+    "schema_version": "no_weight_baseline_run_config_v0"
+  },
+  "run_id": "anti-pseudo-depth-micro-study-local-mock",
+  "schema_version": "no_weight_baseline_manifest_v0",
+  "seed": 0
+}

@@ -1,0 +1,35 @@
+{
+  "aggregate_rows": 3,
+  "blockers": [
+    "critique field is incomplete: Methodological risk:",
+    "critique field is incomplete: Theoretical risk:",
+    "critique field is incomplete: Practical risk:",
+    "critique field is incomplete: Statistical risk:",
+    "critique field is incomplete: Reviewer risk:",
+    "decision field is incomplete: Reason:",
+    "decision field is incomplete: Decision category:",
+    "record still contains TODO markers"
+  ],
+  "decision_policy": {
+    "allowed_outcomes": [
+      "revise eval items",
+      "revise no-weight scaffold",
+      "expand public-synthetic eval",
+      "stop this branch"
+    ],
+    "config_file": "configs/no_weight_baseline_v0/anti_pseudo_depth_micro_study.json",
+    "decision_category": "TODO",
+    "disallowed_outcomes": [
+      "train adapter from this study",
+      "train reranker from this study",
+      "update model weights",
+      "export private traces"
+    ],
+    "missing_disallowed_outcomes": []
+  },
+  "miss_review_rows": 24,
+  "record_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/study-record.md",
+  "record_sha256": "c6b9c164f25c4851a560a9882bae236243923d65fe18d6bade0bb5a5045c512d",
+  "schema_version": "micro_study_record_readiness_v0",
+  "status": "not_ready"
+}

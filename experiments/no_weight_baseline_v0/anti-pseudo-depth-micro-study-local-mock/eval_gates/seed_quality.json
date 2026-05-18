@@ -1,0 +1,19 @@
+{
+  "banned_terms": [
+    "surface",
+    "[AI"
+  ],
+  "blockers": [],
+  "domain_count": 17,
+  "eval_file": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+  "failure_type_count": 10,
+  "gold_positions": {
+    "candidate_a": 10,
+    "candidate_b": 10
+  },
+  "items": 20,
+  "schema_version": "eval_seed_quality_report_v0",
+  "status": "pass",
+  "task_family": "anti_pseudo_depth",
+  "warnings": []
+}

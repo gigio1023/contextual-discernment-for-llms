@@ -1,0 +1,963 @@
+{
+  "blockers": [
+    {
+      "code": "mock_model_not_evidence",
+      "message": "Mock, smoke, fixture, dummy, or test-only model outputs are not evidence.",
+      "model": {
+        "name": "mock-smoke",
+        "provider": null,
+        "weight_update": false
+      }
+    },
+    {
+      "code": "mock_report_not_evidence",
+      "message": "Report model metadata still describes a mock or smoke run.",
+      "model": {
+        "name": "mock-smoke",
+        "provider": null,
+        "weight_update": false
+      }
+    },
+    {
+      "code": "materialization_only_report",
+      "message": "Report notes say model inference has not been run."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review queue failure code is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review queue rationale is incomplete."
+    },
+    {
+      "code": "review_queue_incomplete_review",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review queue next edit is incomplete."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A0",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0003:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0010:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0014:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0016:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0018:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A2",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0002:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0004:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0006:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0008:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0011:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0012:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0013:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "failure_code",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "rationale",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "code": "review_sheet_incomplete_review",
+      "field": "next_edit",
+      "id": "anti-pseudo-depth-micro-study-local-mock:apd_0019:A3",
+      "message": "Review sheet contains an incomplete manual review field."
+    },
+    {
+      "blockers": [
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:1: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:1: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:1: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:2: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:2: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:2: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:3: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:3: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:3: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:4: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:4: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:4: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:5: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:5: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:5: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:6: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:6: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:6: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:7: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:7: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:7: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:8: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:8: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:8: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:9: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:9: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:9: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:10: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:10: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:10: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:11: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:11: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:11: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:12: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:12: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:12: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:13: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:13: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:13: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:14: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:14: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:14: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:15: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:15: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:15: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:16: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:16: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:16: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:17: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:17: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:17: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:18: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:18: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:18: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:19: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:19: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:19: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:20: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:20: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:20: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:21: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:21: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:21: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:22: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:22: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:22: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:23: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:23: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:23: review.next_edit is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:24: review.failure_code is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:24: review.rationale is incomplete",
+        "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl:24: review.next_edit is incomplete"
+      ],
+      "code": "miss_analysis_not_passing",
+      "message": "Miss analysis must exist and pass after manual review.",
+      "status": "fail"
+    },
+    {
+      "blockers": [
+        "critique field is incomplete: Methodological risk:",
+        "critique field is incomplete: Theoretical risk:",
+        "critique field is incomplete: Practical risk:",
+        "critique field is incomplete: Statistical risk:",
+        "critique field is incomplete: Reviewer risk:",
+        "decision field is incomplete: Reason:",
+        "decision field is incomplete: Decision category:",
+        "record still contains TODO markers"
+      ],
+      "code": "study_record_not_ready",
+      "message": "Study record readiness must be ready.",
+      "status": "not_ready"
+    },
+    {
+      "code": "incomplete_decision_policy",
+      "decision_category": "TODO",
+      "message": "Study readiness must include an explicit completed decision category."
+    },
+    {
+      "code": "missing_command_log",
+      "message": "Command provenance log is required for this evidence package.",
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/run-command-log.jsonl"
+    },
+    {
+      "code": "missing_runtime_report",
+      "message": "A Colab GPU runtime report is required for this evidence package.",
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/runtime-report.json"
+    },
+    {
+      "code": "missing_runtime_check",
+      "message": "A Colab runtime classification report is required for this evidence package.",
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/runtime-check.json"
+    },
+    {
+      "code": "missing_cuda_smoke_report",
+      "message": "A passing CUDA smoke report is required for this evidence package.",
+      "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/cuda-smoke-report.json"
+    }
+  ],
+  "config_checked": true,
+  "files": {
+    "command_log": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/run-command-log.jsonl",
+    "config": "configs/no_weight_baseline_v0/anti_pseudo_depth_micro_study.json",
+    "cuda_smoke_report": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/cuda-smoke-report.json",
+    "item_results": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/item-results.jsonl",
+    "item_results_markdown": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/item-results.md",
+    "manifest": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/manifest.json",
+    "miss_analysis": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/miss-analysis.json",
+    "miss_analysis_markdown": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/miss-analysis.md",
+    "prompt_contract": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/prompt_contract.json",
+    "report": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/report.json",
+    "review_queue": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-queue.jsonl",
+    "review_sheet": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/review-sheet.md",
+    "runtime_check": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/runtime-check.json",
+    "runtime_report": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/runtime-report.json",
+    "study_readiness": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/study-readiness.json",
+    "study_record": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/study-record.md"
+  },
+  "require_command_log": true,
+  "require_gpu_runtime": true,
+  "require_real_model": true,
+  "run_dir": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock",
+  "schema_version": "micro_study_evidence_package_report_v0",
+  "status": "not_ready",
+  "warnings": []
+}
