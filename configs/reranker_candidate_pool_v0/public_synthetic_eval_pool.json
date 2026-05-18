@@ -1,0 +1,38 @@
+{
+  "schema_version": "reranker_candidate_pool_config_v0",
+  "name": "public_synthetic_eval_pool",
+  "purpose": "Build the public-synthetic selection-only reranker candidate pool from held-out eval seed files.",
+  "training_data": false,
+  "privacy_level_policy": "public_only_by_default",
+  "split": "eval_candidate_pool",
+  "candidate_order_seed": 0,
+  "evals": [
+    {
+      "name": "anti_pseudo_depth_v0",
+      "eval_file": "data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "brain_insight_v0",
+      "eval_file": "data/evals/brain_insight_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "counterframe_anti_sycophancy_v0",
+      "eval_file": "data/evals/counterframe_anti_sycophancy_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "capability_retention_v0",
+      "eval_file": "data/evals/capability_retention_v0/public_synthetic_seed.jsonl"
+    },
+    {
+      "name": "personal_drift_v0",
+      "eval_file": "data/evals/personal_drift_v0/public_synthetic_seed.jsonl"
+    }
+  ],
+  "output_contract": {
+    "item_schema_version": "reranker_candidate_pool_item_v0",
+    "candidate_ids": ["answer_1", "answer_2"],
+    "label_policy": "Gold labels are included for offline scoring and must be stripped before prompting or training.",
+    "training_allowed": false,
+    "scorer": "scripts/evals/score_reranker_candidate_pool.py"
+  }
+}

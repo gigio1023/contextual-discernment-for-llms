@@ -19,7 +19,7 @@ hf auth list
 Verify from Python:
 
 ```bash
-python -c "from huggingface_hub import whoami; print(whoami()['name'])"
+uv run python -c "from huggingface_hub import whoami; print(whoami()['name'])"
 ```
 
 Do not store real tokens in tracked files.
@@ -30,14 +30,13 @@ Default local setup:
 
 ```bash
 uv venv --python 3.11
-source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 Linux GPU extras:
 
 ```bash
-uv pip install -e ".[gpu]"
+uv sync --extra dev --extra gpu
 ```
 
 ## Libraries

@@ -10,6 +10,14 @@ data/raw/private/
 data/processed/private/
 ```
 
+Public synthetic schema samples may be committed under:
+
+```text
+data/processed/public_synthetic/
+```
+
+Committed public-synthetic preference batches must stay non-identifying and pass schema validation, label audit, workplan coverage where applicable, and decontamination against eval seeds.
+
 Do not commit:
 
 - personal raw decision traces

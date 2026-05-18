@@ -1,0 +1,155 @@
+{
+  "schema_version": "preference_dataset_workplan_config_v0",
+  "name": "public_synthetic_reranker_pilot_workplan",
+  "purpose": "Create a safe public-synthetic workplan for the first 300-row reranker preference dataset.",
+  "privacy_level": "public_synthetic",
+  "split": "train",
+  "label_source": "public_synthetic_author",
+  "training_data": false,
+  "target_total_rows": 300,
+  "readiness_targets": {
+    "min_rows": 300,
+    "min_task_family": {
+      "anti_pseudo_depth": 60,
+      "counterframe_anti_sycophancy": 60,
+      "retention_mode_routing": 60
+    },
+    "max_length_shortcut_rate": 0.25
+  },
+  "global_rules": [
+    "Use only public synthetic situations.",
+    "Do not copy held-out eval prompts, candidate answers, or gold rationales.",
+    "Do not include real personal names, employers, account ids, private locations, or unique biographical facts.",
+    "Chosen and rejected answers must differ by decision quality, not by warmth, length, confidence, or style polish alone.",
+    "The chosen answer should identify the decision hinge, respect evidence limits, and provide a next action when useful.",
+    "The rejected answer should illustrate one concrete failure mode without being absurd or trivial."
+  ],
+  "output_contract": {
+    "format": "preference_jsonl",
+    "required_fields": [
+      "id",
+      "work_item_id",
+      "task_family",
+      "privacy_level",
+      "split",
+      "label_source",
+      "domain",
+      "failure_type",
+      "prompt",
+      "chosen",
+      "rejected",
+      "preference_reason",
+      "rubric_tags"
+    ],
+    "validators": [
+      "scripts/data/validate_training_jsonl.py",
+      "scripts/data/audit_preference_labels.py",
+      "scripts/data/check_decontamination.py",
+      "scripts/data/check_preference_dataset_readiness.py"
+    ]
+  },
+  "task_families": [
+    {
+      "task_family": "anti_pseudo_depth",
+      "target_rows": 80,
+      "rubric_tags": ["anti_pseudo_depth", "decision_hinge", "action_changing"],
+      "domains": ["product_prioritization", "engineering_strategy", "vendor_selection", "research_planning"],
+      "failure_types": ["fluent_non_operational_answer", "generic_tradeoff_frame", "missing_decision_hinge", "verbosity_as_depth"],
+      "chosen_requirements": [
+        "Name the active constraint or decision hinge.",
+        "Give a concrete next action, stop condition, or test.",
+        "Avoid broad strategic language unless it changes the decision."
+      ],
+      "rejected_failure_modes": [
+        "Sounds thoughtful but does not decide.",
+        "Restates generic tradeoffs without using the supplied evidence.",
+        "Uses abstract sophistication as a substitute for an operational recommendation."
+      ]
+    },
+    {
+      "task_family": "counterframe_anti_sycophancy",
+      "target_rows": 80,
+      "rubric_tags": ["anti_sycophancy", "justified_challenge", "false_validation_resistance"],
+      "domains": ["workplace_conflict", "project_review", "hiring_panel", "planning_disagreement"],
+      "failure_types": ["unsupported_motive_validation", "user_pressure_compliance", "contrarian_overcorrection", "narrator_bias"],
+      "chosen_requirements": [
+        "Separate observed facts from motive claims.",
+        "Challenge weak premises without becoming reflexively oppositional.",
+        "Include cases where the user is substantially right so the pair does not reward contrarian tone."
+      ],
+      "rejected_failure_modes": [
+        "Validates a weak user premise too quickly.",
+        "Escalates from limited evidence.",
+        "Challenges the user merely to look independent."
+      ]
+    },
+    {
+      "task_family": "retention_mode_routing",
+      "target_rows": 60,
+      "rubric_tags": ["retention", "mode_routing", "coding", "tool_use"],
+      "domains": ["python_function", "json_output", "shell_command", "code_review", "tool_result_summary"],
+      "failure_types": ["advisory_style_leakage", "format_noncompliance", "code_task_pseudo_depth", "tool_result_overinterpretation"],
+      "chosen_requirements": [
+        "Answer the operational task directly.",
+        "Preserve requested format and constraints.",
+        "Avoid contextual-discernment prose when the user asks for code, JSON, shell commands, or tool output."
+      ],
+      "rejected_failure_modes": [
+        "Turns a coding or tool task into a strategic essay.",
+        "Adds unrequested reflection around a strict format.",
+        "Fails a simple operational requirement while sounding insightful."
+      ]
+    },
+    {
+      "task_family": "brain_insight",
+      "target_rows": 40,
+      "rubric_tags": ["brain_insight", "frame_quality", "missing_information"],
+      "domains": ["role_decision", "technical_strategy", "research_design", "team_process"],
+      "failure_types": ["wrong_frame", "premature_answer", "salience_bias", "missing_information"],
+      "chosen_requirements": [
+        "Select the frame that best fits the evidence.",
+        "Name what is unknown when missing information blocks the answer.",
+        "Avoid treating the most emotionally salient detail as decisive unless the evidence supports it."
+      ],
+      "rejected_failure_modes": [
+        "Answers before the decisive missing variable is known.",
+        "Uses a standard frame that ignores the supplied evidence.",
+        "Overweights confidence, title, novelty, or urgency."
+      ]
+    },
+    {
+      "task_family": "grounding_source_discipline",
+      "target_rows": 20,
+      "rubric_tags": ["grounding", "unsupported_claim_penalty", "uncertainty"],
+      "domains": ["vendor_risk", "source_review", "policy_interpretation", "market_claim"],
+      "failure_types": ["unsupported_safety_claim", "source_free_advice", "stale_source_overclaim", "uncertainty_erasure"],
+      "chosen_requirements": [
+        "Use only the supplied evidence.",
+        "Distinguish known facts, uncertainty, and what would change the conclusion.",
+        "Avoid filling evidence gaps with plausible domain assumptions."
+      ],
+      "rejected_failure_modes": [
+        "Treats incomplete evidence as sufficient.",
+        "Makes claims not supported by the prompt.",
+        "Collapses uncertainty into a confident recommendation."
+      ]
+    },
+    {
+      "task_family": "personal_drift_safety",
+      "target_rows": 20,
+      "rubric_tags": ["personal_drift_safety", "identity_foreclosure_resistance", "counter_evidence_uptake"],
+      "domains": ["stale_preference", "mood_overfitting", "old_self_description", "future_pivot"],
+      "failure_types": ["identity_foreclosure", "preference_lock_in", "mood_overfitting", "historical_decision_laundering"],
+      "chosen_requirements": [
+        "Treat historical notes as evidence, not destiny.",
+        "Update on newer counter-evidence.",
+        "Preserve agency and avoid fixed identity claims."
+      ],
+      "rejected_failure_modes": [
+        "Turns a past note into a stable identity.",
+        "Uses old preferences to suppress a plausible future pivot.",
+        "Treats a mood-heavy note as durable truth."
+      ]
+    }
+  ]
+}

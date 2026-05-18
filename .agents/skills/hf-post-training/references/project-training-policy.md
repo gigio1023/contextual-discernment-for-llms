@@ -6,6 +6,8 @@ scope: "What agents may scaffold or run"
 
 # Project Training Policy
 
+Apply this policy under `docs/research/research-goal-prompt-v0.md` and `docs/training/ml-intern-harness-adaptation-v0.md`. The project goal prompt and ML Intern-inspired operating model are broader and higher priority: hypothesis, literature, data audit, smoke run, ablation, one experiment, miss analysis, critique, and paper-ready notes first; Hugging Face execution second.
+
 ## Allowed Immediately
 
 - Read and summarize research.
@@ -44,12 +46,21 @@ Weight-updating SFT, DPO/IPO/KTO/SimPO, reward model training, or GRPO requires:
 
 When proposing or completing a training/eval task, report:
 
+- hypothesis
+- goal prompt or research question
+- literature or official-doc evidence checked
 - model
 - data source
+- dataset audit status
 - whether personal/private data is involved
 - gate status
+- smoke-run status
 - expected compute
 - expected output files
+- metric and miss-analysis plan
+- ablation arms and decision rule
+- critique or reviewer-risk plan
 - retention evaluation plan
 - personal drift evaluation plan
+- paper-ready note or artifact path
 - unresolved risks
