@@ -64,8 +64,8 @@ uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
   --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
   --generation-api-key-env HF_TOKEN \
   --judge-api-key-env HF_TOKEN \
-  --generation-model deepseek-ai/DeepSeek-V4-Flash \
-  --judge-model Qwen/Qwen3.6-27B \
+  --generation-model Qwen/Qwen3.5-9B \
+  --judge-model Qwen/Qwen3.5-4B \
   --preflight-only
 ```
 

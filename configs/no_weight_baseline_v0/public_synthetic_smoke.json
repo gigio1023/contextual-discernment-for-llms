@@ -71,48 +71,60 @@
     },
     "generator_candidates": [
       {
-        "model_id": "deepseek-ai/DeepSeek-V4-Flash",
-        "role": "a0_a2_generator_modern_primary",
-        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
-        "notes": "Modern provider-backed no-weight generator candidate; do not assume T4-local feasibility."
+        "model_id": "Qwen/Qwen3.5-9B",
+        "role": "a0_a2_generator_t4_first_modern_candidate",
+        "source": "https://huggingface.co/Qwen/Qwen3.5-9B",
+        "notes": "Primary modern T4 candidate if one-item 4-bit text-only smoke passes with enough memory headroom."
       },
       {
-        "model_id": "Qwen/Qwen3.6-27B",
-        "role": "a0_a2_generator_modern_backup",
-        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
-        "notes": "Modern Qwen backup with agentic coding and thinking-preservation framing."
+        "model_id": "Qwen/Qwen3.5-4B",
+        "role": "a0_a2_generator_t4_safe_backup",
+        "source": "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "notes": "Safer T4 fallback if Qwen3.5-9B is unstable or leaves too little memory headroom."
       },
       {
         "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
         "role": "legacy_t4_smoke_only",
         "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
         "notes": "Use only for reproducing the completed T4 baseline or wiring smoke checks, not as the next decision-quality model."
+      },
+      {
+        "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+        "role": "provider_only_strong_generator_audit",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+        "notes": "Not T4-feasible; provider or large-GPU audit only."
+      },
+      {
+        "model_id": "Qwen/Qwen3.6-27B",
+        "role": "provider_or_large_gpu_scale_up",
+        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
+        "notes": "Not a robust T4 batch-run default; use provider or larger GPU unless a smoke proves otherwise."
       }
     ],
     "judge_candidates": [
       {
-        "model_id": "Qwen/Qwen3.6-27B",
-        "role": "a3_independent_judge_modern_primary",
-        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
-        "notes": "Preferred independent judge when DeepSeek V4 Flash is the generator."
+        "model_id": "Qwen/Qwen3.5-4B",
+        "role": "a3_t4_local_judge_primary",
+        "source": "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "notes": "Local T4 verifier candidate; use after text-only model-load smoke passes."
       },
       {
-        "model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-        "role": "a3_agentic_coding_judge_backup",
-        "source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
-        "notes": "Non-thinking agentic-coding verifier candidate; record Qwen-family bias if generator is also Qwen."
+        "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "role": "a3_legacy_local_judge_fallback",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+        "notes": "Use only if Qwen3.5 runner support fails; record the legacy-model limitation."
+      },
+      {
+        "model_id": "Qwen/Qwen3.6-27B",
+        "role": "a3_provider_or_large_gpu_judge",
+        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
+        "notes": "Provider or larger-GPU judge, not the T4-local default."
       },
       {
         "model_id": "deepseek-ai/DeepSeek-V4-Pro",
-        "role": "a3_high_cost_audit_judge",
+        "role": "a3_provider_high_cost_audit_judge",
         "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
-        "notes": "Use for a tiny audit slice when provider cost and access are acceptable."
-      },
-      {
-        "model_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
-        "role": "a3_high_capability_coding_audit",
-        "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
-        "notes": "Large non-thinking agentic coding judge candidate for provider-backed audit slices."
+        "notes": "Provider-only audit judge."
       }
     ]
   },

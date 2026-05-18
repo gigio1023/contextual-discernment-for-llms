@@ -67,8 +67,8 @@ uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
   --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
   --generation-api-key-env HF_TOKEN \
   --judge-api-key-env HF_TOKEN \
-  --generation-model deepseek-ai/DeepSeek-V4-Flash \
-  --judge-model Qwen/Qwen3.6-27B
+  --generation-model Qwen/Qwen3.5-9B \
+  --judge-model Qwen/Qwen3.5-4B
 ```
 
 Run a preflight first when setting up a real provider:
@@ -83,12 +83,12 @@ uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
   --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
   --generation-api-key-env HF_TOKEN \
   --judge-api-key-env HF_TOKEN \
-  --generation-model deepseek-ai/DeepSeek-V4-Flash \
-  --judge-model Qwen/Qwen3.6-27B \
+  --generation-model Qwen/Qwen3.5-9B \
+  --judge-model Qwen/Qwen3.5-4B \
   --preflight-only
 ```
 
-The preflight checks model ids, endpoint URLs, environment variable presence, output conflicts, and eval seed item counts without calling the provider or writing a run manifest. As of the 2026-05-18 model refresh, `Qwen/Qwen2.5-Coder-7B-Instruct` is a legacy T4 smoke baseline only; do not use it as the next decision-quality model.
+The preflight checks model ids, endpoint URLs, environment variable presence, output conflicts, and eval seed item counts without calling the provider or writing a run manifest. As of the corrected 2026-05-18 model refresh, the local path should first prove T4 feasibility with `Qwen/Qwen3.5-4B` and `Qwen/Qwen3.5-9B`; `deepseek-ai/DeepSeek-V4-Flash` and `Qwen/Qwen3.6-27B` are provider or larger-GPU scale-up candidates.
 
 The HTTP runner records model ids, endpoint URLs, and environment variable names, but never API key values.
 It updates the manifest to "completed no-weight HTTP inference" only after generation and judge outputs have been written successfully.

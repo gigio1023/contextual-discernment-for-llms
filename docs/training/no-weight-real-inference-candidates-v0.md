@@ -43,15 +43,13 @@ Provider-specific behavior still matters. If a selected provider requires a diff
 
 | Role | Default Candidate | Why It Is In Scope | Main Risk |
 |------|-------------------|--------------------|-----------|
-| A0/A2 modern generator primary | [deepseek-ai/DeepSeek-V4-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) | Newer open-weight DeepSeek V4 instruct model, 284B total / 13B activated MoE, 1M context, strong long-context and reasoning framing | Provider availability, cost, and DeepSeek V4 encoding/chat-template behavior must be checked live |
-| A0/A2 modern generator backup | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Newer Qwen3.6 model with agentic coding, thinking preservation, Apache-2.0 license, and 262,144-token native context | Larger than T4-friendly local runs; use provider or serious GPU serving |
-| A0/A2 local smoke fallback | [Qwen/Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) | Already proven to run in 4-bit on Colab T4 and useful for reproducing the completed baseline | Legacy only; do not use as the next decision-quality model |
-| A3 independent judge primary | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Different family from DeepSeek generator, agentic coding and thinking-preservation behavior, long-context support | Still provider-dependent and may need multimodal/text-only serving care |
-| A3 independent judge backup | [Qwen/Qwen3-Coder-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct) | Non-thinking agentic-coding verifier candidate, 30.5B total / 3.3B activated, 262,144-token native context | Same Qwen-family bias if Qwen is also the generator |
-| A3 high-cost audit judge | [deepseek-ai/DeepSeek-V4-Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) | Strong DeepSeek V4 Pro model, 1.6T total / 49B activated MoE, 1M context, useful for audit slices | Expensive and not suitable for T4-local execution |
-| A3 high-capability coding audit | [Qwen/Qwen3-Coder-480B-A35B-Instruct](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | Strong non-thinking coding/agentic verifier candidate with 480B total / 35B activated parameters | Large model cost, provider availability, and family bias if paired with Qwen generation |
+| A0/A2 T4-first modern generator | [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Newer Qwen3.5 model with 9B parameters; plausible T4 candidate with 4-bit loading and short prompt/output budgets | Must pass a one-item T4 smoke first; Qwen3.5 may require minimal text-only runner support beyond `AutoModelForCausalLM` |
+| A0/A2 T4-safe backup | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | Newer Qwen3.5 model with 4B parameters; more realistic T4 fallback | Lower capacity may understate the modern no-weight ceiling |
+| A0/A2 legacy local fallback | [Qwen/Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) | Already proven to run in 4-bit on Colab T4 and useful for reproducing the completed baseline | Legacy only; do not use as the next modern default unless Qwen3.5 runner support fails |
+| Provider-only strong generator | [deepseek-ai/DeepSeek-V4-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) | Newer open-weight DeepSeek V4 instruct model, 284B total / 13B activated MoE, 1M context, strong long-context and reasoning framing | Not T4-feasible; provider or large-GPU audit only |
+| Provider or larger-GPU scale-up | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Strong Qwen3.6 model with agentic coding, thinking preservation, Apache-2.0 license, and 262,144-token native context | Not a robust T4 batch-run default; use provider/larger GPU unless a smoke proves otherwise |
 
-The next decision-quality run should not default to Qwen2.5. Prefer `deepseek-ai/DeepSeek-V4-Flash` for generation and `Qwen/Qwen3.6-27B` for independent A3 judging if provider access works. If DeepSeek V4 access or encoding fails, use `Qwen/Qwen3.6-27B` as the modern generator and record the verifier-family tradeoff explicitly.
+The next local decision-quality run should start with T4 smoke checks for `Qwen/Qwen3.5-4B` and `Qwen/Qwen3.5-9B`. Do not default to DeepSeek V4 Flash or Qwen3.6-27B when the actual execution constraint is a Colab T4.
 
 ## Why Not Base Models
 
@@ -123,25 +121,25 @@ This recommendation is now superseded for new decision-quality runs. Keep it onl
 
 ## 2026-05-18 Modern Model Refresh
 
-The next no-weight confirmation should use modern models and the same 60-item public-synthetic slice before changing datasets.
+The next no-weight confirmation should use T4-feasible modern models and the same 60-item public-synthetic slice before changing datasets.
 
-Recommended command shape, after token/provider preflight:
+Recommended local smoke sequence before the full run:
 
 ```bash
-uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
-  --config configs/no_weight_baseline_v0/public_synthetic_smoke.json \
-  --run-id modern-no-weight-confirmation-YYYYMMDD \
-  --provider hf-inference-providers \
-  --generation-endpoint-url https://router.huggingface.co/v1/chat/completions \
-  --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
-  --generation-api-key-env HF_TOKEN \
-  --judge-api-key-env HF_TOKEN \
-  --generation-model deepseek-ai/DeepSeek-V4-Flash \
-  --judge-model Qwen/Qwen3.6-27B \
-  --preflight-only
+uv run --no-sync python scripts/evals/run_transformers_chat_batch.py \
+  --batch-file experiments/no_weight_baseline_v0/<run-id>/<slice>/a0_generation_batch.jsonl \
+  --output-file experiments/no_weight_baseline_v0/<run-id>/<slice>/qwen35_4b_smoke.jsonl \
+  --mode generation \
+  --model Qwen/Qwen3.5-4B \
+  --max-new-tokens 128 \
+  --temperature 0 \
+  --torch-dtype float16 \
+  --load-in-4bit \
+  --limit 1 \
+  --overwrite
 ```
 
-If the provider reports that DeepSeek V4 uses a nonstandard response or encoding path, document the observed failure and switch only after recording the reason. Do not silently fall back to Qwen2.5.
+Repeat the same one-item smoke with `Qwen/Qwen3.5-9B`. Promote 9B only if it leaves enough memory headroom for repeated A0/A2/A2-k/A3 execution. If Qwen3.5 requires a different model class, add the smallest text-only runner support needed and record that implementation gap before the run.
 
 ## 2026-05-17 Anti-Pseudo-Depth Preflight Update
 
@@ -167,7 +165,7 @@ Sources:
 - <https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct>
 - <https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct>
 
-That command is now historical. For the next decision-quality preflight, use the modern model pair:
+That command is now historical. For the next T4-first decision-quality preflight, use the local-modern model pair:
 
 ```bash
 uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
@@ -178,8 +176,8 @@ uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
   --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
   --generation-api-key-env HF_TOKEN \
   --judge-api-key-env HF_TOKEN \
-  --generation-model deepseek-ai/DeepSeek-V4-Flash \
-  --judge-model Qwen/Qwen3.6-27B \
+  --generation-model Qwen/Qwen3.5-9B \
+  --judge-model Qwen/Qwen3.5-4B \
   --preflight-only
 ```
 

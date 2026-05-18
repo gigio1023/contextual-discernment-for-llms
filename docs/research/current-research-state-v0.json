@@ -139,19 +139,20 @@
     "name": "Model Selection Refresh 2026-05-18",
     "status": "active",
     "source_doc": "docs/training/model-selection-refresh-2026-05-18.md",
-    "reason": "The completed no-weight ceiling study used Qwen/Qwen2.5-Coder-7B-Instruct for T4 feasibility. That run is useful evidence, but it should not define the current no-weight ceiling for modern open-weight models.",
-    "legacy_model_boundary": "Qwen/Qwen2.5-Coder-7B-Instruct remains a reproducibility and T4 smoke baseline only. Do not use it as the next decision-quality default.",
-    "modern_provider_plan": {
-      "generator_primary": "deepseek-ai/DeepSeek-V4-Flash",
-      "generator_backup": "Qwen/Qwen3.6-27B",
-      "independent_judge_primary": "Qwen/Qwen3.6-27B",
-      "judge_backup": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-      "high_cost_audit_judges": [
-        "deepseek-ai/DeepSeek-V4-Pro",
-        "Qwen/Qwen3-Coder-480B-A35B-Instruct"
+    "reason": "The completed no-weight ceiling study used Qwen/Qwen2.5-Coder-7B-Instruct for T4 feasibility. The next local study must preserve T4 feasibility while moving to a newer model if possible.",
+    "legacy_model_boundary": "Qwen/Qwen2.5-Coder-7B-Instruct remains a reproducibility and T4 smoke fallback. Do not use it as the next modern default unless Qwen3.5 runner support fails.",
+    "t4_first_plan": {
+      "generator_primary_if_smoke_passes": "Qwen/Qwen3.5-9B",
+      "generator_backup": "Qwen/Qwen3.5-4B",
+      "local_judge_primary": "Qwen/Qwen3.5-4B",
+      "legacy_local_fallback": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "provider_or_large_gpu_only": [
+        "deepseek-ai/DeepSeek-V4-Flash",
+        "Qwen/Qwen3.6-27B",
+        "deepseek-ai/DeepSeek-V4-Pro"
       ]
     },
-    "runtime_policy": "Use provider-backed HTTP chat-completions for the modern confirmation study. A Colab T4 should not force the study back to Qwen2.5-era models; if provider access fails, record the blocker instead of claiming a modern-model result."
+    "runtime_policy": "T4 feasibility is a hard constraint for the next local run. Start with one-item Qwen3.5-4B and Qwen3.5-9B CUDA smoke checks, add minimal text-only runner support if required, and promote only a model that leaves enough memory headroom for repeated 60-item A0/A2/A2-k/A3 execution."
   },
   "runtime_access": {
     "preferred_gpu_path": "test.ipynb opened in VS Code with a Colab-backed Jupyter/ipykernel connection when available",
@@ -223,7 +224,7 @@
       "the learned intervention will be compared against the best no-weight/test-time-compute arm, not only A0"
     ]
   },
-  "next_decisive_artifact": "a provider-backed Modern No-Weight Ceiling Confirmation v0 run package using deepseek-ai/DeepSeek-V4-Flash generation and Qwen/Qwen3.6-27B independent judging over the same 60 public-synthetic items, or a precise provider-access blocker if that route fails",
+  "next_decisive_artifact": "a T4-feasible Modern No-Weight Ceiling Confirmation v0 smoke/run package: first prove Qwen/Qwen3.5-4B and Qwen/Qwen3.5-9B one-item CUDA loading/generation feasibility, then run the strongest stable T4 candidate over the same 60 public-synthetic items, or record a precise T4 runtime/runner blocker",
   "known_non_decisive_artifacts": [
     "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/evidence-package.json"
   ],
@@ -241,9 +242,9 @@
       "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-record.md"
     },
     {
-      "id": "modern_provider_access_unverified",
-      "kind": "runtime-provider-gap",
-      "description": "The 2026-05-18 model refresh selects DeepSeek V4 Flash and Qwen3.6-27B for the next decision-quality no-weight study, but provider access, exact chat-completions behavior, pricing, and DeepSeek V4 encoding behavior must be checked live before running paid inference.",
+      "id": "qwen35_text_only_t4_runner_unverified",
+      "kind": "runtime-runner-gap",
+      "description": "The T4-first model refresh selects Qwen3.5-9B/4B as newer local candidates, but their text-only Transformers loading path must be smoke-tested because the model cards expose image-text-to-text classes. DeepSeek V4 Flash and Qwen3.6-27B are provider/larger-GPU candidates, not T4 defaults.",
       "artifact": "docs/training/model-selection-refresh-2026-05-18.md"
     }
   ],

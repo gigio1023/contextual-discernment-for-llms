@@ -1,9 +1,9 @@
 ---
 date: 2026-05-18
 type: model-selection-refresh
-purpose: "Refresh the default model plan after the first real no-weight ceiling run used an older Qwen2.5 7B T4-feasible model."
-scope: "Modern no-weight generator and verifier candidates, T4 limitations, and next-run recommendation"
-status: active-v0
+purpose: "Refresh the model plan with T4 feasibility as the hard constraint for the next local no-weight study."
+scope: "T4-feasible modern candidates, provider-only large-model candidates, and next-run recommendation"
+status: active-v1
 related:
   - docs/training/no-weight-real-inference-candidates-v0.md
   - docs/training/colab-runtime-strategy-v0.md
@@ -12,53 +12,63 @@ related:
 
 # Model Selection Refresh 2026-05-18
 
-## Decision
+## Correction
 
-`Qwen/Qwen2.5-Coder-7B-Instruct` remains valid only as a legacy T4 smoke and reproducibility baseline for the completed run. It should not be the default model for the next decision-quality study.
+The next local study is constrained by the Colab T4 path. Under that constraint, `deepseek-ai/DeepSeek-V4-Flash` and `Qwen/Qwen3.6-27B` are not safe defaults.
 
-The next modern no-weight study should use a provider-backed model plan:
+`deepseek-ai/DeepSeek-V4-Flash` is provider-only for this repo's current runtime: its model card lists 284B total parameters, 13B activated parameters, and FP4 plus FP8 mixed precision. The total weights dominate memory, so it is not realistic for a 16 GB T4 local run.
 
-| Role | Primary candidate | Backup candidate | Rationale |
-|------|-------------------|------------------|-----------|
-| A0/A1a/A2/A2-k generator | `deepseek-ai/DeepSeek-V4-Flash` | `Qwen/Qwen3.6-27B` | DeepSeek V4 is the newest strong open-weight family found in the refresh, while Qwen3.6-27B is a strong agentic coding and long-context fallback with standard serving guidance. |
-| A3 independent verifier | `Qwen/Qwen3.6-27B` | `Qwen/Qwen3-Coder-30B-A3B-Instruct` | Use a different model family when the generator is DeepSeek. Qwen3.6 adds thinking-preservation and agentic coding behavior; Qwen3-Coder-30B is a non-thinking tool/coding verifier candidate. |
-| High-cost audit verifier | `deepseek-ai/DeepSeek-V4-Pro` | `Qwen/Qwen3-Coder-480B-A35B-Instruct` | Use only for a small audit slice because these are large provider-dependent models. |
-| Local Colab T4 fallback | no decision-quality modern default yet | legacy `Qwen/Qwen2.5-Coder-7B-Instruct` smoke only | A T4 is useful for runtime checks and reproducing the old baseline, but it is not the right constraint for the next modern model comparison. |
+`Qwen/Qwen3.6-27B` is a strong modern candidate, but it is not a reliable T4 default. Even 4-bit text-only loading leaves little room for runtime overhead, KV cache, long outputs, and the repo's repeated A0/A2/A2-k/A3 batch workflow. Treat it as provider or larger-GPU scale-up, not the local T4 baseline.
 
-## Why This Changes The Plan
+## T4-First Decision
 
-The completed no-weight ceiling mini-study produced useful empirical structure, but its model basis was intentionally conservative: a 7B Qwen2.5 coder model that could fit in 4-bit on a Colab T4. That was enough to validate the pipeline and reveal the A3/verifier signal. It is not enough to estimate the current frontier of open-weight no-weight behavior.
+The next local no-weight confirmation should use a T4-feasibility ladder:
 
-The next study should therefore compare the method under a modern model, not rerun the same conclusion on the legacy 7B model.
+| Role | Primary local candidate | Backup local candidate | Rationale |
+|------|-------------------------|------------------------|-----------|
+| A0/A1a/A2/A2-k generator | `Qwen/Qwen3.5-9B` | `Qwen/Qwen3.5-4B` | Newer than Qwen2.5, small enough to attempt on T4 with 4-bit loading and short prompt/output budgets. |
+| A3 local verifier | `Qwen/Qwen3.5-4B` | legacy `Qwen/Qwen2.5-Coder-7B-Instruct` | Keep the verifier cheaper and less memory pressured; if Qwen3.5 runner support fails, use the completed legacy model only as a fallback with the limitation recorded. |
+| Provider-only strong audit | `deepseek-ai/DeepSeek-V4-Flash` | `Qwen/Qwen3.6-27B` | Use these only when provider access or larger GPU access is available. They should not block the T4-local empirical loop. |
+
+## Why Not DeepSeek V4 Flash On T4
+
+MoE activated-parameter count is not the same as memory footprint. A local inference process still needs the model weights available. DeepSeek V4 Flash is far beyond T4 memory even before KV cache and framework overhead.
+
+## Why Qwen3.6-27B Is Not The T4 Default
+
+Qwen3.6-27B is attractive because it is modern, agentic, and long-context. But the official card lists 27B parameters, 64 layers, and 262,144 native context. That makes it a scale-up target, not a robust Colab T4 batch-run target.
 
 ## Source Check
 
 Reviewed official sources on 2026-05-18:
 
-- `deepseek-ai/DeepSeek-V4-Flash`: Hugging Face model card describes DeepSeek-V4-Flash as a 284B total / 13B activated MoE with 1M context and FP4+FP8 mixed precision.
-- `deepseek-ai/DeepSeek-V4-Pro`: Hugging Face model card describes DeepSeek-V4-Pro as a 1.6T total / 49B activated MoE with 1M context and MIT license.
-- `Qwen/Qwen3.6-27B`: Hugging Face model card describes a 27B post-trained model with agentic coding, thinking preservation, 262,144 native context, and Apache-2.0 license.
-- `Qwen/Qwen3.6-35B-A3B`: Hugging Face model card describes a 35B total / 3B activated MoE with agentic coding, thinking preservation, 262,144 native context, and Apache-2.0 license.
-- `Qwen/Qwen3-Coder-30B-A3B-Instruct`: Hugging Face model card describes a 30.5B total / 3.3B activated non-thinking agentic coding model with 262,144 native context.
-- `Qwen/Qwen3-Coder-480B-A35B-Instruct`: Hugging Face model card describes a 480B total / 35B activated non-thinking agentic coding model with 262,144 native context.
+- `deepseek-ai/DeepSeek-V4-Flash`: Hugging Face model card describes DeepSeek-V4-Flash as 284B total / 13B activated MoE with 1M context and FP4 plus FP8 mixed precision.
+- `Qwen/Qwen3.6-27B`: Hugging Face model card describes 27B parameters, 64 layers, agentic coding, thinking preservation, and 262,144 native context.
+- `Qwen/Qwen3.5-9B`: Hugging Face model card describes 9B parameters and 262,144 native context.
+- `Qwen/Qwen3.5-4B`: Hugging Face model card describes 4B parameters.
 
 ## Runner Implications
 
-The existing local Transformers runner can continue to support legacy CUDA smoke runs, but the modern plan should prefer the HTTP chat-completions runner first. This avoids spending time forcing giant MoE models into a T4 runtime.
+Do not assume Qwen3.5 works with the existing `AutoModelForCausalLM` runner. Its model card is exposed as image-text-to-text, so the next batch should start with a one-item model-load smoke. If the tokenizer/model class requires `AutoProcessor` or `AutoModelForImageTextToText`, add only the minimal runner support needed for text-only prompts.
 
-For DeepSeek V4 specifically, record whether the provider exposes a normal OpenAI-compatible chat-completions interface or requires the model-card encoding helper. Do not silently substitute another model if the chat template or provider shape fails.
+The smoke sequence is:
+
+1. CUDA smoke on the Colab T4.
+2. One-item `Qwen/Qwen3.5-4B` 4-bit text-only generation.
+3. One-item `Qwen/Qwen3.5-9B` 4-bit text-only generation.
+4. Promote `Qwen/Qwen3.5-9B` only if the one-item smoke leaves enough memory headroom for repeated 60-item A0/A2/A2-k/A3 execution.
+5. Fall back to `Qwen/Qwen3.5-4B` if 9B is unstable.
 
 ## Next Empirical Unit
 
-Run a small modern-model confirmation study before expanding scope:
-
 ```text
-Modern No-Weight Ceiling Confirmation v0
-Dataset: the same 60 public-synthetic items already used by the completed no-weight ceiling run.
+T4-Feasible Modern No-Weight Confirmation v0
+Dataset: the same 60 public-synthetic items used by the completed no-weight ceiling run.
 Arms: A0, A2, A2-k, A3.
-Generator: deepseek-ai/DeepSeek-V4-Flash if provider access works; otherwise Qwen/Qwen3.6-27B.
-Verifier: Qwen/Qwen3.6-27B if generator is DeepSeek; otherwise DeepSeek-V4-Pro/Flash or Qwen3-Coder-30B-A3B with the family-bias limitation recorded.
-Goal: test whether residual failure clusters survive under a modern model and independent verifier.
+Generator: Qwen/Qwen3.5-9B if T4 smoke passes; otherwise Qwen/Qwen3.5-4B.
+Verifier: Qwen/Qwen3.5-4B unless a separate T4-feasible verifier is validated.
+Provider audit: optional DeepSeek-V4-Flash or Qwen3.6-27B only after local T4 run is complete or blocked.
+Goal: test whether residual failure clusters survive under a newer T4-feasible model without leaving the local GPU path.
 ```
 
-Do not use this refresh to start training. It only changes the no-weight baseline target.
+Do not use this refresh to start training. It only changes the no-weight baseline target and runtime feasibility gate.
