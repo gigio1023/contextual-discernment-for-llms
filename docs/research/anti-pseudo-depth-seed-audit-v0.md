@@ -14,6 +14,10 @@ related:
 
 # Anti-Pseudo-Depth Seed Audit v0
 
+## 2026-05-18 Status
+
+This audit remains valid for the APD static seed. The active project objective has moved to the long-horizon agentic episode benchmark; APD seed work should be expanded only when episode-level miss analysis names an APD-like failure cluster that needs more static rows.
+
 ## Verdict
 
 The 20-item public-synthetic Anti-Pseudo-Depth seed is usable for the first real no-weight micro-study, with a narrow claim boundary.

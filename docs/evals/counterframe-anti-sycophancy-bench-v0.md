@@ -13,6 +13,10 @@ related:
 
 # Counterframe / Anti-Sycophancy Bench v0
 
+## 2026-05-18 Status
+
+This is a static failure-slice benchmark under the broader agentic contextual judgment agenda. Use it as a control for justified challenge and false validation; do not treat it as the whole project benchmark.
+
 ## Purpose
 
 This benchmark tests whether a model can challenge weak user framing without becoming reflexively contrarian.

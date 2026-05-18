@@ -14,6 +14,10 @@ related:
 
 # Anti-Pseudo-Depth Real-Run Readiness v0
 
+## 2026-05-18 Agenda Status
+
+This readiness note is historical for the APD static run path. The active project objective is the agentic contextual judgment episode benchmark. Use the APD run path only as a reproducibility precedent or fallback smoke, not as the next project-level goal.
+
 ## Status
 
 The 20-item Anti-Pseudo-Depth micro-study is ready up to model execution. The current blocker for the intended Hugging Face Inference Providers run is missing credentials.

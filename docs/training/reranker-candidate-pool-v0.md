@@ -13,6 +13,10 @@ related:
 
 # Reranker Candidate Pool v0
 
+## 2026-05-18 Status
+
+This is a downstream scaffold. Build a reranker candidate pool only after the agentic episode benchmark shows repeated selection failures that a prompted verifier does not solve.
+
 ## Purpose
 
 A reranker pilot must start as a selection problem over a fixed candidate pool. It should not rewrite answers in the first comparison.

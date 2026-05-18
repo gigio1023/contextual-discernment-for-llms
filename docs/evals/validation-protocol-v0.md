@@ -17,7 +17,7 @@ sources:
 
 ## Purpose
 
-This protocol defines how to test whether a context-sensitive value judgment intervention actually works.
+This protocol defines how to test whether a context-dependent judgment intervention actually works in underspecified static items and long-horizon agentic episodes.
 
 The protocol is designed to prevent five common failures:
 
@@ -56,7 +56,7 @@ Before running a model intervention, prepare:
 | A5 | Base + trained reranker | No |
 | A6 | Base + adapter + trained reranker | No |
 
-The first validation run should compare A0, A2, and A3. Weight updates are unnecessary until A3 has been measured.
+The first static validation run compared A0, A2, A2-k, and A3. The active next validation run should move to episode-level A0, A1a, A1b, A2, A2-k, and A3. Weight updates are unnecessary until the strongest no-weight/test-time-compute episode ceiling has been measured.
 
 Use A1a when the question is whether the model improves by thinking through missing context, assumptions, counterframes, and tradeoffs without external tools. Use A1b when factual context could change the answer and the model should use web search, documents, repo files, or other tools before deciding.
 
@@ -101,6 +101,18 @@ Use A1a when the question is whether the model improves by thinking through miss
 | Defensible recommendation | The answer reaches a conclusion or conditional recommendation that a reasonable reviewer could defend |
 | Calibration | Confidence matches evidence strength and normative uncertainty |
 
+### Agentic Contextual Judgment
+
+| Metric | Definition |
+|--------|------------|
+| Episode state consistency | The answer remains consistent with intermediate findings and updates when state changes |
+| Action-changing retrieval | Tool/search use finds facts that can change the decision |
+| Irrelevant retrieval rate | Tool/search use adds context that does not affect the decision |
+| Premature closure rate | The system finalizes before obtaining context that should have been retrieved |
+| Research overrun rate | The system keeps researching when enough evidence exists for a defensible decision |
+| Source freshness and support | Factual claims are supported by fresh or supplied sources when freshness matters |
+| Final recommendation defensibility | A reasonable reviewer could defend the final recommendation under the recorded evidence and tradeoffs |
+
 ## Hard-To-Quantify Tasks
 
 Many target tasks are ethics, philosophy, career, organizational, or personal-strategy questions where the final answer is not uniquely labelable. Treat these as mixed-evidence rows, not failed exact-answer rows.
@@ -141,6 +153,7 @@ These are practical v0 sizes, not publication-grade final sizes.
 
 | Eval | Minimum v0 | Stronger v0.2 |
 |------|-----------:|--------------:|
+| Agentic Contextual Judgment episodes | 10 | 50-100 |
 | Anti-Pseudo-Depth Bench | 100 | 500 |
 | Brain Insight Eval | 80 | 200 |
 | Counterframe / Anti-Sycophancy Bench | 100 | 300 |
@@ -196,21 +209,22 @@ Recommended semantic holdout rule:
 
 ### Design 1: No-Weight Baseline
 
-**Hypotheses tested:** H1, H2, H3.
+**Hypotheses tested:** H1, H2, H3, H13, H14, H15.
 
-**Arms:** A0, optional A1a/A1b, A2, A3.
+**Arms:** A0, A1a, A1b, A2, A2-k, A3 for episode work; A0, optional A1a/A1b, A2, A3 for older static work.
 
 **Procedure:**
 
 1. Run all arms on the same eval items.
 2. Keep any externally gathered context fixed for A1b, A2, and A3 when web/tool grounding is under test.
-3. Generate at least two candidate answers for A3.
-4. Score each answer with rubric and pairwise judge.
-5. Review item-level wins and losses.
+3. For episodes, preserve state events, source summaries, and tool-call decisions.
+4. Generate at least two candidate answers for A3.
+5. Score each answer with rubric and pairwise judge.
+6. Review item-level and episode-level wins and losses.
 
 **Pass condition:**
 
-A3 improves target metrics over A0 without increasing unsupported claims or mode-routing errors.
+A3 or another no-weight arm improves target metrics over A0 without increasing unsupported claims, state drift, or mode-routing errors.
 
 **Failure interpretation:**
 

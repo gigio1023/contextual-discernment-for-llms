@@ -19,6 +19,10 @@ related:
 
 # No-Weight Micro-Study v0
 
+## 2026-05-18 Status
+
+This document is historical static-slice methodology. The APD/no-weight studies are prior evidence and prompt-contract precedent. The active project objective is now `Agentic Contextual Judgment Benchmark Design v0`; read `docs/research/agentic-contextual-judgment-agenda-v0.md` and `docs/evals/agentic-contextual-judgment-benchmark-v0.md` first.
+
 ## Purpose
 
 The project should first answer small research questions before building more infrastructure or training anything.

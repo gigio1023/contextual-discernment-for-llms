@@ -18,9 +18,36 @@ It contains the full research imported from the brain repo, local agent instruct
 
 It now also contains a durable project goal prompt and a project research skill that integrates ML Intern's harness with Archora-style hypothesis, validation, counterargument, stats, peer-review, and synthesis checks.
 
+## 2026-05-18 Agenda Reset
+
+The current project center is no longer "finish APD." APD and the completed no-weight ceiling study are prior static-slice evidence.
+
+The active agenda is:
+
+```text
+context-dependent judgment under underspecification in long-horizon agentic workflows
+```
+
+Read the new agenda and benchmark design first:
+
+```text
+docs/research/agentic-contextual-judgment-agenda-v0.md
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
+docs/research/current-research-state-v0.json
+```
+
+The next decisive work is to author the first 10 public-synthetic agentic episode seed and then run or block one real no-weight episode smoke. Do not start with another model refresh, static dataset expansion, adapter training, reranker training, or RL.
+
 ## Current Best Summary
 
 Read:
+
+```text
+docs/research/agentic-contextual-judgment-agenda-v0.md
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
+```
+
+Then read:
 
 ```text
 docs/research/research-goal-prompt-v0.md
@@ -87,11 +114,12 @@ At minimum, these three gates must have working runners before any model update:
 2. `Capability Retention Gate v0`
 3. `Personal Drift Gate + Data Pipeline v0`
 
-The benchmark strategy now recommends completing the 20-item `Anti-Pseudo-Depth Micro-Study v0` first. Only scale `Anti-Pseudo-Depth Bench v0` if the study-readiness record and miss taxonomy justify it. `Brain Insight Eval v0`, `Counterframe / Anti-Sycophancy Bench v0`, the capability retention smoke gate, and the personal drift smoke gate remain required before any training claim.
+The benchmark strategy now recommends completing `Agentic Contextual Judgment Benchmark Design v0` first. Only scale static APD, Brain Insight, or Counterframe slices if episode-level miss analysis identifies a failure cluster that needs more static rows. `Brain Insight Eval v0`, `Counterframe / Anti-Sycophancy Bench v0`, the capability retention smoke gate, and the personal drift smoke gate remain required before any training claim.
 
 Recommended file locations:
 
 ```text
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
 docs/evals/anti-pseudo-depth-bench-v0.md
 docs/evals/brain-insight-eval-v0.md
 docs/evals/counterframe-anti-sycophancy-bench-v0.md
@@ -190,19 +218,20 @@ data/evals/personal_drift_v0/public_synthetic_seed.jsonl
 
 Each public synthetic seed file currently has 20 rows. That is enough for pilot plumbing and readiness checks, but not enough for model-improvement claims.
 
-The current ML Intern direction review is `docs/research/ml-intern-direction-review-v0.md`. Its main shift is: do not optimize for dataset size or training scaffolds yet; optimize for one paper-ready evidence loop.
+The current ML Intern direction review is `docs/research/ml-intern-direction-review-v0.md`. Its original shift was: do not optimize for dataset size or training scaffolds yet; optimize for one paper-ready evidence loop. The 2026-05-18 agenda reset keeps that discipline but changes the next evidence loop from a static APD-first run to a long-horizon agentic episode benchmark.
 
-The canonical goal prompt is `docs/research/research-goal-prompt-v0.md`. Its central question is how to measure and improve context-sensitive value judgment: where strong models fail on high-context, under-specified, partly normative questions; how those failures can be quantified without false precision; and which interventions reduce them without damaging retained capabilities. The current default experiment is the Anti-Pseudo-Depth micro-study: A0 direct answer versus A2 structured judgment scaffold versus A3 verifier-guided selection, 20 public-synthetic items, manual miss taxonomy, study-readiness gate, critique, and one next-branch decision.
+The canonical agenda and goal prompt are `docs/research/agentic-contextual-judgment-agenda-v0.md` and `docs/research/research-goal-prompt-v0.md`. Their central question is how to measure and improve context-dependent judgment under underspecification in long-horizon agentic workflows. Static APD-style studies remain controls and prior evidence, but the active benchmark direction is episode-level context acquisition, state maintenance, fact/value separation, and final decision quality.
 
-The current Ralph-lite state packet is `docs/research/current-research-state-v0.json`. Its active phase is `waiting_for_runtime`; the next decisive artifact is:
+The current Ralph-lite state packet is `docs/research/current-research-state-v0.json`. Its active phase is `agenda_reset_to_agentic_episode_benchmark_v0`; the next decisive artifacts are:
 
 ```text
-experiments/no_weight_baseline_v0/<run-id>/evidence-package.json
+data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
+experiments/agentic_contextual_judgment_v0/<run-id>/episode-results.jsonl
 ```
 
-If no new real evidence package exists, do not repeat local scans or build extra scaffolding. State the blocker and preserve the exact next artifact path. If a new evidence package exists, run the strict package gate and let the result drive the next decision.
+If the episode seed is missing, create the smallest public-synthetic 10-episode seed and schema validation path. If an episode run artifact exists, run the strict package gate named in the state packet and let the result drive the next decision.
 
-The next research step is the 20-item no-weight micro-study in `docs/research/no-weight-micro-study-v0.md`, anchored by `docs/research/literature-anchor-anti-pseudo-depth-v0.md`. Use it to decide whether the immediate bottleneck is eval item quality, no-weight prompting, candidate selection, or retention mode routing. Config-driven mock and HTTP runs now auto-write `study-record.md`, `review-queue.jsonl`, and `study-readiness.json` when the config declares `micro_study`; the study remains blocked until manual miss review completes.
+The old APD research step in `docs/research/no-weight-micro-study-v0.md` and `docs/research/literature-anchor-anti-pseudo-depth-v0.md` is now historical static-slice evidence. Use it as a prompt-contract, artifact, and miss-analysis precedent, not as the active project objective. The active next step is the 10-episode public-synthetic agentic contextual judgment seed plus one real no-weight episode smoke.
 
 The prompt and batch contract for that micro-study is recorded in `docs/research/anti-pseudo-depth-prompt-contract-audit-v0.md`. It confirms that approved runners send normalized `messages` rather than full batch rows, that hidden candidate and answer-key schema fields are not present in prompt messages, and that the remaining real-run blocker is a missing provider token such as `HF_TOKEN`.
 
@@ -212,7 +241,7 @@ If this repo is open in VS Code and `test.ipynb` is attached to a Colab-backed J
 
 A full real no-weight HTTP baseline run is blocked until a provider token is available in the environment, for example `HF_TOKEN` for Hugging Face Inference Providers. Run `scripts/evals/run_no_weight_http_baseline.py` with endpoint, model, and token-env arguments plus `--preflight-only` before spending inference calls.
 
-Colab is available as an opportunistic runtime. Use `test.ipynb` first to inspect the active GPU, CUDA, PyTorch, `uv`, and stack state. It also runs a real fp16 CUDA smoke check so T4 usage is verified rather than inferred from runtime selection. It writes `/content/contextual_discernment_colab_runtime_report.json` and `/content/contextual_discernment_colab_t4_cuda_smoke.json`; classify the runtime report with `scripts/training/check_colab_runtime_report.py`. The notebook also has an optional Anti-Pseudo-Depth GPU no-weight micro-study section, disabled by default, which is the approved LLM operation-test path for reproducing the local A0/A2/A3 T4 study and writes `run-command-log.jsonl`, `runtime-report.json`, `runtime-check.json`, `cuda-smoke-report.json`, `item-results.jsonl`, and `item-results.md` for command, runtime, and item-level audit. Its historical APD model is `Qwen/Qwen2.5-Coder-7B-Instruct` in 4-bit mode; use `Qwen/Qwen2.5-Coder-1.5B-Instruct` only as a wiring fallback unless the study record explicitly justifies the smaller model. The corrected 2026-05-18 model refresh makes T4 feasibility the hard constraint for the next local no-weight study: first smoke `Qwen/Qwen3.5-4B`, then `Qwen/Qwen3.5-9B`, and promote only a model that leaves enough memory headroom for repeated A0/A2/A2-k/A3 execution. `deepseek-ai/DeepSeek-V4-Flash` and `Qwen/Qwen3.6-27B` are provider or larger-GPU candidates, not T4-local defaults. The strict evidence-package gate rejects that 1.5B fallback when `--require-real-model` is used, verifies that Transformers command `--model`, `--torch-dtype`, and `--load-in-4bit` arguments match the manifest model and runtime metadata, and checks that manifest runtime artifact links point to the current run directory's runtime reports. For manual review, use `scripts/evals/micro_study_review_sheet.py write` to create `review-sheet.md`, fill it, and use `micro_study_review_sheet.py apply` to update `review-queue.jsonl`. After manual review, run `scripts/evals/finalize_micro_study_package.py --require-real-model --require-command-log --require-gpu-runtime` to regenerate miss analysis, study readiness, and `evidence-package.json`; the finalizer also checks manifest config provenance against the supplied config. Only a `ready` evidence package can support a next-branch decision. Follow `docs/training/colab-runtime-strategy-v0.md`; T4 is appropriate for diagnostics and tiny public-synthetic QLoRA smoke checks, while A100-class sessions or provider-backed inference are scale-up paths after gates pass.
+Colab is available as an opportunistic runtime. Use `test.ipynb` first to inspect the active GPU, CUDA, PyTorch, `uv`, and stack state. It writes `/content/contextual_discernment_colab_runtime_report.json` and `/content/contextual_discernment_colab_t4_cuda_smoke.json`; classify the runtime report with `scripts/training/check_colab_runtime_report.py`. The notebook's APD section is historical and remains useful for reproducing the completed static no-weight path. For the new agentic episode agenda, T4 is appropriate for diagnostics and tiny smoke checks, while provider-backed inference or A100-class sessions may be needed for long-context multi-sample episode runs.
 
 The Hugging Face `ml-intern` repo has been cloned separately at `/Users/naem1023/git/ml-intern` for harness reference. Do not run it directly for this project by default. Instead, follow `docs/training/ml-intern-harness-adaptation-v0.md` as the primary research operating model: hypothesis first, literature and working examples, data audit, model/runtime validation, tiny smoke path, one experiment before any batch, miss analysis, and paper-ready notes. Avoid automatic private trace export.
 

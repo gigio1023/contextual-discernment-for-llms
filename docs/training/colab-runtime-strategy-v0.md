@@ -13,6 +13,10 @@ related:
 
 # Colab Runtime Strategy v0
 
+## 2026-05-18 Status
+
+Colab T4 is acceptable for diagnostics, one-item smoke tests, and tiny public-synthetic runs. Treat it as constrained for long-context multi-sample agentic episode evaluation; provider-backed inference or A100-class hardware may be required for decision-quality runs.
+
 ## Purpose
 
 Colab is useful for this project, but it should be treated as an opportunistic execution environment, not as durable infrastructure.

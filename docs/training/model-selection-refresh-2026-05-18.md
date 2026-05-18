@@ -1,9 +1,9 @@
 ---
 date: 2026-05-18
 type: model-selection-refresh
-purpose: "Refresh the model plan with T4 feasibility as the hard constraint for the next local no-weight study."
+purpose: "Refresh the model plan with T4 feasibility as a runtime constraint, not as the project-level research agenda."
 scope: "T4-feasible modern candidates, provider-only large-model candidates, and next-run recommendation"
-status: active-v1
+status: runtime-reference-v1
 related:
   - docs/training/no-weight-real-inference-candidates-v0.md
   - docs/training/colab-runtime-strategy-v0.md
@@ -11,6 +11,19 @@ related:
 ---
 
 # Model Selection Refresh 2026-05-18
+
+## Agenda Boundary
+
+This document is a runtime reference, not the active research objective.
+
+The active project objective is `Agentic Contextual Judgment Benchmark Design v0`:
+
+```text
+docs/research/agentic-contextual-judgment-agenda-v0.md
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
+```
+
+Use this model refresh only after the episode benchmark and smoke protocol define what a model needs to run. Do not treat a model refresh as a substitute for episode benchmark design.
 
 ## Correction
 
@@ -59,16 +72,16 @@ The smoke sequence is:
 4. Promote `Qwen/Qwen3.5-9B` only if the one-item smoke leaves enough memory headroom for repeated 60-item A0/A2/A2-k/A3 execution.
 5. Fall back to `Qwen/Qwen3.5-4B` if 9B is unstable.
 
-## Next Empirical Unit
+## Next Runtime Subroutine
 
 ```text
-T4-Feasible Modern No-Weight Confirmation v0
-Dataset: the same 60 public-synthetic items used by the completed no-weight ceiling run.
-Arms: A0, A2, A2-k, A3.
+T4-Feasible Modern No-Weight Smoke v0
+Dataset: the smallest agentic episode smoke that the current runner can support, or the prior 60 static public-synthetic items only as a fallback/runtime comparison.
+Arms: A0, A1a, A1b, A2, A2-k, A3 when the episode runner supports them.
 Generator: Qwen/Qwen3.5-9B if T4 smoke passes; otherwise Qwen/Qwen3.5-4B.
 Verifier: Qwen/Qwen3.5-4B unless a separate T4-feasible verifier is validated.
 Provider audit: optional DeepSeek-V4-Flash or Qwen3.6-27B only after local T4 run is complete or blocked.
-Goal: test whether residual failure clusters survive under a newer T4-feasible model without leaving the local GPU path.
+Goal: test whether the chosen runtime can support the benchmark protocol without leaving the local GPU path.
 ```
 
-Do not use this refresh to start training. It only changes the no-weight baseline target and runtime feasibility gate.
+Do not use this refresh to start training. It only informs runtime feasibility after the agentic episode benchmark is defined.

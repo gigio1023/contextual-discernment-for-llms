@@ -15,6 +15,10 @@ related:
 
 # Literature Anchor: Anti-Pseudo-Depth Micro-Study v0
 
+## 2026-05-18 Status
+
+This note remains the literature anchor for the APD static slice. It is no longer the active project-level agenda. Use it as a control and failure-probe reference under `docs/research/agentic-contextual-judgment-agenda-v0.md`.
+
 ## Purpose
 
 The first research loop should not ask whether this project can build a large training dataset. It should ask whether a small, audited, no-weight intervention can reduce a concrete failure mode before any model weights change.

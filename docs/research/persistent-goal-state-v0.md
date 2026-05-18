@@ -4,6 +4,8 @@ type: research-operating-state
 status: v0
 purpose: "Define a lightweight persistent-goal state layer for Ralph-style research continuation without adding a heavy runtime."
 sources:
+  - docs/research/agentic-contextual-judgment-agenda-v0.md
+  - docs/evals/agentic-contextual-judgment-benchmark-v0.md
   - docs/research/research-goal-prompt-v0.md
   - docs/training/ml-intern-harness-adaptation-v0.md
   - docs/research/no-weight-micro-study-v0.md
@@ -40,7 +42,7 @@ The useful pattern from the harness projects is not "loop forever." It is:
 4. Treat completion as an evidence gate, not a natural-language "done" signal.
 5. Stop expanding infrastructure when the next evidence requires the actual model/runtime path.
 
-For this repo, the active bounded batch is the Anti-Pseudo-Depth Micro-Study v0: one measurable slice of context-sensitive value judgment failure. The batch should quantify what it can, but preserve manual taxonomy and critique where exact scoring would be misleading.
+For this repo, the active bounded batch is now Agentic Contextual Judgment Benchmark Design v0. The completed APD/no-weight ceiling work is prior static-slice evidence. The active batch should define the first long-horizon public-synthetic episode benchmark and the smallest real no-weight episode smoke path.
 
 ## What We Do Not Adopt
 
@@ -71,6 +73,7 @@ Use these state phases in `current-research-state-v0.json`:
 | `decided` | The bounded batch ended with a recorded decision. |
 | `blocked` | Work cannot advance without missing authority, credentials, runtime, artifact, or user input. |
 | `stopped` | The branch is intentionally stopped. |
+| `agenda_reset_to_agentic_episode_benchmark_v0` | The active project center is being realigned from static APD/no-weight studies to long-horizon agentic episode benchmark design. |
 
 Unknown phases should be treated as invalid until this document is updated.
 
@@ -81,7 +84,7 @@ At the start of a research continuation:
 1. Read `docs/research/current-research-state-v0.json`.
 2. Read `docs/session-handoff.md` only for context that the state packet points to or that is needed to interpret the next artifact.
 3. If the `next_decisive_artifact` exists, inspect it and run the strict gate named in the state packet.
-4. If the artifact does not exist and the phase is `waiting_for_runtime` or `blocked`, report the blocker and the exact next artifact or notebook toggle. Do not add new validators, datasets, training scripts, or broad scaffolds.
+4. If the artifact does not exist, report the missing seed, runner, runtime, or artifact blocker and the exact next artifact path. Do not add model-selection work, training scripts, static dataset expansion, or broad scaffolds unless the episode benchmark exposes the need.
 5. If the gate passes, write or update the study record, critique, and next-branch decision, then update the state packet.
 6. If the gate fails, update only the smallest blocker-specific repair path and keep the batch bounded.
 
@@ -91,21 +94,23 @@ The loop is allowed to be persistent across sessions, but each iteration must st
 
 The active goal is not complete just because scripts, docs, or mock artifacts exist. Completion for the current objective requires:
 
-- real A0, A2, and A3 item-level outputs for the 20-item Anti-Pseudo-Depth seed,
-- command/config/runtime artifacts for the real run,
+- the agentic agenda and episode benchmark documents are current,
+- a 10-episode public-synthetic seed exists or is explicitly named as the next missing artifact,
+- the episode schema, source/tool contract, failure labels, and no-weight arms are defined,
+- command/config/runtime artifact requirements for the first real episode smoke are documented,
 - manual miss taxonomy,
 - study-readiness output,
 - critique,
-- a ready `evidence-package.json`,
+- a ready episode evidence package after the first real run, or a precise runtime-blocked package with all non-runtime artifacts complete,
 - one explicit next-branch decision.
 
-Only then can an agent claim that the current evidence loop is complete.
+Only then can an agent claim that the current evidence loop is complete. The completed APD evidence package should be cited as prior static-slice evidence, not as completion of the agentic agenda.
 
 ## Human Approval Gates
 
 These actions need explicit user approval or a completed gate decision:
 
-- expanding public-synthetic datasets beyond the bounded micro-study,
+- expanding public-synthetic datasets beyond the bounded episode seed or a miss-analysis-backed static slice,
 - using private or brain-derived data,
 - training or updating any model weights,
 - training a reranker,

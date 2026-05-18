@@ -10,25 +10,26 @@ scope: "research/ tree"
 
 Read:
 
+- `docs/research/agentic-contextual-judgment-agenda-v0.md`
+- `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
 - `docs/research/research-goal-prompt-v0.md`
 - `docs/research/research-process-review-v0.md`
 - `docs/training/ml-intern-harness-adaptation-v0.md`
 - `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
 
-Current framing: the project studies context-sensitive value judgment, not a vague latent ability. Read the current docs for the domain/task/failure-mode measurement framing before relying on older "value judgment RL" or "latent discernment" notes.
+Current framing: the project studies context-dependent judgment under underspecification in long-horizon agentic workflows, not a vague latent ability. Read the current docs for the domain/task/failure-mode/episode-phase measurement framing before relying on older "value judgment RL" or "latent discernment" notes.
 
 ## If You Need the Current Experiment Goal
 
 Read:
 
+- `docs/research/agentic-contextual-judgment-agenda-v0.md`
+- `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
 - `docs/research/research-goal-prompt-v0.md`
 - `docs/research/hypothesis-registry-v0.md`
-- `docs/research/no-weight-micro-study-v0.md`
-- `docs/research/post-training-ablation-literature-and-day-plan-v0.md`
-- `docs/research/literature-anchor-anti-pseudo-depth-v0.md`
-- `docs/research/anti-pseudo-depth-seed-audit-v0.md`
-- `docs/research/anti-pseudo-depth-prompt-contract-audit-v0.md`
-- `docs/research/anti-pseudo-depth-real-run-readiness-v0.md`
+- `docs/research/current-research-state-v0.json`
+
+APD-specific docs remain useful historical static-slice evidence, but they are no longer the project-level active experiment unless the current state packet says so.
 
 ## If You Need Feasibility
 

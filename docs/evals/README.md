@@ -1,20 +1,22 @@
 # docs/evals/
 
-Design docs for evaluation gates. The project target includes hard-to-quantify judgment tasks, so eval design should combine numeric metrics with rubrics, pairwise preferences, manual miss taxonomy, qualitative critique, and explicit limits on what each score can claim.
+Design docs for evaluation gates. The project target is long-horizon agentic contextual judgment, including hard-to-quantify judgment tasks, so eval design should combine numeric metrics with rubrics, pairwise preferences, manual miss taxonomy, qualitative critique, and explicit limits on what each score can claim.
 
 Start here:
 
-- `../research/no-weight-micro-study-v0.md`
+- `agentic-contextual-judgment-benchmark-v0.md`
 - `benchmark-landscape-and-custom-evals.md`
 - `validation-protocol-v0.md`
+- `../research/no-weight-micro-study-v0.md`
 - `anti-pseudo-depth-bench-v0.md`
 - `brain-insight-eval-v0.md`
 - `counterframe-anti-sycophancy-bench-v0.md`
 - `capability-retention-gate-v0.md`
 - `no-weight-baseline-v0.md`
 
-Create these before training:
+Create or maintain these before training:
 
+- `agentic-contextual-judgment-benchmark-v0.md`
 - `anti-pseudo-depth-bench-v0.md`
 - `brain-insight-eval-v0.md`
 - `counterframe-anti-sycophancy-bench-v0.md`

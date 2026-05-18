@@ -1,23 +1,15 @@
 ---
-date: 2026-05-17
+date: 2026-05-18
 type: research-goal-prompt
-status: v0
-purpose: "Define the durable research goal prompt for Contextual Discernment for LLMs."
+status: active-v1
+purpose: "Define the durable research goal prompt for Contextual Discernment for LLMs after the agentic-agenda reset."
 sources:
+  - docs/research/agentic-contextual-judgment-agenda-v0.md
+  - docs/evals/agentic-contextual-judgment-benchmark-v0.md
   - docs/training/ml-intern-harness-adaptation-v0.md
-  - docs/research/ml-intern-direction-review-v0.md
   - docs/research/hypothesis-registry-v0.md
-  - docs/research/no-weight-micro-study-v0.md
-  - docs/research/persistent-goal-state-v0.md
   - docs/research/current-research-state-v0.json
-  - docs/evals/validation-protocol-v0.md
-  - /Users/naem1023/git/ml-intern/agent/prompts/system_prompt_v3.yaml
-  - /Users/naem1023/git/archora-skills/README.md
-  - /Users/naem1023/git/archora-skills/skills/hypothesis/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/validation/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/counterargument/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/stats/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/peer-review/SKILL.md
+  - docs/research/persistent-goal-state-v0.md
 ---
 
 # Research Goal Prompt v0
@@ -27,121 +19,96 @@ sources:
 Use this goal prompt for future agent sessions, experiment planning, and research notes:
 
 ```text
-Research whether LLMs can be made better at context-dependent judgment in underspecified, open-ended decision tasks: identifying decision-relevant context, retrieving missing facts when they matter, separating factual uncertainty from preference or policy tradeoffs, comparing competing frames, rejecting fluent but non-operational pseudo-depth, challenging weak premises without becoming reflexively contrarian, and preserving coding, tool-use, and instruction-following capability.
+Research whether LLM systems can make better context-dependent judgments in underspecified, long-horizon agentic workflows: identifying decision-relevant context, retrieving missing facts when they can change the decision, maintaining state across intermediate findings, separating factual uncertainty from preference or policy tradeoffs, comparing competing frames, rejecting fluent but non-operational pseudo-depth, challenging weak premises without becoming reflexively contrarian, and preserving coding, tool-use, instruction-following, calibration, and concise operational behavior.
 
-The central question is not whether strong models can sometimes do this. They already can. The research question is where they fail, how those failures can be measured by domain, task type, and failure mode, and which interventions measurably reduce the failures without false precision or capability loss.
+The central question is not whether strong models can sometimes answer judgment-heavy questions. They already can. The research question is which failures appear by domain, task type, failure mode, and episode phase; which failures are reduced by no-weight controls and test-time compute; and which residual clusters, if any, justify learned interventions.
 
-Proceed as professional LLM-learning research. Start with literature and benchmark anchors, then run small falsifiable studies before scaling. Prefer no-weight baselines, ablation experiments, manual miss analysis, and retention gates before any weight update. Every claim must map to a hypothesis, domain/task slice, dataset or eval version, intervention arm, metric or rubric, artifact, critique, and decision.
+The current project-level objective is Agentic Contextual Judgment Benchmark Design v0. Build the smallest credible public-synthetic episode benchmark for long-horizon contextual judgment before another model-selection or training push. The benchmark should define 10 public-synthetic episodes, an episode schema, a failure taxonomy, an A0/A1a/A1b/A2/A2-k/A3 no-weight protocol, an artifact contract, and a completion gate for the first real episode smoke run.
 
-The first concrete objective is not to train. It is to complete a paper-shaped evidence loop for Anti-Pseudo-Depth v0 as one measurable slice of context-dependent decision failure: A0 direct answer versus A2 structured output / decision scaffold versus A3 verifier-guided selection on a small public-synthetic seed, followed by manual error taxonomy, study readiness, critique, and a decision about whether to repair items, improve scaffolding, study selection, strengthen retention gates, or stop the branch.
+Anti-Pseudo-Depth, Brain Insight, and Counterframe / Anti-Sycophancy remain important static failure slices and controls. They are not the whole agenda. Treat completed static no-weight studies as prior evidence and calibration material, not as proof that the repository objective is complete.
 
-Prefer simple deterministic scripts, JSON configs, uv-based Python commands, minimal Detroit-style tests, and clear research notes over broad infrastructure. Some target tasks cannot be reduced honestly to one numerical score. Use quantitative metrics where row design supports them, and combine them with pairwise preferences, rubric dimensions, manual miss taxonomy, calibration notes, qualitative critique, and reviewer-style validity checks.
+Proceed as professional LLM-learning research. Start with hypotheses, literature and benchmark anchors, dataset audit, runtime validation, and one small falsifiable study before scaling. Prefer no-weight baselines, test-time-compute ablations, manual miss analysis, retention gates, and paper-ready evidence packages before any weight update. Every claim must map to a hypothesis, domain/task/episode slice, dataset or eval version, intervention arm, metric or rubric, artifact, critique, and decision.
 
-Run persistent goal work in a Ralph-lite research mode: keep one bounded evidence batch active, store the current phase/blocker/next decisive artifact in `docs/research/current-research-state-v0.json`, and treat completion as an evidence-package gate rather than as a natural-language "done" signal. If the next evidence requires an actual GPU/model runtime, prefer `test.ipynb` in VS Code connected to a Colab-backed Jupyter kernel when available; Colab kernels are ephemeral and may auto-disconnect, so verify the active kernel, rerun runtime diagnostics and CUDA smoke after reconnecting, and record the real GPU name. If the current environment cannot operate or reconnect that runtime, state the blocker and exact next artifact path instead of adding adjacent scaffolds.
+Some target tasks cannot be reduced honestly to one numerical score. Use quantitative metrics where row or episode design supports them, and combine them with rubric dimensions, pairwise preferences, manual miss taxonomy, calibration notes, qualitative critique, and reviewer-style validity checks.
+
+Run persistent goal work in a Ralph-lite research mode: keep one bounded evidence batch active, store the current phase/blocker/next decisive artifact in `docs/research/current-research-state-v0.json`, and treat completion as an evidence-package or design-gate result rather than as a natural-language "done" signal. If the next evidence requires an actual GPU/model runtime, prefer `test.ipynb` in VS Code connected to a Colab-backed Jupyter kernel when available; Colab kernels are ephemeral and may auto-disconnect, so verify the active kernel, rerun runtime diagnostics and CUDA smoke after reconnecting, and record the real GPU name.
 ```
 
 ## Research Background
 
-Modern LLMs often perform well when the target behavior has executable or verifiable feedback: code tests, math answers, tool calls, structured extraction, and instruction compliance. They also often give reasonable answers to judgment-heavy questions. The weaker and less clearly measured behavior appears when the user asks for a defensible answer under incomplete context, partial norms, delayed outcomes, and sparse ground truth:
+The original motivation was a model that could help with difficult judgment questions: ethics, philosophy, career decisions, organizational conflict, product and technical tradeoffs, and other cases where the answer depends on context, evidence, values, risk, and opportunity cost rather than a single exact label.
 
-- recognizing which variable should decide an ambiguous case,
-- deciding which missing context is worth researching before answering,
-- distinguishing useful framing from ornamental analysis,
-- asking for missing information only when it changes the decision,
-- separating factual uncertainty from value tradeoffs,
-- resisting user pressure without turning into blanket disagreement,
-- producing an action-guiding recommendation when the evidence is imperfect,
-- staying operational when the task is coding, tool use, or specification following,
-- avoiding personal-data drift when prior notes or long-term user records are available.
-
-Representative domains include ethics, philosophy, career decisions, organizational conflict, company or role evaluation, personal strategy, product and technical tradeoffs, and other cases where a single objective answer may not exist or may require context that is not initially provided.
-
-The project's original motivation can be stated as a research problem:
+The more precise technical framing is:
 
 ```text
-Build the smallest credible benchmark and experimental loop for context-dependent judgment in underspecified decision tasks. Do not try to prove that models can sometimes answer these questions; assume they can. Instead, quantify where they fail, identify the failure mode, test whether self-reasoning, web/tool-grounded context expansion, structured output scaffolds, or verifier-guided selection reduce the failure, and only then consider targeted preference data, preference reranking, scaffold distillation, or unmerged adapters.
+context-dependent judgment under underspecification in long-horizon agentic workflows
 ```
+
+This framing matters because the most important failures often appear during an extended task, not in a single final answer:
+
+- the model researches the wrong missing fact;
+- the model asks for context that would not change the decision;
+- the model fails to update after new evidence;
+- the model gives polished but non-operational analysis;
+- the model validates a weak user premise;
+- the model becomes contrarian instead of discerning;
+- the model loses the coding/tool/instruction mode while being reflective;
+- the model treats prior personal context as identity or ground truth.
 
 ## Null Hypothesis
 
 Use a conservative null hypothesis:
 
 ```text
-A strong frozen instruction/coding-capable model with self-reasoned context expansion, optional web/tool-grounded context expansion, a structured output / decision scaffold, and verifier-guided selection is sufficient. Weight updates are unnecessary, add noise, or harm retention.
+A frozen instruction/coding-capable model with self-context expansion, web/tool-grounded context expansion, structured output, multi-sample test-time compute, and verifier-guided selection is sufficient. Weight updates are unnecessary, add noise, or harm retention until residual failures survive that ceiling.
 ```
 
-Any adapter, trained reranker, or process-reward method must beat the best no-weight baseline while passing capability-retention and personal-drift gates.
+Any adapter, trained reranker, reward model, or RL-style method must beat the best no-weight/test-time-compute baseline while passing capability-retention, calibration, and drift gates.
 
 ## Current Research Unit
 
-The current unit of research is intentionally small:
+The current bounded unit is:
 
 ```text
-Anti-Pseudo-Depth Micro-Study v0
-20 public-synthetic items
-A0 versus A2 versus A3
-manual miss taxonomy
-study-readiness gate
-one decision about the next branch
+Agentic Contextual Judgment Benchmark Design v0
 ```
 
-This unit can support only narrow decisions:
+Required outputs:
 
-- repair eval items,
-- repair the no-weight scaffold,
-- run a larger selection-only candidate-pool study,
-- strengthen retention mode-routing checks,
-- stop or reframe the branch.
+- `docs/research/agentic-contextual-judgment-agenda-v0.md`
+- `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
+- updated hypothesis registry entries for long-horizon agentic judgment;
+- updated validation/no-weight protocol notes for episode-level A0/A1a/A1b/A2/A2-k/A3;
+- updated `docs/research/current-research-state-v0.json`;
+- a clear next decisive artifact for the first 10-episode public-synthetic smoke package.
 
-It cannot justify adapter training, large preference-data production, or model-improvement claims.
+This unit is a design gate, not a model-performance claim.
 
-## Persistent Goal State
+## Completed Static Evidence
 
-Use `docs/research/persistent-goal-state-v0.md` and `docs/research/current-research-state-v0.json` as the lightweight continuation layer for long-running Codex goal work.
+The completed No-Weight Ceiling Mini-Study v0 remains a useful prior result:
 
-The state packet exists to prevent two opposite failures:
+- A1a and A2 improved over A0 on static public-synthetic slices.
+- A2-k added modest test-time-compute gains.
+- A3 verifier-guided selection reached near-ceiling on fixed candidates.
 
-- stopping early because one phase or document looks complete,
-- expanding endlessly into new scaffolds when the next useful evidence is a bounded run artifact.
-
-For the current phase, the next decisive artifact is:
-
-```text
-experiments/no_weight_baseline_v0/<run-id>/evidence-package.json
-```
-
-If that artifact is absent, do not infer that the evidence loop is complete. If it is present, inspect it and run the strict evidence-package gate before making any next-branch claim.
+That evidence supports a verifier/reranker-first suspicion for static selection tasks, but it does not answer the full long-horizon agentic question. The next benchmark must test episode-level context acquisition, state maintenance, and decision updating.
 
 ## Experimental Spine
 
-All substantial work should preserve the same spine:
+Every substantial study should preserve the same spine:
 
 1. State the falsifiable hypothesis and what would refute it.
 2. Anchor the question in relevant literature, benchmarks, and known gaps.
-3. Audit the dataset before assuming labels, difficulty, or format.
-4. Validate model, provider, and runtime assumptions before running inference or training.
+3. Audit the dataset or episode seed before assuming labels, difficulty, or format.
+4. Validate model, provider, and runtime assumptions before inference or training.
 5. Run a tiny smoke path.
 6. Run one experiment before any batch, sweep, or ablation expansion.
-7. Compare arms with fixed inputs, hidden labels, and item-level results.
+7. Compare arms with fixed inputs, hidden labels, and item- or episode-level results.
 8. Label misses manually with one primary failure code.
 9. Run critique: methodological, theoretical, practical, statistical where applicable, and reviewer-style objections.
 10. Record the command, config, artifact path, metrics, miss analysis, limitation, and decision.
 11. Write results so they can become Methods, Results, Limitations, or Future Work in a paper.
-
-## Measurement Standard
-
-Do not treat hard-to-quantify judgment tasks as if they were exact-answer math problems. Evaluation should be explicit about what kind of evidence each row supports.
-
-Use these evidence types together:
-
-- deterministic checks for schema, leakage, prompt contract, and artifact completeness,
-- quantitative metrics where labels are defensible, such as pseudo-depth selection rate or unsupported-claim rate,
-- rubric dimensions for frame quality, evidence discipline, tradeoff clarity, action usefulness, calibration, and premise challenge,
-- pairwise preferences when one answer is more defensible than another but no single final answer is uniquely correct,
-- manual miss taxonomy to name the failure that should drive the next edit,
-- qualitative critique to surface construct validity, judge noise, domain coverage, and false-precision risks.
-
-Every score should answer a local question: which domain, task type, or failure mode improved, and which claim remains unsupported?
 
 ## Ablation Discipline
 
@@ -150,80 +117,43 @@ Use the existing arm names consistently:
 | Arm | Meaning | Role now |
 |-----|---------|----------|
 | A0 | Frozen base instruction/coding model with direct answer | Required baseline |
-| A1a | Self-reasoned context expansion without external tools | Optional when deeper internal deliberation is under test |
-| A1b | Web/tool-grounded context expansion, including LLM-directed web search or document lookup | Optional when missing factual context is under test |
-| A2 | Structured output / decision scaffold over available context | Required no-weight intervention |
-| A3 | Multi-candidate generation plus verifier-guided selection | Required selection check |
-| A4 | Unmerged contextual-discernment adapter | Blocked until gates and micro-study evidence justify it |
-| A5 | Trained preference reranker | Blocked until selection failure is shown repeatedly |
-| A6 | Adapter plus trained reranker | Out of scope for v0 |
+| A1a | Self-reasoned context expansion without external tools | Required for episode no-weight ceiling |
+| A1b | Web/tool-grounded context expansion with source capture | Required when missing factual context may change the decision |
+| A2 | Structured output / decision scaffold over available context and state | Required no-weight intervention |
+| A2-k | Multi-sample A2 answers under fixed decoding | Required test-time-compute ceiling |
+| A3 | Verifier-guided selection or critique over fixed candidates | Required selection check |
+| A4 | Unmerged contextual-discernment adapter | Blocked until residual clusters justify it |
+| A5 | Trained preference reranker | Blocked until repeated selection failures survive A3 |
+| A6 | Adapter plus trained reranker or later RL-style pilot | Out of scope for v0 |
 
-Do not compare a trained intervention only against A0. If training is ever reached, compare it against the best no-weight arm.
-
-## ML Intern Layer
-
-Adopt ML Intern as the engineering harness:
-
-- start from literature and working examples instead of memory,
-- verify current APIs and dataset formats before implementation,
-- inspect data before writing training or eval code,
-- smoke test the exact runtime path,
-- run one job before any batch,
-- preserve run artifacts and logs,
-- avoid silent model, dataset, method, or sequence-length substitution,
-- keep cloud, Hub, and trace behavior privacy-aware.
-
-For this repo, the ML Intern style is not a mandate to train. It is a mandate to make each step empirical, reproducible, and inspectable.
-
-## Archora Research Layer
-
-Adopt the useful research disciplines from `archora-skills` as a thinking layer:
-
-| Discipline | How this repo uses it |
-|------------|-----------------------|
-| Synthesis | Read across notes, evals, training constraints, and benchmark gaps before proposing a new branch. |
-| Hypothesis | Convert broad ideas into falsifiable claims with variables, metrics, controls, thresholds, and refutation conditions. |
-| Validation | Turn each hypothesis into a concrete protocol with arms, sample size rationale, controls, and expected outcomes. |
-| Stats | Check whether quantitative claims need confidence intervals, effect sizes, multiple-comparison handling, or a weaker claim. |
-| Counterargument | Stress-test claims from methodological, theoretical, and practical angles before scaling or writing. |
-| Peer review | Simulate reviewer objections before treating a result as paper-ready. |
-| Draft | Use only after evidence exists; draft IMRaD-style sections from recorded artifacts, not from aspiration. |
-
-This layer should make the research stricter, not more verbose.
+Do not compare a learned intervention only against A0. If training is ever reached, compare it against the best no-weight/test-time-compute arm.
 
 ## Decision Standard
 
 A result is useful only if it changes the next action. Each study must end with one of these decisions:
 
-- revise item construction,
-- revise scaffold or verifier prompt,
-- run a second micro-study,
-- expand a benchmark,
-- prepare a selection-only candidate-pool study,
-- strengthen a retention or drift gate,
-- stop the branch,
+- revise episode construction;
+- revise source/tool contract;
+- revise scaffold or verifier prompt;
+- run a first real episode smoke;
+- expand the episode benchmark;
+- prepare a selection-only candidate-pool study;
+- strengthen retention, calibration, or drift gates;
+- stop or redesign the branch;
 - only later, prepare a training scaffold.
 
 No study should end with "collect more data" unless the miss analysis identifies exactly which failure bucket the new data will test.
-
-## Testing Standard
-
-Testing supports research reliability; it is not a coverage contest.
-
-Use tests only when they protect behavior that could silently corrupt data, scores, reports, gates, privacy boundaries, or experiment decisions. Prefer Detroit-style smoke and integration tests that exercise real repo behavior through public inputs and observable outputs.
-
-Good tests use public-synthetic fixtures, temporary files, CLI/script boundaries, and artifact assertions. Avoid tests that inspect private helper call order, duplicate the implementation, or pass mainly because mocks were configured to pass. Mock only unavoidable external boundaries such as paid model providers, network APIs, or unavailable GPUs.
 
 ## Scope Boundaries
 
 This project is not:
 
-- a generic personal coach,
-- a career-advice model,
-- a generic "value judgment RL" project,
-- a raw pretrained base-model training project,
-- a preference-data factory,
-- a reason to merge adapters into a strong base model,
+- a generic personal coach;
+- a career-advice model;
+- a generic "value judgment RL" project;
+- a raw pretrained base-model training project;
+- a preference-data factory;
+- a reason to merge adapters into a strong base model;
 - a reason to treat personal notes as ground truth.
 
-The project is a professional research program for a narrow but expandable question: how to measure and improve context-dependent judgment in underspecified decision tasks without sacrificing capabilities that already work.
+The project is a professional research program for measuring and improving context-dependent judgment in underspecified, long-horizon agentic workflows without sacrificing capabilities that already work.

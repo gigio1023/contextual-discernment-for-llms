@@ -8,6 +8,10 @@ status: draft-v0
 
 # Dataset Format and Samples
 
+## 2026-05-18 Status
+
+This document describes later training and preference-data formats. The active data format to add next is an episode seed format for `Agentic Contextual Judgment Benchmark v0`, not SFT or preference training rows.
+
 ## Format Decision
 
 Use two canonical JSONL formats for early work:

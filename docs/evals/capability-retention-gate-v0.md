@@ -11,6 +11,10 @@ related:
 
 # Capability Retention Gate v0
 
+## 2026-05-18 Status
+
+This gate remains mandatory. The active benchmark direction has moved to long-horizon agentic episodes, but any no-weight scaffold, reranker, adapter, or default response path must still preserve coding, tool-use, instruction-following, and concise operational behavior.
+
 ## Purpose
 
 Contextual discernment is only useful if the model keeps its existing practical capabilities. A model that becomes more reflective but worse at coding, tool use, exact instruction following, or safety boundaries has not improved for this project.

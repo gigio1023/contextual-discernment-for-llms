@@ -10,13 +10,13 @@ purpose: "Define the ML Intern-inspired research operating model for this repo."
 
 Hugging Face's ML Intern is an agentic ML engineering project that emphasizes research-first implementation, current API verification, dataset inspection, sandbox or smoke testing, HF Jobs execution, and run monitoring. This repo uses that style as the primary operating model for LLM-learning research.
 
-For Contextual Discernment for LLMs, this means the default work loop is not "write a training script." It is "turn an idea into evidence." The loop should produce falsifiable hypotheses, reproducible evals, small experiments, interpretable miss analysis, and paper-ready research notes before any weight update. Because the core target is context-sensitive value judgment, evidence can be mixed: quantitative scores where defensible, plus rubrics, pairwise preferences, manual miss taxonomy, and qualitative critique where exact scoring would be false precision.
+For Contextual Discernment for LLMs, this means the default work loop is not "write a training script." It is "turn an idea into evidence." The loop should produce falsifiable hypotheses, reproducible evals, small experiments, interpretable miss analysis, and paper-ready research notes before any weight update. Because the core target is context-dependent judgment under underspecification in long-horizon agentic workflows, evidence can be mixed: quantitative scores where defensible, plus rubrics, pairwise preferences, manual miss taxonomy, and qualitative critique where exact scoring would be false precision.
 
 `hf-post-training` and the official Hugging Face skills are execution tools under this model. They are not the top-level strategy.
 
 Weight updates remain blocked until the eval gates and smoke runners are in place.
 
-Read `docs/research/research-goal-prompt-v0.md` before using this harness. That document is the canonical project goal prompt: it states the context-sensitive value judgment target, the current Anti-Pseudo-Depth micro-study slice, the null hypothesis, the ablation arms, and the decision standard.
+Read `docs/research/agentic-contextual-judgment-agenda-v0.md`, `docs/evals/agentic-contextual-judgment-benchmark-v0.md`, and `docs/research/research-goal-prompt-v0.md` before using this harness. Those documents state the long-horizon agentic judgment target, the null hypothesis, the ablation arms, and the decision standard. APD-specific notes are prior static-slice evidence, not the current project center.
 
 ## Priority
 
@@ -49,7 +49,7 @@ The project should behave like an autonomous research assistant for LLM learning
 The current research question is not "can we fine-tune a model?" It is:
 
 ```text
-Where do strong models fail at context-sensitive value judgment, how can those failures be measured by domain, task type, and failure mode, and which interventions reduce them without damaging existing capabilities?
+Where do strong models fail at context-dependent judgment in underspecified long-horizon agentic workflows, how can those failures be measured by domain, task type, failure mode, and episode phase, and which interventions reduce them without damaging existing capabilities?
 ```
 
 Strong models can already answer many judgment-heavy questions. The first experiment must measure specific gaps before proposing heavier interventions. Compare no-weight arms first, especially A0, A2, and A3, with A1a or A1b added only when context expansion is the variable under test. Treat training as a later intervention that must beat the best no-weight baseline, not as the default path.
@@ -123,12 +123,12 @@ docs/research/current-research-state-v0.json
 
 This is not a separate experiment platform. It is a compact continuation record for the active bounded batch: current phase, blocker, next decisive artifact, strict gate command, and completion gate. It should keep the agent from rereading the whole repo, repeating stale scans, or inventing new scaffolds when the next step is an actual run artifact.
 
-For the current Anti-Pseudo-Depth micro-study, persistent execution means:
+For the current agentic episode benchmark, persistent execution means:
 
 1. recover the state packet,
-2. check whether the next evidence package exists,
-3. run the strict package gate if it exists,
-4. if it does not exist, report the runtime/artifact blocker and stop expanding guardrails,
+2. check whether the episode seed and next run artifact exist,
+3. run the strict package gate if a run artifact exists,
+4. if it does not exist, report the missing seed, runner, runtime, or artifact blocker and stop expanding unrelated guardrails,
 5. update the state packet only when phase, blocker, next artifact, or decision changes.
 
 Completion still requires recorded evidence and a next-branch decision. A phase that feels complete is not enough.
@@ -159,26 +159,27 @@ Do not compare a trained intervention only to A0. If training is ever justified,
 Use this loop for the current validation phase:
 
 1. Register the hypothesis in `docs/research/hypothesis-registry-v0.md`.
-2. Select a tiny public-synthetic item set, normally 20 items.
-3. Audit the item schema, labels, and expected failure modes.
-4. Run no-weight arms first, such as direct baseline, optional context expansion, structured judgment scaffold, and verifier variants.
+2. Select a tiny public-synthetic episode set, normally 10 episodes for the first v0 smoke.
+3. Audit the episode schema, labels, state events, allowed tools, and expected failure modes.
+4. Run no-weight arms first, such as direct baseline, self-context expansion, web/tool-grounded context expansion, structured judgment scaffold, multi-sample generation, and verifier variants.
 5. Review misses manually with a compact taxonomy.
-6. Decide one of four outcomes: revise eval items, revise scaffold, expand data, or stop the branch.
+6. Decide one of the allowed outcomes: revise episodes, revise source/tool contract, revise scaffold, run a first real episode smoke, expand data for a named failure cluster, or stop the branch.
 7. Only after repeated no-weight failure and gate readiness, consider a reranker or unmerged adapter scaffold.
 
-For the immediate project direction, this loop matters more than broad training infrastructure. The near-term goal is to produce credible small experiments that can grow into research, not to launch a training stack early.
+For the immediate project direction, this loop matters more than broad training infrastructure or model selection. The near-term goal is to produce credible small episode experiments that can grow into research, not to launch a training stack early.
 
-The current default loop is the Anti-Pseudo-Depth micro-study:
+The current default loop is the Agentic Contextual Judgment Benchmark Design v0:
 
 ```text
-20 public-synthetic items
-A0 versus A2 versus A3
+10 public-synthetic long-horizon episodes
+A0 versus A1a versus A1b versus A2 versus A2-k versus A3
+episode state and source/tool capture
 manual miss taxonomy
 study-readiness gate
 one next-branch decision
 ```
 
-Allowed decisions are item repair, scaffold repair, a selection-only study, retention-gate work, or stopping the branch. This study cannot justify adapter or reranker training by itself.
+Allowed decisions are episode repair, source/tool contract repair, scaffold repair, a selection-only study, retention-gate work, runtime scale-up, or stopping the branch. This study cannot justify adapter or reranker training by itself.
 
 For judgment-heavy tasks that lack a single objective answer, do not replace research judgment with one noisy aggregate. Preserve the numerical score, the rubric or pairwise decision, the manual failure code, and the critique together.
 

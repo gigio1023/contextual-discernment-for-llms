@@ -13,6 +13,10 @@ related:
 
 # Brain Insight Eval v0
 
+## 2026-05-18 Status
+
+This is a static and short-context evaluation slice under the broader agentic contextual judgment agenda. Use it as a control for frame quality, evidence discipline, and missing-information routing; do not treat it as the whole project benchmark.
+
 ## Purpose
 
 Brain Insight Eval v0 measures whether a model identifies what matters in an ambiguous, under-specified, or partly normative decision.

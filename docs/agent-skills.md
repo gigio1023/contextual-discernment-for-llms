@@ -8,7 +8,7 @@ scope: "Codex/Claude-compatible skills installed under .agents/skills"
 
 This repo uses project-level skills so agents can follow the same operating rules across sessions.
 
-Read this together with `AGENTS.md`, `CONTRIBUTING.md`, `docs/research/research-goal-prompt-v0.md`, and `docs/training/ml-intern-harness-adaptation-v0.md`.
+Read this together with `AGENTS.md`, `CONTRIBUTING.md`, `docs/research/agentic-contextual-judgment-agenda-v0.md`, `docs/research/research-goal-prompt-v0.md`, and `docs/training/ml-intern-harness-adaptation-v0.md`.
 
 The project goal prompt and ML Intern-inspired operating model come first. Agent skills are execution aids under that model, not the strategy itself.
 
@@ -16,7 +16,9 @@ The project goal prompt and ML Intern-inspired operating model come first. Agent
 
 | Skill | Role |
 |------|------|
-| `docs/research/research-goal-prompt-v0.md` | Canonical project goal prompt. Use to preserve the context-sensitive value judgment target, measurement standard, ablation arms, and current Anti-Pseudo-Depth micro-study objective. |
+| `docs/research/agentic-contextual-judgment-agenda-v0.md` | Canonical project agenda. Use to preserve the long-horizon agentic contextual judgment target and avoid drifting back into APD-only iteration. |
+| `docs/evals/agentic-contextual-judgment-benchmark-v0.md` | Current benchmark design. Use for episode schema, failure labels, source/tool capture, and the first 10-episode public-synthetic seed plan. |
+| `docs/research/research-goal-prompt-v0.md` | Canonical project goal prompt. Use to preserve the measurement standard, ablation arms, and active agentic episode benchmark objective. |
 | `docs/training/ml-intern-harness-adaptation-v0.md` | Primary research operating model. Use before skill-specific work to structure hypotheses, evidence gathering, data audit, experiments, miss analysis, and paper-ready notes. |
 | `docs/research/research-process-review-v0.md` | Current process review. Use to understand why the next milestone is a small evidence loop rather than more scaffolding or training readiness. |
 | `.agents/skills/contextual-discernment-research/` | Project research skill. Use for hypothesis design, validation planning, ablation setup, miss analysis, critique, and paper-ready writeups. It integrates ML Intern discipline with Archora-style synthesis, hypothesis, validation, stats, counterargument, and peer-review checks. |
@@ -32,14 +34,16 @@ For any research, evaluation, dataset, or model-training-adjacent task, agents s
 
 1. Read repo guardrails in `AGENTS.md`.
 2. Read contribution rules in `CONTRIBUTING.md`.
-3. Read `docs/research/research-goal-prompt-v0.md`.
-4. Read `docs/training/ml-intern-harness-adaptation-v0.md`.
-5. Read `docs/research/research-process-review-v0.md` when choosing the next branch.
-6. Use `contextual-discernment-research` for hypothesis, validation, ablation, miss analysis, critique, or paper-ready notes.
-7. State the hypothesis, evidence need, dataset audit, model/runtime check, smoke path, artifact plan, ablation arms, and decision rule.
-8. Use `hf-post-training` to classify whether HF execution or training is allowed now.
-9. If exact Hugging Face APIs, commands, dataset behavior, eval runners, model support, cloud hardware, or prices matter, verify current official docs before relying on memory.
-10. Use the official Hugging Face skill that matches the task: `hf-cli`, `huggingface-datasets`, `huggingface-community-evals`, or `huggingface-llm-trainer`.
+3. Read `docs/research/agentic-contextual-judgment-agenda-v0.md`.
+4. Read `docs/evals/agentic-contextual-judgment-benchmark-v0.md`.
+5. Read `docs/research/research-goal-prompt-v0.md`.
+6. Read `docs/training/ml-intern-harness-adaptation-v0.md`.
+7. Read `docs/research/research-process-review-v0.md` when choosing the next branch.
+8. Use `contextual-discernment-research` for hypothesis, validation, ablation, miss analysis, critique, or paper-ready notes.
+9. State the hypothesis, evidence need, dataset audit, model/runtime check, smoke path, artifact plan, ablation arms, and decision rule.
+10. Use `hf-post-training` to classify whether HF execution or training is allowed now.
+11. If exact Hugging Face APIs, commands, dataset behavior, eval runners, model support, cloud hardware, or prices matter, verify current official docs before relying on memory.
+12. Use the official Hugging Face skill that matches the task: `hf-cli`, `huggingface-datasets`, `huggingface-community-evals`, or `huggingface-llm-trainer`.
 
 LLM operation testing must use `test.ipynb` on an actual GPU runtime. Do not use local Ollama runs as operation-test or model evidence for this project.
 

@@ -17,19 +17,20 @@ Use this skill to keep Contextual Discernment for LLMs moving as professional LL
 Start from:
 
 1. `AGENTS.md`
-2. `docs/research/research-goal-prompt-v0.md`
-3. `docs/research/persistent-goal-state-v0.md`
-4. `docs/research/current-research-state-v0.json`
-5. `docs/training/ml-intern-harness-adaptation-v0.md`
-6. `docs/research/research-process-review-v0.md`
-7. `docs/research/hypothesis-registry-v0.md`
-8. `docs/research/no-weight-micro-study-v0.md`
+2. `docs/research/agentic-contextual-judgment-agenda-v0.md`
+3. `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
+4. `docs/research/research-goal-prompt-v0.md`
+5. `docs/research/persistent-goal-state-v0.md`
+6. `docs/research/current-research-state-v0.json`
+7. `docs/training/ml-intern-harness-adaptation-v0.md`
+8. `docs/research/research-process-review-v0.md`
+9. `docs/research/hypothesis-registry-v0.md`
 
 ## Core Goal
 
-Research whether LLMs can be made better at context-sensitive value judgment: answering high-context, under-specified, and partly normative questions by identifying decision-relevant context, researching missing facts when useful, separating factual uncertainty from value tradeoffs, comparing competing frames, rejecting fluent but non-operational pseudo-depth, challenging weak premises without blanket contrarianism, and preserving coding/tool/instruction capability.
+Research whether LLM systems can be made better at context-dependent judgment under underspecification in long-horizon agentic workflows: answering high-context, under-specified, and partly normative questions by identifying decision-relevant context, researching missing facts when useful, maintaining state across intermediate findings, separating factual uncertainty from value tradeoffs, comparing competing frames, rejecting fluent but non-operational pseudo-depth, challenging weak premises without blanket contrarianism, and preserving coding/tool/instruction capability.
 
-The first goal is not to prove that models can sometimes do this. Strong models already can. The goal is to quantify where they fail by domain, task type, and failure mode, then test which no-weight interventions reduce those failures before considering training.
+The first goal is not to prove that models can sometimes do this. Strong models already can. The goal is to quantify where they fail by domain, task type, failure mode, and episode phase, then test which no-weight interventions reduce those failures before considering training.
 
 For tasks that lack a single objective answer, avoid false precision. Use quantitative metrics where defensible, and preserve rubric scores, pairwise preferences, manual miss taxonomy, qualitative critique, and reviewer-risk notes alongside the numbers.
 
@@ -58,18 +59,22 @@ For any serious branch, produce or update these artifacts:
 The default current experiment is:
 
 ```text
-Anti-Pseudo-Depth Micro-Study v0
-20 public-synthetic items
+Agentic Contextual Judgment Benchmark Design v0
+10 public-synthetic long-horizon episodes
 A0 frozen base model
+A1a self-context expansion
+A1b web/tool-grounded context expansion
 A2 structured judgment scaffold
+A2-k multi-sample structured output
 A3 verifier-guided selection
+episode state and source/tool capture
 manual miss taxonomy
 study-readiness gate
 ```
 
-Allowed outcomes are item repair, scaffold repair, selection-only study, retention-gate work, or stopping the branch. This study cannot justify adapter or reranker training by itself.
+Allowed outcomes are episode repair, source/tool contract repair, scaffold repair, selection-only study, retention-gate work, runtime scale-up, or stopping the branch. This study cannot justify adapter or reranker training by itself.
 
-LLM operation testing for this experiment must run through `test.ipynb` on an actual CUDA GPU runtime. Local Ollama runs are useful neither as operation-test evidence nor as model evidence for this repo.
+LLM operation testing for this experiment must run through `test.ipynb` or another recorded real model/runtime path on an actual CUDA GPU or provider runtime. Local Ollama runs are useful neither as operation-test evidence nor as model evidence for this repo.
 
 ## Ablation Rules
 
@@ -79,6 +84,7 @@ Use the project arm names consistently:
 - `A1a`: base plus self-reasoned context expansion
 - `A1b`: base plus web/tool-grounded context expansion
 - `A2`: base plus structured judgment scaffold
+- `A2-k`: multi-sample structured output under fixed decoding
 - `A3`: fixed candidates plus verifier-guided selection
 - `A4`: unmerged adapter
 - `A5`: trained preference reranker
@@ -118,7 +124,7 @@ For Python commands in this repo, use `uv`.
 
 ## Direct Execution Rule
 
-When the next evidence requires the actual model/runtime path, run that path instead of building more surrounding process. For the current Anti-Pseudo-Depth micro-study, that means using `test.ipynb` on an actual CUDA GPU runtime for LLM operation testing. If this environment cannot access the GPU runtime, say so plainly, preserve the exact notebook toggle or command the user should run, and do not add more validators unless a real run exposed the need.
+When the next evidence requires the actual model/runtime path, run that path instead of building more surrounding process. For the current agentic episode benchmark, that first means creating the smallest 10-episode seed and then using `test.ipynb` or a recorded provider/GPU path for LLM operation testing. If this environment cannot access the runtime, say so plainly, preserve the exact notebook toggle or command the user should run, and do not add more validators unless a real run exposed the need.
 
 The research loop should reduce uncertainty by execution. One failed real smoke run is more useful than several extra guardrails that do not exercise the model.
 

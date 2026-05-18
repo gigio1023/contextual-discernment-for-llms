@@ -6,7 +6,7 @@ Also follow `CONTRIBUTING.md` for commit scope and repository hygiene, and use `
 
 ## Most Important Context
 
-The project is **Contextual Discernment for LLMs**, not a generic career-advice bot and not an RL-first project. The core target is context-sensitive value judgment: high-context, under-specified, partly normative decisions where the model must identify relevant context, research missing facts when useful, separate facts from value tradeoffs, and reach a defensible action-guiding judgment.
+The project is **Contextual Discernment for LLMs**, not a generic career-advice bot and not an RL-first project. The core target is context-dependent judgment under underspecification in long-horizon agentic workflows: tasks where the model must identify relevant context, retrieve missing facts when they can change the decision, maintain state across intermediate findings, separate facts from value tradeoffs, and reach a defensible action-guiding judgment.
 
 Current conclusion:
 
@@ -18,6 +18,8 @@ adapter SFT / preference learning / process RL
 
 Before training, writing training scripts, designing evals, or launching no-weight experiments, read:
 
+- `docs/research/agentic-contextual-judgment-agenda-v0.md`
+- `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
 - `docs/research/research-goal-prompt-v0.md`
 - `docs/research/persistent-goal-state-v0.md`
 - `docs/research/current-research-state-v0.json`
@@ -46,8 +48,9 @@ Before training, writing training scripts, designing evals, or launching no-weig
 
 ## Next Best Work
 
-The next useful work is completing the 20-item `Anti-Pseudo-Depth Micro-Study v0` evidence package with a real GPU-backed run, manual miss taxonomy, study-readiness output, critique, and one next-branch decision. The decisive path is:
+The next useful work is no longer another APD-first run. APD is prior static-slice evidence. The active work is `Agentic Contextual Judgment Benchmark Design v0`: define the first 10 public-synthetic long-horizon episode seed, then add the minimal schema/gate and runner/reporting support needed for one no-weight episode smoke.
 
 ```text
-experiments/no_weight_baseline_v0/<run-id>/evidence-package.json
+data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
+experiments/agentic_contextual_judgment_v0/<run-id>/episode-results.jsonl
 ```

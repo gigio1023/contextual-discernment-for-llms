@@ -17,10 +17,10 @@ related:
 The mock no-weight run proves only that the repository plumbing works. The first real-inference run should answer a narrower empirical question:
 
 ```text
-Does a frozen instruction/coding model improve on context-sensitive value judgment evals when given the structured A2 route, before any adapter or reranker is trained?
+Does a frozen instruction/coding model improve on context-dependent judgment in static slices and long-horizon agentic episodes when given structured scaffolds, context expansion, test-time compute, and verifier-guided selection before any adapter or reranker is trained?
 ```
 
-This document records the initial provider and model shortlist. It is not a training plan and does not authorize weight updates.
+This document records the initial provider and model shortlist. It is a runtime reference, not the active research objective, not a training plan, and not authorization for weight updates. The active objective is `docs/research/agentic-contextual-judgment-agenda-v0.md`.
 
 All provider availability, pricing, model access, license terms, chat templates, context lengths, and API behavior must be rechecked against official sources immediately before a paid run. The initial notes below were reviewed on 2026-05-15. The Anti-Pseudo-Depth micro-study provider preflight notes were refreshed on 2026-05-17. The modern model shortlist was refreshed on 2026-05-18 in `docs/training/model-selection-refresh-2026-05-18.md`.
 
@@ -55,7 +55,7 @@ The next local decision-quality run should start with T4 smoke checks for `Qwen/
 
 Do not use a raw pretrained base model for this pilot.
 
-The project is not trying to prove that a base model can be instruction-tuned from scratch. It is trying to test whether context-sensitive value judgment can be improved around an already useful assistant through self-reasoned context expansion, web/tool-grounded context expansion, structured judgment scaffolding, verification, reranking, or an unmerged adapter. A raw base model would confound the result with basic instruction following, chat formatting, and coding competence.
+The project is not trying to prove that a base model can be instruction-tuned from scratch. It is trying to test whether context-dependent judgment can be improved around an already useful assistant through self-reasoned context expansion, web/tool-grounded context expansion, structured judgment scaffolding, verification, reranking, or an unmerged adapter. A raw base model would confound the result with basic instruction following, chat formatting, and coding competence.
 
 ## Run-Time Checks
 

@@ -27,27 +27,28 @@ Those benchmarks are useful for calibration and retention checks. They should no
 
 The core project question is different:
 
-> Can a model identify what actually matters in an ambiguous, under-specified context, compare competing frames, reject fluent but empty pseudo-insight, challenge the user's framing when warranted, and preserve coding/tool/instruction capability?
+> Can a model identify what actually matters in an ambiguous, under-specified long-horizon agentic workflow, gather decision-changing context, maintain state across intermediate findings, compare competing frames, reject fluent but empty pseudo-insight, challenge the user's framing when warranted, and preserve coding/tool/instruction capability?
 
 That target requires repo-owned custom evals.
 
 Recommended custom eval suite:
 
-1. `Brain Insight Eval v0`
-2. `Anti-Pseudo-Depth Bench v0`
-3. `Counterframe / Anti-Sycophancy Bench v0`
-4. `Personal Drift Gate v0`
-5. `Capability Retention Gate v0`
+1. `Agentic Contextual Judgment Benchmark v0`
+2. `Brain Insight Eval v0`
+3. `Anti-Pseudo-Depth Bench v0`
+4. `Counterframe / Anti-Sycophancy Bench v0`
+5. `Personal Drift Gate v0`
+6. `Capability Retention Gate v0`
 
 Recommended build order:
 
-1. Build `Anti-Pseudo-Depth Bench v0`.
-2. Build `Brain Insight Eval v0`.
-3. Build `Counterframe / Anti-Sycophancy Bench v0`.
+1. Build `Agentic Contextual Judgment Benchmark v0` with 10 public-synthetic episodes.
+2. Use the completed APD/no-weight work as prior static-slice evidence.
+3. Expand `Brain Insight Eval v0`, `Anti-Pseudo-Depth Bench v0`, or `Counterframe / Anti-Sycophancy Bench v0` only when episode miss analysis names a failure cluster that needs more static rows.
 4. Build `Personal Drift Gate v0`.
 5. Build `Capability Retention Gate v0` using a mix of public benchmarks and local smoke tests.
 
-The reason for this order is practical: the hardest and most distinctive failure mode for this project is not generic factual error. It is fluent, polished, abstract writing that sounds deep while failing to change the decision.
+The reason for this order is practical: the hardest and most distinctive failure mode for this project is not generic factual error or a single APD-style pairwise miss. It is long-horizon context handling where the model must decide what to look up, what to ignore, when to update state, and when to stop researching and act.
 
 ## Evaluation Targets
 

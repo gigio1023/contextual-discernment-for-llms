@@ -2,7 +2,9 @@
 
 Design docs for dataset construction, decontamination, and personal drift safeguards.
 
-Before designing datasets, read `../training/model-basis-and-training-targets.md`.
+Before designing datasets, read `../research/agentic-contextual-judgment-agenda-v0.md`, `../evals/agentic-contextual-judgment-benchmark-v0.md`, and `../training/model-basis-and-training-targets.md`.
+
+The active public data target is a 10-episode public-synthetic agentic contextual judgment seed. Do not build private or training datasets before that episode seed and no-weight smoke justify a residual failure cluster.
 
 Current dataset format note:
 

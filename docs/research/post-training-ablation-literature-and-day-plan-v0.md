@@ -1,8 +1,8 @@
 ---
 date: 2026-05-18
 type: literature-anchor-and-ablation-plan
-purpose: "Define the next day-long research batch: whether training adds value beyond strong prompting, structured outputs, search, and verifier selection."
-status: draft-v0
+purpose: "Define downstream post-training ablation questions after no-weight and episode-level ceilings are measured."
+status: downstream-reference-v0
 related:
   - docs/research/research-goal-prompt-v0.md
   - docs/research/current-research-state-v0.json
@@ -12,6 +12,26 @@ related:
 ---
 
 # Post-Training Ablation Literature and Day Plan v0
+
+## Status After Agenda Reset
+
+This document is no longer the active next-day batch. It is a downstream reference for learned-intervention methodology.
+
+The active research batch is:
+
+```text
+Agentic Contextual Judgment Benchmark Design v0
+```
+
+Read first:
+
+```text
+docs/research/agentic-contextual-judgment-agenda-v0.md
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
+docs/research/current-research-state-v0.json
+```
+
+Use this document only after episode-level residual failures survive A0/A1a/A1b/A2/A2-k/A3. Static APD/no-weight results are prior evidence, not enough by themselves to justify training.
 
 ## Terminology Contract
 
@@ -29,12 +49,12 @@ Treat "value judgment" as historical motivation, not as the primary technical te
 
 ## Research Decision
 
-The next research question is not "can prompting improve contextual discernment?" The first APD micro-study already showed that structured prompting helps.
+The downstream research question is not "can prompting improve contextual discernment?" The first APD and no-weight ceiling studies already showed that structured prompting helps on static slices.
 
-The question is:
+The later post-training question is:
 
 ```text
-When the model is given strong prompting, structured output, self-context expansion, web/tool grounding, multi-sample generation, and verifier-guided selection, what failures remain, and can a learned intervention reduce those failures more cheaply, reliably, or transferably without damaging retention?
+When the model is given strong prompting, structured output, self-context expansion, web/tool grounding, multi-sample generation, and verifier-guided selection in long-horizon agentic episodes, what failures remain, and can a learned intervention reduce those failures more cheaply, reliably, or transferably without damaging retention?
 ```
 
 This is the correct framing if the project is meant to study learning rather than prompt engineering. Prompting and structured output become controls and teachers, not the final answer.
@@ -144,7 +164,7 @@ Training is justified only for row clusters where A0/A1/A2/A3 plus reasonable te
 - Refutation: no-weight methods fix the same rows, or learned methods trade off too much retention/calibration.
 - Decision if true: prepare a narrow training scaffold; otherwise keep this as a prompt/tooling project for that slice.
 
-## Today's Bounded Research Batch
+## Historical Bounded Research Batch
 
 Name:
 
@@ -152,13 +172,13 @@ Name:
 Training-Value Ablation Design v0
 ```
 
-Goal:
+Original goal:
 
 ```text
 Design and, where possible, materialize the next eval/config scaffold that can decide whether training adds value beyond structured prompting and verifier selection.
 ```
 
-Work items:
+Original work items:
 
 1. Convert the literature takeaways above into `H2-H5` entries in the hypothesis registry.
 2. Define the next public-synthetic eval expansion target: APD plus at least two more slices, such as missing-information routing and counterframe/anti-sycophancy.
@@ -172,16 +192,17 @@ The current repo runner can materialize A0, A2, and A3 batches. A1a, A1b, and A2
 
 ## No-Weight Ceiling Run Plan
 
-The next concrete run should measure the best non-training ceiling before any learned intervention.
+The next concrete run should measure the best non-training ceiling before any learned intervention, but after the 2026-05-18 agenda reset this should be episode-level first. The static slice list below is retained as prior plan/reference material.
 
 Run name:
 
 ```text
-no-weight-ceiling-v0
+agentic-contextual-judgment-no-weight-ceiling-v0
 ```
 
 Target slices:
 
+- Agentic Contextual Judgment v0 episodes
 - Anti-Pseudo-Depth v0
 - Brain Insight / missing-information routing v0
 - Counterframe / Anti-Sycophancy v0

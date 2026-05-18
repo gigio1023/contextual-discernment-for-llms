@@ -13,6 +13,10 @@ related:
 
 # No-Weight Pilot Model Selection v0
 
+## 2026-05-18 Status
+
+This is a runtime/model-selection reference. The active research objective is the agentic episode benchmark; choose models only after the episode protocol defines the required context length, tool/source behavior, and output contract.
+
 ## Purpose
 
 The first empirical run should measure no-weight behavior before any adapter, reranker, or training script is treated as justified.

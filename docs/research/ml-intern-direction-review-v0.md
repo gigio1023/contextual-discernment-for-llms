@@ -17,6 +17,18 @@ sources:
 
 # ML Intern Direction Review v0
 
+## 2026-05-18 Status
+
+This review remains useful for its main discipline: optimize for one paper-ready evidence loop before training. Its APD-first next step is now historical.
+
+The active loop is:
+
+```text
+Agentic Contextual Judgment Benchmark Design v0
+```
+
+Read `docs/research/agentic-contextual-judgment-agenda-v0.md` and `docs/evals/agentic-contextual-judgment-benchmark-v0.md` before using the older APD-specific recommendations below.
+
 ## Verdict
 
 The current direction is mostly right, but it needs a sharper shift:
@@ -26,7 +38,7 @@ Do not optimize for "building the training dataset."
 Optimize for "running small, falsifiable research loops that can become a paper."
 ```
 
-The canonical project goal is now stated in `docs/research/research-goal-prompt-v0.md`: measure and improve context-sensitive value judgment, identify where strong models fail by domain, task type, and failure mode, and test whether no-weight or targeted interventions reduce those failures without harming retained capabilities.
+The canonical project goal is now stated in `docs/research/agentic-contextual-judgment-agenda-v0.md` and `docs/research/research-goal-prompt-v0.md`: measure and improve context-dependent judgment under underspecification in long-horizon agentic workflows, identify where strong models fail by domain, task type, failure mode, and episode phase, and test whether no-weight or targeted interventions reduce those failures without harming retained capabilities.
 
 The project already made the most important correction: it no longer starts with RL or adapter training. The next correction is to stop treating eval size, dataset size, and future training scaffolds as milestones by themselves. Under the ML Intern operating model, the milestone is a completed evidence loop:
 

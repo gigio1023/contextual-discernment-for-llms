@@ -14,6 +14,10 @@ related:
 
 # Adapter and Reranker Pilot Readiness v0
 
+## 2026-05-18 Status
+
+This is a downstream training gate. Do not use it to start A4/A5 work until agentic episode residual failures survive A0/A1a/A1b/A2/A2-k/A3 and retention, calibration, and drift gates remain clean.
+
 ## Purpose
 
 The project should not slide from "the no-weight run completed" to "train an adapter." The transition needs its own gate.
@@ -24,7 +28,7 @@ This document defines the minimum evidence required before comparing any trained
 
 Prefer this order:
 
-1. Complete no-weight A0/A2/A3 baseline.
+1. Complete the agentic episode no-weight A0/A1a/A1b/A2/A2-k/A3 baseline.
 2. Expand and audit preference data.
 3. If a clear selection gap remains, try a prompted or trained reranker pilot.
 4. Only then consider an unmerged adapter SFT pilot.

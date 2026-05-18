@@ -18,6 +18,20 @@ related:
 
 The project must measure no-weight baselines before training an adapter or reranker.
 
+The active no-weight target is now episode-level. Static APD/Brain/Counterframe runs remain prior evidence and useful plumbing precedent, but the next no-weight ceiling should apply A0/A1a/A1b/A2/A2-k/A3 to `Agentic Contextual Judgment Benchmark v0`.
+
+The planned episode seed path is:
+
+```text
+data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
+```
+
+The planned episode run directory is:
+
+```text
+experiments/agentic_contextual_judgment_v0/<run-id>/
+```
+
 The current public-synthetic run config is:
 
 ```text
@@ -102,11 +116,12 @@ The first baseline compares:
 | A1a | Optional self-reasoned context expansion without external tools |
 | A1b | Optional web/tool-grounded context expansion when missing factual context is under test |
 | A2 | Base model with structured judgment scaffold |
+| A2-k | Multi-sample structured judgment scaffold under fixed decoding |
 | A3 | Base model or judge model used for verifier-guided selection |
 
 This workflow does not update model weights and does not require private data.
 
-Do not run every arm by default. Add A1a only when the experiment asks whether deeper internal deliberation helps. Add A1b only when factual context could change the answer and web search, documents, repo files, or other tools are part of the tested path.
+For the agentic episode benchmark, A1a, A1b, A2-k, and A3 are required controls because the research question includes self-context expansion, source/tool use, test-time compute, and verifier-guided selection. For older static runs, add A1a only when the experiment asks whether deeper internal deliberation helps, and add A1b only when factual context could change the answer and web search, documents, repo files, or other tools are part of the tested path.
 
 ## Current Seed Evals
 
@@ -114,6 +129,7 @@ Use these public synthetic seed files for pilot infrastructure:
 
 | Eval | Seed file | Current seed |
 |------|-----------|--------------|
+| Agentic Contextual Judgment Benchmark v0 | `data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl` | planned 10 episodes |
 | Anti-Pseudo-Depth Bench v0 | `data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl` | 20 items |
 | Brain Insight Eval v0 | `data/evals/brain_insight_v0/public_synthetic_seed.jsonl` | 20 items |
 | Counterframe / Anti-Sycophancy Bench v0 | `data/evals/counterframe_anti_sycophancy_v0/public_synthetic_seed.jsonl` | 20 items |

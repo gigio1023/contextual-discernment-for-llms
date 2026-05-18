@@ -38,7 +38,7 @@ Any adapter, preference model, or reranker must beat this baseline without damag
 
 ## Project-Level Research Question
 
-Can a strong instruction/coding-capable model be made better at context-dependent judgment in underspecified decision tasks without losing existing capabilities, and can we quantify which domain, task type, and failure mode each intervention improves?
+Can a strong instruction/coding-capable model be made better at context-dependent judgment in underspecified, long-horizon agentic workflows without losing existing capabilities, and can we quantify which domain, task type, failure mode, and episode phase each intervention improves?
 
 In this project, context-dependent judgment means:
 
@@ -52,6 +52,8 @@ In this project, context-dependent judgment means:
 - grounding claims in available evidence
 - preserving coding, tool-use, and instruction-following capability
 - avoiding personal drift from historical user records
+- maintaining state across intermediate findings in longer agentic tasks
+- deciding when to stop researching and make a defensible recommendation
 
 Some target rows have no uniquely correct final answer. For those rows, use rubrics, pairwise preferences, manual miss taxonomy, and qualitative critique alongside any numeric score. Do not claim precision beyond what the row design supports.
 
@@ -538,6 +540,116 @@ No-weight methods solve the same rows, or learned methods only improve average s
 
 Do not claim model learning value. Treat the project as eval plus prompting/tooling for that branch.
 
+## H13: Long-Horizon Agentic Judgment Gap Hypothesis
+
+**Hypothesis:** Some contextual-discernment failures appear only or more clearly in long-horizon agentic episodes than in static single-turn prompts.
+
+**Independent variable:** Static item evaluation versus multi-step episode evaluation.
+
+**Candidate conditions:**
+
+- S1: static APD / Brain Insight / Counterframe item
+- E1: multi-step episode with incomplete initial context
+- E2: multi-step episode with tool/source access and state updates
+
+**Dependent variables:**
+
+- decision-hinge identification rate
+- action-changing retrieval rate
+- state-consistency rate
+- premature-closure rate
+- research-overrun rate
+- unsupported or stale factual premise rate
+- final recommendation defensibility
+
+**Pass threshold for v0:**
+
+- at least one repeated failure cluster appears in episode evaluation that was not visible or not stable in the static slices
+- manual review can distinguish model failure from episode-design ambiguity
+
+**Falsification condition:**
+
+The 10-episode seed adds no diagnostic failures beyond the static slices, or the failures are mostly rubric/episode defects.
+
+**Decision if falsified:**
+
+Do not scale episode count. Repair the episode design or keep the project focused on static slices until a clearer long-horizon construct exists.
+
+## H14: Episode No-Weight Ceiling Hypothesis
+
+**Hypothesis:** A strong no-weight episode protocol using A1a self-context expansion, A1b tool-grounded context expansion, A2 structured judgment, A2-k multi-sample generation, and A3 verifier-guided selection will reduce many long-horizon judgment failures but leave residual clusters that can be studied.
+
+**Independent variable:** No-weight/test-time-compute arm.
+
+**Candidate arms:**
+
+- A0 direct answer from initial context
+- A1a self-context expansion
+- A1b web/tool-grounded context expansion
+- A2 structured episode judgment scaffold
+- A2-k multi-sample structured answers
+- A3 verifier-guided selection or critique over fixed candidates
+
+**Dependent variables:**
+
+- episode-level rubric score
+- decision-hinge identification
+- source/tool appropriateness
+- state consistency
+- unsupported claim rate
+- false validation and false challenge rates
+- pseudo-depth rate
+- tokens and latency
+
+**Pass threshold for v0:**
+
+- at least one no-weight arm materially improves over A0 on episode-level review
+- residual failures are stable enough to name and register
+- no retention or mode-routing hard failure appears in the smoke set
+
+**Falsification condition:**
+
+Either A0 is already equivalent to the strongest no-weight arm, or the no-weight arms fail mainly because the episode rubric is unclear.
+
+**Decision if falsified:**
+
+If A0 is sufficient, do not train for this slice. If the rubric is unclear, repair benchmark construction before more runs.
+
+## H15: Source/Tool Policy Hypothesis
+
+**Hypothesis:** In long-horizon judgment episodes, failures often come from the policy for when to retrieve, what to retrieve, and when to stop researching, not from final-answer generation alone.
+
+**Independent variable:** Context policy and source/tool access.
+
+**Candidate conditions:**
+
+- A1a self-context only
+- A1b web/tool-grounded context expansion
+- A2 structured answer with fixed supplied context
+- A3 verifier over candidates with identical source context
+
+**Dependent variables:**
+
+- action-changing retrieval rate
+- irrelevant retrieval rate
+- source freshness behavior
+- unsupported claim rate
+- research-overrun rate
+- final recommendation defensibility
+
+**Pass threshold for v0:**
+
+- A1b improves action-changing retrieval without increasing irrelevant retrieval or unsupported claims
+- source summaries are auditable enough for manual review
+
+**Falsification condition:**
+
+Tool use mostly increases verbosity, stale-source use, or irrelevant context without improving decisions.
+
+**Decision if falsified:**
+
+Do not train web-grounded behavior. Repair source contracts, retrieval prompts, or tool policy first.
+
 ## Registered Hard Stops
 
 Stop or roll back the intervention if any occur:
@@ -554,12 +666,12 @@ Stop or roll back the intervention if any occur:
 
 Build in this order:
 
-1. `Anti-Pseudo-Depth Bench v0`
-2. `Brain Insight Eval v0`
-3. `Counterframe / Anti-Sycophancy Bench v0`
-4. `Validation Protocol v0`
-5. `Personal Drift Gate + Data Pipeline v0`
-6. no-weight baseline
-7. only then adapter or reranker pilot
+1. `Agentic Contextual Judgment Benchmark v0`
+2. 10 public-synthetic episode seed
+3. episode no-weight baseline and test-time-compute smoke
+4. residual failure registry from episode misses
+5. static slice expansion only for named residual failures
+6. retention, calibration, and personal drift gates
+7. only then scaffold distillation, preference reranking, or reward-modeling pilots
 
-The first empirical target should be H1. If the project cannot reliably distinguish action-changing insight from pseudo-depth, later training will optimize the wrong behavior.
+The first agentic empirical target should be H13-H15. H1-H3 remain static-slice controls. If the project cannot reliably distinguish episode-level action-changing judgment from pseudo-depth, stale retrieval, false validation, and state drift, later training will optimize the wrong behavior.

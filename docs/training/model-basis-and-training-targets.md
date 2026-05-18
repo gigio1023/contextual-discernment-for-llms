@@ -22,13 +22,15 @@ Frozen strong instruction-tuned, coding-capable model
 + preference reranker or unmerged contextual-discernment adapter
 ```
 
-The target is not to create instruction-following, tool-use, safety, and coding behavior from scratch. The target is to preserve those capabilities and add a separate context-sensitive value judgment mode that improves:
+The target is not to create instruction-following, tool-use, safety, and coding behavior from scratch. The target is to preserve those capabilities and add a separate context-dependent judgment mode that improves:
 
 - frame selection
 - anti-pseudo-depth
 - justified challenge of user framing
 - evidence discipline
 - missing-context triage and research appropriateness
+- state maintenance across long-horizon agentic episodes
+- action-changing retrieval and source/tool discipline
 - fact/value separation and tradeoff clarity
 - personal drift resistance
 - task-mode routing
@@ -115,7 +117,7 @@ Frozen instruct/coding model
   -> default generator for coding, tools, repo work, and normal tasks
 
 Self-reasoned or web/tool-grounded context expansion + structured judgment scaffold
-  -> no-weight context-sensitive value judgment baseline
+  -> no-weight context-dependent judgment baseline for static slices and agentic episodes
 
 Insight adapter
   -> optional sensemaking mode, kept unmerged

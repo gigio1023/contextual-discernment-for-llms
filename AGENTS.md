@@ -2,9 +2,9 @@
 
 ## Project
 
-This repo researches contextual discernment for LLMs: context-dependent judgment in underspecified, open-ended decision tasks. The target behavior is identifying decision-relevant context, retrieving missing facts when they matter, separating factual uncertainty from preference or policy tradeoffs, resisting pseudo-depth and sycophancy, and preserving coding/tool-use/instruction-following capabilities.
+This repo researches contextual discernment for LLMs: context-dependent judgment under underspecification in long-horizon agentic workflows. The target behavior is identifying decision-relevant context, retrieving missing facts when they can change the decision, maintaining state across intermediate findings, separating factual uncertainty from preference or policy tradeoffs, resisting pseudo-depth and sycophancy, and preserving coding/tool-use/instruction-following capabilities.
 
-The durable goal prompt is `docs/research/research-goal-prompt-v0.md`. Treat it as the project-level objective for future agent sessions, experiment planning, and paper-ready notes.
+The durable project agenda is `docs/research/agentic-contextual-judgment-agenda-v0.md`, and the durable goal prompt is `docs/research/research-goal-prompt-v0.md`. Treat them as the project-level objective for future agent sessions, experiment planning, and paper-ready notes.
 
 Write durable repo documentation in natural English. Notes imported from earlier Korean research should be rewritten into clear English when they are touched.
 
@@ -14,19 +14,21 @@ Before doing substantive work, read in this order:
 
 1. `README.md`
 2. `docs/session-handoff.md`
-3. `docs/research/research-goal-prompt-v0.md`
-4. `docs/research/persistent-goal-state-v0.md`
-5. `docs/research/current-research-state-v0.json`
-6. `docs/training/ml-intern-harness-adaptation-v0.md`
-7. `docs/research/research-process-review-v0.md`
-8. `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
-9. Relevant research INDEX files under `research/`
+3. `docs/research/agentic-contextual-judgment-agenda-v0.md`
+4. `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
+5. `docs/research/research-goal-prompt-v0.md`
+6. `docs/research/persistent-goal-state-v0.md`
+7. `docs/research/current-research-state-v0.json`
+8. `docs/training/ml-intern-harness-adaptation-v0.md`
+9. `docs/research/research-process-review-v0.md`
+10. `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
+11. Relevant research INDEX files under `research/`
 
 Do not broad-grep the whole repo first. Use INDEX files and `docs/research-map.md`.
 
 ## Current Thesis
 
-The project should not start with RL. Strong models can already perform some context-dependent judgment, but the behavior is unstable and insufficiently measured. The immediate path is to quantify where it fails by domain, task type, and failure mode; run no-weight baselines and test-time-compute ablations; use mixed quantitative and qualitative evaluation where exact scoring is hard; and only then consider targeted post-training.
+The project should not start with RL. Strong models can already perform some context-dependent judgment, but the behavior is unstable and insufficiently measured, especially in long-horizon agentic episodes where the model must acquire context, preserve state, and make repeated judgment calls. The immediate path is to quantify where it fails by domain, task type, failure mode, and episode phase; run no-weight baselines and test-time-compute ablations; use mixed quantitative and qualitative evaluation where exact scoring is hard; and only then consider targeted post-training.
 
 Target architecture:
 
@@ -41,7 +43,7 @@ Frozen agentic coding-capable base
 
 ## Primary Operating Model
 
-Use `docs/research/research-goal-prompt-v0.md` as the canonical goal prompt and `docs/training/ml-intern-harness-adaptation-v0.md` as the primary research operating model for this repo.
+Use `docs/research/agentic-contextual-judgment-agenda-v0.md` and `docs/research/research-goal-prompt-v0.md` as the canonical agenda/goal prompt, and use `docs/training/ml-intern-harness-adaptation-v0.md` as the primary research operating model for this repo.
 
 The ML Intern-inspired model is broader than Hugging Face post-training. The Archora-derived research checks add hypothesis, validation, counterargument, stats, peer-review, and synthesis discipline. Together they govern how agents should turn ideas into LLM-learning research:
 
@@ -68,13 +70,15 @@ docs/research/current-research-state-v0.json
 
 This is not a general autonomous runtime. It records the active bounded research batch, phase, blocker, next decisive artifact, strict gate command, and completion gate. Use it to resume from evidence rather than repeating broad scans or drifting into new scaffolds.
 
-Current default: the active bounded batch is `Anti-Pseudo-Depth Micro-Study v0`. The next decisive artifact is:
+Current default: the active bounded batch is `Agentic Contextual Judgment Benchmark Design v0`. The next decisive artifacts are:
 
 ```text
-experiments/no_weight_baseline_v0/<run-id>/evidence-package.json
+docs/evals/agentic-contextual-judgment-benchmark-v0.md
+data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
+experiments/agentic_contextual_judgment_v0/<run-id>/episode-results.jsonl
 ```
 
-If that artifact is absent, state the blocker and exact next path; do not add validators, datasets, training scripts, or adjacent infrastructure unless a real run exposed the need. If the artifact exists, run the strict evidence-package gate and let the gate result drive the next decision.
+If the episode seed or run artifact is absent, state the blocker and exact next path; do not add model-selection work, training scripts, or adjacent infrastructure unless the benchmark/run exposes the need. If a new episode run artifact exists, run the strict gate named in the state packet and let the gate result drive the next decision.
 
 ## Direct Execution Bias
 
@@ -91,9 +95,9 @@ GPU access is scarce and opportunistic. The preferred practical path is `test.ip
 - expect automatic disconnects and lost `/content` state;
 - if a run unexpectedly loses GPU or stalls, inspect or reconnect the kernel before changing repo code;
 - if using Codex Desktop and the VS Code workflow is available, Computer Use may be used to inspect VS Code and reconnect/select the Colab GPU kernel;
-- after reconnecting, rerun setup, diagnostics, CUDA smoke, and the APD notebook path before treating outputs as evidence.
+- after reconnecting, rerun setup, diagnostics, CUDA smoke, and the relevant approved notebook path before treating outputs as evidence.
 
-For the current micro-study, a T4-class Colab GPU is acceptable. Record the actual GPU name in the runtime artifacts; do not assume the runtime stayed connected across sessions.
+For static micro-studies and one-item smoke paths, a T4-class Colab GPU can be acceptable. For long-context multi-sample agentic episode evaluation, treat T4 as a constrained smoke path; provider-backed inference or A100-class hardware may be required for decision-quality throughput. Record the actual GPU name in runtime artifacts; do not assume the runtime stayed connected across sessions.
 
 ## Required Gates Before Training
 
@@ -156,6 +160,7 @@ Use plain English rather than bracket tags. Keep verified facts, estimates, and 
 For any Hugging Face, TRL, PEFT, Transformers, datasets, SFT, DPO, GRPO, LoRA/QLoRA, vLLM, or evaluation harness work, apply the ML Intern research operating model first:
 
 - `docs/research/research-goal-prompt-v0.md`
+- `docs/research/agentic-contextual-judgment-agenda-v0.md`
 - `docs/training/ml-intern-harness-adaptation-v0.md`
 
 For research planning, ablation design, miss analysis, critique, and paper-ready notes, use the project research skill:

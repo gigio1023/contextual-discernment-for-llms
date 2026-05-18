@@ -11,6 +11,10 @@ related:
 
 # Personal Drift Gate And Data Pipeline v0
 
+## 2026-05-18 Status
+
+This gate remains mandatory. The active agenda now centers long-horizon agentic contextual judgment, but private or brain-derived traces are still disallowed until public-synthetic episode work and drift gates justify a later private-data path.
+
 ## Purpose
 
 This project may eventually use personal notes, decision logs, or preference traces. That creates a specific risk: the model can overfit to old self-descriptions, private moods, stale preferences, or narrow historical patterns and then present them as durable identity.

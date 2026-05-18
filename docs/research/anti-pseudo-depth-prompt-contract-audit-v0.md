@@ -17,6 +17,10 @@ related:
 
 # Anti-Pseudo-Depth Prompt Contract Audit v0
 
+## 2026-05-18 Agenda Status
+
+This prompt-contract audit is historical precedent for static APD runs. Reuse its hidden-label and artifact-discipline lessons for the agentic episode benchmark, but do not treat this APD prompt contract as the active benchmark contract.
+
 ## Status
 
 The prompt and batch contract is ready for the real HTTP preflight once a provider token is available.
