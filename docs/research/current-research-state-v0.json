@@ -4,8 +4,8 @@
   "state_doc": "docs/research/persistent-goal-state-v0.md",
   "mode": "ralph-lite-research",
   "active_goal": "Advance Contextual Discernment for LLMs as professional LLM/post-training research by measuring context-dependent judgment failures in underspecified decision tasks, comparing no-weight and test-time-compute baselines before any learned intervention.",
-  "phase": "no_weight_ceiling_mini_study_v0",
-  "status": "completed_real_model_no_weight_ceiling_mini_study_v0",
+  "phase": "modern_model_refresh_before_next_no_weight_confirmation_v0",
+  "status": "model_selection_refreshed_after_completed_no_weight_ceiling_mini_study_v0",
   "active_batch": {
     "name": "No-Weight Ceiling Mini-Study v0",
     "scope": "60 public-synthetic items across anti_pseudo_depth_v0, brain_insight_v0, and counterframe_anti_sycophancy_v0",
@@ -135,6 +135,24 @@
     "result_summary": "Completed real-model run with Qwen/Qwen2.5-Coder-7B-Instruct on Colab T4. A1a/A2 improve over A0, A2-k gives a modest additional gain, and A3 verifier-guided selection is near-ceiling: APD 20/20, Brain Insight 19/20, Counterframe 20/20. Residual A2-k failures include missing decision hinge, false validation, generic balance, narrator/frame drift, wrong granularity, and stale-source issues.",
     "next_decision": "Reranker/verifier-first. The next decisive unit should test independent verifier or manual-audited selection before any scaffold distillation, reward modeling, or RL. Weight updates remain unjustified until residual failures survive the strongest no-weight/test-time-compute baseline and retention, calibration, and drift gates."
   },
+  "model_selection_refresh": {
+    "name": "Model Selection Refresh 2026-05-18",
+    "status": "active",
+    "source_doc": "docs/training/model-selection-refresh-2026-05-18.md",
+    "reason": "The completed no-weight ceiling study used Qwen/Qwen2.5-Coder-7B-Instruct for T4 feasibility. That run is useful evidence, but it should not define the current no-weight ceiling for modern open-weight models.",
+    "legacy_model_boundary": "Qwen/Qwen2.5-Coder-7B-Instruct remains a reproducibility and T4 smoke baseline only. Do not use it as the next decision-quality default.",
+    "modern_provider_plan": {
+      "generator_primary": "deepseek-ai/DeepSeek-V4-Flash",
+      "generator_backup": "Qwen/Qwen3.6-27B",
+      "independent_judge_primary": "Qwen/Qwen3.6-27B",
+      "judge_backup": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "high_cost_audit_judges": [
+        "deepseek-ai/DeepSeek-V4-Pro",
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct"
+      ]
+    },
+    "runtime_policy": "Use provider-backed HTTP chat-completions for the modern confirmation study. A Colab T4 should not force the study back to Qwen2.5-era models; if provider access fails, record the blocker instead of claiming a modern-model result."
+  },
   "runtime_access": {
     "preferred_gpu_path": "test.ipynb opened in VS Code with a Colab-backed Jupyter/ipykernel connection when available",
     "expected_gpu_class": "T4-class Colab GPU is acceptable for the current no-weight micro-study",
@@ -205,7 +223,7 @@
       "the learned intervention will be compared against the best no-weight/test-time-compute arm, not only A0"
     ]
   },
-  "next_decisive_artifact": "an independent-verifier or manual-audited reranker-first mini-study over the residual A2-k/A3 cases from experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z",
+  "next_decisive_artifact": "a provider-backed Modern No-Weight Ceiling Confirmation v0 run package using deepseek-ai/DeepSeek-V4-Flash generation and Qwen/Qwen3.6-27B independent judging over the same 60 public-synthetic items, or a precise provider-access blocker if that route fails",
   "known_non_decisive_artifacts": [
     "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/evidence-package.json"
   ],
@@ -221,6 +239,12 @@
       "kind": "validity-threat",
       "description": "The completed A3 result uses the same frozen model family for generation and judging over a 60-item public-synthetic pilot. Before paper claims or learned interventions, selection quality should be checked with an independent verifier or manual audit.",
       "artifact": "experiments/no_weight_baseline_v0/no-weight-ceiling-mini-study-runtime-blocked-20260517T172122Z/study-record.md"
+    },
+    {
+      "id": "modern_provider_access_unverified",
+      "kind": "runtime-provider-gap",
+      "description": "The 2026-05-18 model refresh selects DeepSeek V4 Flash and Qwen3.6-27B for the next decision-quality no-weight study, but provider access, exact chat-completions behavior, pricing, and DeepSeek V4 encoding behavior must be checked live before running paid inference.",
+      "artifact": "docs/training/model-selection-refresh-2026-05-18.md"
     }
   ],
   "resume_policy": {

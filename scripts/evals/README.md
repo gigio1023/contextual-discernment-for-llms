@@ -181,11 +181,11 @@ uv run --no-sync python scripts/evals/run_no_weight_http_baseline.py \
   --judge-endpoint-url https://router.huggingface.co/v1/chat/completions \
   --generation-api-key-env HF_TOKEN \
   --judge-api-key-env HF_TOKEN \
-  --generation-model Qwen/Qwen2.5-Coder-32B-Instruct \
-  --judge-model Qwen/Qwen3-Coder-480B-A35B-Instruct
+  --generation-model deepseek-ai/DeepSeek-V4-Flash \
+  --judge-model Qwen/Qwen3.6-27B
 ```
 
-Use the same command with `--preflight-only` first. The preflight checks model ids, endpoint URLs, environment variable presence, output conflicts, and eval seed item counts without calling the provider or writing a run manifest.
+Use the same command with `--preflight-only` first. The preflight checks model ids, endpoint URLs, environment variable presence, output conflicts, and eval seed item counts without calling the provider or writing a run manifest. The older Qwen2.5 commands are historical smoke/reproducibility references; the modern decision-quality path is recorded in `docs/training/model-selection-refresh-2026-05-18.md`.
 
 The HTTP runner writes no API key values. It records only model ids, endpoint URLs, and environment variable names in the manifest after generation and judge outputs complete successfully.
 Before provider calls, the HTTP runner writes `prompt_contract.json` and blocks if provider-bound A0, A2, or A3 batch messages contain hidden eval schema tokens such as `candidate_a`, `candidate_b`, `gold_reason`, `gold_candidate`, `gold_answer`, or `option_map`.

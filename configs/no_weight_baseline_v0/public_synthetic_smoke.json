@@ -62,8 +62,8 @@
     }
   },
   "real_inference_candidate_shortlist": {
-    "reviewed_at": "2026-05-15",
-    "selection_doc": "docs/training/no-weight-real-inference-candidates-v0.md",
+    "reviewed_at": "2026-05-18",
+    "selection_doc": "docs/training/model-selection-refresh-2026-05-18.md",
     "provider_contract": {
       "name": "Hugging Face Inference Providers chat completion",
       "source": "https://huggingface.co/docs/inference-providers/en/tasks/chat-completion",
@@ -71,30 +71,48 @@
     },
     "generator_candidates": [
       {
-        "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
-        "role": "a0_a2_generator_primary",
-        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
-        "notes": "Primary instruction-tuned coding-capable candidate for the first paid no-weight run."
+        "model_id": "deepseek-ai/DeepSeek-V4-Flash",
+        "role": "a0_a2_generator_modern_primary",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+        "notes": "Modern provider-backed no-weight generator candidate; do not assume T4-local feasibility."
+      },
+      {
+        "model_id": "Qwen/Qwen3.6-27B",
+        "role": "a0_a2_generator_modern_backup",
+        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
+        "notes": "Modern Qwen backup with agentic coding and thinking-preservation framing."
       },
       {
         "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
-        "role": "a0_a2_generator_lower_cost_fallback",
+        "role": "legacy_t4_smoke_only",
         "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
-        "notes": "Use if 32B inference cost, latency, or endpoint availability blocks the first run."
+        "notes": "Use only for reproducing the completed T4 baseline or wiring smoke checks, not as the next decision-quality model."
       }
     ],
     "judge_candidates": [
       {
-        "model_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
-        "role": "a3_judge_high_capability_candidate",
-        "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
-        "notes": "Prefer as a separate A3 judge when endpoint availability and cost are acceptable."
+        "model_id": "Qwen/Qwen3.6-27B",
+        "role": "a3_independent_judge_modern_primary",
+        "source": "https://huggingface.co/Qwen/Qwen3.6-27B",
+        "notes": "Preferred independent judge when DeepSeek V4 Flash is the generator."
       },
       {
-        "model_id": "openai/gpt-oss-120b",
-        "role": "a3_judge_reasoning_tool_use_candidate",
-        "source": "https://huggingface.co/openai/gpt-oss-120b",
-        "notes": "Candidate to review for structured pairwise judging; do not commit hidden reasoning traces."
+        "model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "role": "a3_agentic_coding_judge_backup",
+        "source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "notes": "Non-thinking agentic-coding verifier candidate; record Qwen-family bias if generator is also Qwen."
+      },
+      {
+        "model_id": "deepseek-ai/DeepSeek-V4-Pro",
+        "role": "a3_high_cost_audit_judge",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+        "notes": "Use for a tiny audit slice when provider cost and access are acceptable."
+      },
+      {
+        "model_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "role": "a3_high_capability_coding_audit",
+        "source": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "notes": "Large non-thinking agentic coding judge candidate for provider-backed audit slices."
       }
     ]
   },
