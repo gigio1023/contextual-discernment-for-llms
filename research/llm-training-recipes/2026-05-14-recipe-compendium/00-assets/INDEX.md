@@ -1,23 +1,23 @@
 ---
 date: 2026-05-14
-purpose: "LLM training recipe compendium의 원문 자산을 추적한다."
-scope: "PDF, 공식 URL, 향후 추가할 데이터/코드 링크"
+purpose: "Track source assets for the LLM training recipe compendium."
+scope: "PDFs, official URLs, and future data/code links."
 ---
 
 # 00-assets/
 
-원문 자산 보관 위치.
+Storage location for source assets.
 
-- **상위**: [[../INDEX|2026-05-14-recipe-compendium]]
+- **Parent**: [[../INDEX|2026-05-14-recipe-compendium]]
 
-## 하위 디렉터리
+## Subdirectories
 
-| 경로 | 설명 |
+| Path | Description |
 |------|------|
-| [[pdfs/INDEX|pdfs/]] | 2026-05-14 수집 PDF 51개 |
+| [[pdfs/INDEX|pdfs/]] | The 51 PDFs collected on 2026-05-14. |
 
-## 원칙
+## Principles
 
-- 공식 PDF나 arXiv PDF를 우선 저장한다.
-- PDF가 없는 자료는 [[../10-source-map/2026-05-14-source-map|source map]]에 URL만 남긴다.
-- 저장된 PDF 자체는 원문 보존용이며, 해석과 판단은 `20-lab-notes/`, `30-analysis/`, `90-synthesis/`에 둔다.
+- Prefer official PDFs or arXiv PDFs when available.
+- For sources without PDFs, keep only the URL in the [[../10-source-map/2026-05-14-source-map|source map]].
+- Stored PDFs preserve source material. Interpretation belongs in `20-lab-notes/`, `30-analysis/`, and `90-synthesis/`.

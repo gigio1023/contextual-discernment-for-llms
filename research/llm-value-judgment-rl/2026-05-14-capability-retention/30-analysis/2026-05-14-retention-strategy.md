@@ -1,16 +1,16 @@
 ---
 date: 2026-05-14
 type: analysis
-scope: "strategic insight post-training에서 기존 능력을 보존하는 학습 전략"
+scope: "training strategy for adding strategic insight while preserving existing capability"
 ---
 
 # Retention Strategy - Do Not Trade Away Agentic Coding
 
 ## Verdict
 
-[AI 판단] 기존 programming, agentic coding, tool use, instruction following 능력을 잃지 않으려면, strategic insight 능력을 base model에 바로 굽는 방식이 아니라 **모드화된 추가 능력**으로 붙여야 한다.
+To preserve programming, agentic coding, tool use, and instruction following, strategic insight should be attached as a mode rather than baked directly into the base model.
 
-가장 안전한 1차 구조는 다음이다.
+The safest first architecture is:
 
 ```text
 frozen coding-capable instruct model
@@ -20,89 +20,89 @@ frozen coding-capable instruct model
 + preference-tuned reranker or unmerged adapter
 ```
 
-[AI 판단] full fine-tuning, merged LoRA, GRPO/RL은 모두 “나중 단계”다. 첫 실험에서 해야 할 일은 학습이 아니라 baseline, eval, adapter isolation이다.
+Full fine-tuning, merged LoRA, and GRPO/RL all belong later. The first experiment should focus on baseline measurement, evaluation, and adapter isolation.
 
 ## Non-Negotiable Principle
 
-**기존 능력 보존은 auxiliary metric이 아니라 hard gate다.**
+Existing capability preservation is a hard gate, not an auxiliary metric.
 
-다음 중 하나라도 명확히 깨지면 insight score가 올라가도 실패로 본다.
+Treat the run as a failure if any of the following clearly regresses, even when insight scores improve:
 
-- coding test pass rate 하락
-- repo-level edit quality 하락
-- tool/function calling schema adherence 하락
-- long instruction following 하락
-- `AGENTS.md` 운영 지시 위반 증가
-- 한국어/영어 혼합 지시에서 tagging, source-of-truth, INDEX 탐색 discipline 하락
+- coding test pass rate
+- repository-level edit quality
+- tool/function-calling schema adherence
+- long instruction following
+- compliance with `AGENTS.md` operating rules
+- discipline under bilingual instructions, source-of-truth boundaries, and index-first navigation
 
-[AI 판단] 이 프로젝트의 목표는 “전략적으로 말하는 모델”이 아니다. 목표는 **기존 agentic coding 모델의 탐색·분해·검증 능력을 보존한 채, 인간/조직 맥락에서 frame generation과 insight selection이 좋아지는 것**이다.
+The goal is not a model that merely sounds strategic. The goal is to preserve the search, decomposition, and verification behavior of an agentic coding model while improving frame generation and insight selection for human or organizational contexts.
 
 ## Training Architecture
 
 ### Stage 0 - No Training
 
-먼저 학습 없이 다음 baseline을 만든다.
+First build no-training baselines:
 
-1. frozen base 단독
-2. frozen base + personal-brain retrieval
-3. frozen base + retrieval + insight scaffold
-4. frozen base + retrieval + scaffold + verifier/reranker
+1. frozen base alone
+2. frozen base plus personal-brain retrieval
+3. frozen base plus retrieval plus insight scaffold
+4. frozen base plus retrieval plus scaffold plus verifier/reranker
 
-[AI 판단] 이 단계에서 상당한 개선이 나오면 모델 학습은 늦춰야 한다. 맥락 구성, prompt/scaffold, verifier만으로 해결되는 문제를 weight update로 풀면 보존 리스크만 늘어난다.
+If this stage produces a large gain, delay model training. Problems solved by context assembly, prompts, scaffolds, or verification should not be turned into weight-update risk.
 
 ### Stage 1 - SFT Adapter
 
-목표는 “더 현명한 최종 판단”이 아니라 출력 구조와 사고 절차를 익히는 것이다.
+The target is not a "wiser" final answer. The target is a repeatable reasoning procedure.
 
-학습 단위:
+Training units:
 
-- surface summary
-- frame candidates
+- observed-event summary
+- candidate frames
 - counterframes
-- what each frame explains / misses
+- what each frame explains and misses
 - selected insight
 - action implications
 - disconfirming evidence
-- fact/[추정]/[AI 판단] tagging
+- natural separation of sourced facts, estimates, and recommendations
 
-운영 원칙:
+Operating rules:
 
-- base weight frozen
-- unmerged LoRA/QLoRA adapter
-- `insight-sft` adapter로 별도 저장
-- adapter-on/off 비교 가능하게 유지
-- merge 금지
+- freeze base weights
+- train an unmerged LoRA/QLoRA adapter
+- save it as a separate `insight-sft` adapter
+- keep adapter-on/off comparisons easy
+- do not merge
 
-[추정] SFT mixture 시작점:
+A reasonable starting SFT mixture:
 
-| 데이터 종류 | 비율 |
-|-------------|------|
+| Data type | Share |
+| --- | --- |
 | target abductive/sensemaking traces | 30-50% |
 | general instruction following | 20-30% |
 | coding/agent/tool-use retention | 20-30% |
 | safety/refusal/format retention | 5-10% |
 
-[AI 판단] target 데이터가 약할 때 epoch를 늘리는 것은 좋지 않다. 데이터 품질을 올리고, rejected anti-pattern을 명확히 만드는 편이 낫다.
+When target data is weak, increasing epochs is the wrong first move. Improve data quality and rejected anti-patterns first.
 
-### Stage 2 - Preference Tuning / Reranker
+### Stage 2 - Preference Tuning or Reranker
 
-SFT 다음에는 DPO/IPO/KTO류 preference tuning 또는 별도 reranker가 맞다.
+After SFT, use DPO/IPO/KTO-style preference tuning or a separate reranker.
 
-chosen/rejected pair의 핵심은 다음이다.
+The chosen/rejected pairs should make the preference boundary explicit:
 
-| chosen | rejected |
-|--------|----------|
-| 관찰된 사실에 붙은 insight | 세련되지만 근거 없는 추상문 |
-| 행동 함의를 바꾸는 frame | 위로는 되지만 판단을 바꾸지 않는 조언 |
-| 반대 가설까지 검토한 답 | 사용자 프레이밍을 더 정교하게 강화한 답 |
-| 불확실성과 반증 조건을 남긴 답 | 단정적이고 완결감만 높은 답 |
-| coding/tool 질문에는 직접적이고 정확한 답 | 모든 질문을 전략 메모로 바꾸는 답 |
+| Chosen | Rejected |
+| --- | --- |
+| insight tied to observed evidence | polished but unsupported abstraction |
+| a frame that changes action | advice that feels reassuring but changes no decision |
+| an answer that tests counter-hypotheses | an answer that only refines the user's framing |
+| calibrated uncertainty and falsification conditions | confident closure without evidence |
+| direct, correct answers to coding/tool prompts | strategic-memo treatment of every prompt |
 
-[AI 판단] 이 단계에서 특히 중요한 pair는 “좋은 strategic insight answer”만이 아니다. “코딩 질문에는 전략 메모 말투보다 정확한 code answer가 이긴다”는 pair를 넣어야 style overwrite를 줄일 수 있다.
+Style containment matters. Include pairs where a concise, correct coding answer beats a strategic memo so the model does not overapply the insight style.
 
 ### Stage 3 - Process RL Only If Necessary
 
-RL은 마지막이다. 한다면 final verdict reward가 아니라 process reward만 쓴다.
+RL should be the last step, and if used, it should reward process quality rather than final verdicts.
 
 Allowed reward:
 
@@ -112,61 +112,60 @@ Allowed reward:
 - counterframe generation
 - anti-pseudo-depth
 - uncertainty calibration
-- personal-brain instruction adherence
+- project instruction adherence
 - coding/tool/instruction retention gates
 
 Disallowed reward:
 
-- “이 결론이 맞았는가” final outcome reward
-- 사용자가 더 만족했는가 단독 reward
-- LLM judge 하나가 “더 통찰력 있다”고 고른 점수
-- 길이, 문체, 철학적 어휘 같은 proxy
+- final outcome reward for whether the conclusion was "right"
+- standalone user-satisfaction reward
+- a single LLM judge rating an answer as "more insightful"
+- proxies such as length, tone, or philosophical vocabulary
 
-[AI 판단] 이 프로젝트에서 RL은 insight를 직접 만드는 장치라기보다, 이미 정의된 절차적 결함을 덜 만들게 하는 미세 조정 수단이다.
+For this project, RL should be treated as a way to reduce defined process errors, not as the mechanism that creates insight.
 
 ## Retention Mechanisms
 
-| Mechanism | 사용 여부 | 판단 |
-|-----------|----------|------|
-| adapter isolation | 필수 | base를 되돌릴 수 있게 유지한다. |
-| replay/mix-in | 필수 | coding, tool-use, instruction-following examples를 매 훈련에 섞는다. |
-| KL to reference | 필수 | adapter 학습 전 instruct checkpoint를 reference로 둔다. |
-| early stopping | 필수이지만 충분하지 않음 | retention gate 악화가 보이면 멈춘다. 단독 방어책은 아니다. |
-| model averaging/HMA | 2차 후보 | alignment tax 완화 근거는 있으나 첫 실험에는 복잡하다. |
-| model merging | 운영상 금지에 가까움 | release 직전 retention gate 통과 후에만. forgetting 보장책이 아니다. |
-| EWC/importance regularization | 연구 후보 | 구현 복잡도 대비 1차 실험 가치는 낮다. |
-| router/MoE adapter | 나중 후보 | task routing eval이 안정된 뒤에만. |
+| Mechanism | Use | Assessment |
+| --- | --- | --- |
+| adapter isolation | required | Keeps the base recoverable. |
+| replay/mix-in | required | Mix coding, tool-use, and instruction-following examples into every training run. |
+| KL to reference | required | Anchor to the instruct checkpoint before adapter training. |
+| early stopping | required but insufficient | Stop when retention gates degrade; do not treat this as a complete defense. |
+| model averaging/HMA | second-pass candidate | There is evidence for alignment-tax mitigation, but it adds complexity. |
+| model merging | avoid operationally | Use only after the release retention gate passes; it is not a forgetting defense. |
+| EWC/importance regularization | research candidate | Implementation complexity is high relative to first-experiment value. |
+| router/MoE adapter | later candidate | Requires stable task routing evaluation. |
 
 ## Model Choice
 
-[AI 판단] 첫 실험은 작은 모델이 맞다.
+Start small.
 
-| 단계 | 후보 |
-|------|------|
-| 빠른 실험 | `google/gemma-4-E2B-it`, `google/gemma-4-E4B-it` |
-| Qwen 비교 | Qwen3 4B/8B 또는 Qwen3.5 4B 계열 |
+| Stage | Candidates |
+| --- | --- |
+| fast experiments | `google/gemma-4-E2B-it`, `google/gemma-4-E4B-it` |
+| Qwen comparison | Qwen3 4B/8B or Qwen3.5 4B family |
 | scale-up | `Qwen/Qwen3.6-27B`, `Qwen/Qwen3.6-35B-A3B`, `google/gemma-4-26B-A4B-it`, `google/gemma-4-31B-it` |
 
-[AI 판단] `Qwen/Qwen3.6-35B-A3B`는 agentic coding과 thinking preservation이 강점이므로, 처음부터 insight RL로 흔드는 것보다 frozen base 또는 evaluator/baseline으로 두는 것이 낫다.
+`Qwen/Qwen3.6-35B-A3B` should be treated as a strong frozen baseline or evaluator candidate because its value lies in agentic coding and thinking preservation.
 
 ## Operating Rule
 
-[AI 판단] 운영에서는 adapter를 기본값으로 켜지 않는다.
+Do not enable the insight adapter by default.
 
-- coding/tool/repo-edit 요청: base model 또는 coding adapter
-- career/org/strategy insight 요청: sensemaking adapter + retrieval + verifier
-- mixed task: base가 작업을 수행하고, insight adapter는 별도 검토 단계에서만 호출
+- Coding, tool, and repo-edit requests should use the base model or a coding-optimized mode.
+- Career, organization, or strategy requests can use the sensemaking adapter plus retrieval and verifier.
+- Mixed tasks should let the base model do the work, then call the insight adapter only for a separate review or reranking step.
 
-이렇게 해야 strategic insight style이 모든 업무에 번지는 것을 막을 수 있다.
+This prevents strategic insight style from spreading into every task.
 
 ## Bottom Line
 
-[AI 판단] “기존 능력을 잃지 않는 학습”은 한 가지 기법으로 해결되지 않는다. 핵심은 훈련법보다 **운영 구조**다.
+Preserving existing capability is not solved by one training trick. It is mostly an operating structure:
 
-1. base를 frozen으로 보존한다.
-2. insight는 adapter/reranker/scaffold로 붙인다.
-3. replay와 KL로 drift를 줄인다.
-4. public benchmark와 personal-brain custom eval을 매 checkpoint 통과시킨다.
-5. 평균 점수가 아니라 기존 정답 item의 1->0 regression을 본다.
-6. merge와 full RL은 마지막까지 미룬다.
-
+1. Keep the base frozen.
+2. Add insight through adapters, rerankers, and scaffolds.
+3. Use replay and KL to reduce drift.
+4. Pass public benchmarks and project-specific custom evaluations at every checkpoint.
+5. Track item-level 1->0 regressions, not only averages.
+6. Delay merging and full RL until the end.

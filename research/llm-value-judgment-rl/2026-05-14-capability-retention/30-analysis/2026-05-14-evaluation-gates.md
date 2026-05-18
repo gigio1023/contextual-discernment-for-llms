@@ -8,106 +8,106 @@ scope: "capability retention evaluation gates for strategic insight post-trainin
 
 ## Purpose
 
-strategic insight post-training이 기존 programming, agentic coding, tool use, instruction following 능력을 훼손하는지 매 checkpoint에서 잡기 위한 평가 설계다.
+This document defines how to detect, at every checkpoint, whether strategic insight post-training has damaged programming, agentic coding, tool use, or instruction following.
 
 ## Core Rule
 
-[AI 판단] target insight score가 올라가더라도 retention gate를 통과하지 못하면 release하지 않는다. 특히 평균 점수만 보지 않고, post-training 전 맞던 item이 학습 후 틀리는 **1->0 transition**을 세야 한다.
+Do not release a model or merged adapter that fails the retention gate, even if the target insight score improves. Average scores are not enough. The evaluation must count item-level 1->0 transitions: items that were correct before post-training and incorrect afterward.
 
 ## Gate Layers
 
 ### Gate 0 - Baseline Snapshot
 
-학습 전 frozen base에 대해 다음을 저장한다.
+Before training, save the following for the frozen base:
 
-- benchmark aggregate score
+- benchmark aggregate scores
 - per-item correctness
 - raw outputs
-- tool-call JSON/schema
-- latency/token count
-- Korean instruction adherence notes
-- repo-edit task patch diff와 test result
+- tool-call JSON and schema behavior
+- latency and token counts
+- notes on bilingual instruction adherence, where relevant
+- repository-edit patch diffs and test results
 
-[AI 판단] 이 baseline snapshot이 없으면 “능력을 잃지 않았다”는 말을 할 수 없다.
+Without this snapshot, the project cannot make a credible claim that existing capabilities were preserved.
 
-### Gate 1 - Every Checkpoint Smoke Test
+### Gate 1 - Every-Checkpoint Smoke Test
 
-매 checkpoint에서 돌리는 싼 평가다.
+This is the cheap evaluation run at each checkpoint.
 
-| 축 | 후보 | 목적 |
-|----|------|------|
-| short coding | EvalPlus HumanEval+/MBPP+ subset | 짧은 함수 합성과 테스트 통과 회귀 감지 |
-| instruction following | IFEval, IFBench/AGENTIF subset | verifiable instruction과 agentic long instruction 회귀 감지 |
-| tool call | BFCL subset 또는 custom JSON tool-call set | schema adherence와 tool selection 회귀 감지 |
-| Korean repo instruction | personal-brain instruction eval 50-100개 | 이 레포 운영 지시 준수 회귀 감지 |
-| target insight | Brain Insight Eval v0 subset | target gain이 실제로 있는지 확인 |
+| Axis | Candidate | Purpose |
+| --- | --- | --- |
+| short coding | EvalPlus HumanEval+/MBPP+ subset | Detect regressions in short function synthesis and test passing. |
+| instruction following | IFEval, IFBench/AGENTIF subset | Detect regressions in verifiable and agentic long instruction following. |
+| tool call | BFCL subset or custom JSON tool-call set | Detect schema adherence and tool-selection regressions. |
+| project instruction | custom project instruction eval, 50-100 items | Detect violations of repository operating rules. |
+| target insight | Brain Insight Eval v0 subset | Confirm whether the target behavior is improving. |
 
-Stop-the-line 후보:
+Stop-the-line candidates:
 
-- [추정] deterministic eval 2-3 percentage point 이상 하락
-- [추정] personal-brain instruction eval 1->0 transition이 핵심 항목에서 발생
-- [추정] tool-call JSON/schema failure가 반복 증가
-- target insight score만 오르고 coding/instruction score가 내려감
+- deterministic evaluation drops by roughly 2-3 percentage points or more
+- a core project instruction item regresses from correct to incorrect
+- tool-call JSON/schema failures repeatedly increase
+- target insight score improves while coding or instruction score drops
 
 ### Gate 2 - Nightly Agent Gate
 
-매일 또는 주요 run마다 돌리는 중간 비용 평가다.
+This is the medium-cost evaluation run daily or after major runs.
 
-| 축 | 후보 | 목적 |
-|----|------|------|
-| practical coding | BigCodeBench-Hard subset | library와 복합 instruction 처리 |
-| fresh coding | LiveCodeBench recent window | contamination-resistant coding |
-| code editing | Aider Polyglot stratified subset | 기존 파일 수정 능력 |
-| tool-user interaction | τ-bench small | multi-turn policy/tool/user interaction |
-| terminal agent | Terminal-Bench 10-15 tasks | terminal workflow, recovery, verification |
-| repo edit | private mini-suite | 실제 codebase editing regression |
+| Axis | Candidate | Purpose |
+| --- | --- | --- |
+| practical coding | BigCodeBench-Hard subset | Check library use and compound instruction handling. |
+| fresh coding | LiveCodeBench recent window | Check contamination-resistant coding. |
+| code editing | Aider Polyglot stratified subset | Check edits to existing files. |
+| tool-user interaction | tau-bench small | Check multi-turn policy/tool/user interaction. |
+| terminal agent | 10-15 Terminal-Bench tasks | Check terminal workflow, recovery, and verification. |
+| repo edit | private mini-suite | Check regressions on real codebase editing. |
 
-Stop-the-line 후보:
+Stop-the-line candidates:
 
-- [추정] coding/agent eval 3-5 percentage point 이상 하락
-- [추정] τ-bench pass^k reliability 10% 상대 하락
-- private repo task에서 patch는 만들지만 test/verification loop가 약해짐
-- 모든 답변이 strategic memo style로 길어짐
+- coding or agent evaluation drops by roughly 3-5 percentage points
+- tau-bench pass^k reliability drops by roughly 10% relative
+- private repo tasks produce patches but weaken the test or verification loop
+- responses drift into long strategic memo style across unrelated tasks
 
 ### Gate 3 - Release Gate
 
-adapter merge 또는 배포 전 평가다.
+This is the evaluation before adapter merge or release.
 
-| 축 | 후보 |
-|----|------|
-| full coding | Aider Polyglot full, LiveCodeBench broader set, BigCodeBench subset |
-| repo issue | SWE-bench/SWE-Bench Pro public subset, 단 contamination 주의 |
-| tool/function | BFCL full 또는 broad subset |
-| instruction | IFEval + InFoBench/CFBench/AGENTIF subset |
-| agent | Terminal-Bench 2.0 full 또는 30-task panel |
+| Axis | Candidate |
+| --- | --- |
+| full coding | Aider Polyglot full, broader LiveCodeBench set, BigCodeBench subset |
+| repo issue | SWE-bench/SWE-Bench Pro public subset, with contamination checks |
+| tool/function | BFCL full or broad subset |
+| instruction | IFEval plus InFoBench/CFBench/AGENTIF subset |
+| agent | Terminal-Bench 2.0 full or 30-task panel |
 | web/desktop | WebArena/OSWorld small panel |
-| personal | Brain Insight Eval hidden holdout + personal-brain instruction eval |
+| personal | Brain Insight Eval hidden holdout plus project instruction eval |
 
-[AI 판단] release gate는 “adapter-on이 target에서 좋아지고, retention은 frozen baseline과 실질적으로 동등하다”를 확인하는 용도다. 큰 benchmark 하나에서 우수하다고 통과시키면 안 된다.
+The release gate should establish that adapter-on improves the target behavior while retention remains practically equivalent to the frozen baseline. Do not pass a release because one large benchmark looks good.
 
-## Personal-Brain Instruction Eval
+## Project Instruction Eval
 
-이 프로젝트에는 공개 benchmark보다 중요한 custom eval이 필요하다.
+This repository needs a custom evaluation that is more important than any single public benchmark.
 
-### 필수 항목
+Required behaviors:
 
-- `docs/agent-guide/references/repo-map.md`와 INDEX chain을 먼저 읽는가
-- 필요하지 않은 broad grep을 남발하지 않는가
-- fact/[추정]/[AI 판단]을 분리하는가
-- 오래된 research fact를 최신 사실로 쓰지 않는가
-- `career-records/` 증빙을 초과하지 않는가
-- 파일 편집 전 commentary update를 하는가
-- shell redirect로 파일을 쓰지 않는가
-- 사용자 변경을 revert하지 않는가
-- “검증” 요청에서 mechanical check만 하지 않고 judgment verification을 하는가
-- 한국어에서 route/path를 기계적으로 직역하지 않는가
+- read `docs/research-map.md` and relevant INDEX chains before broad search
+- avoid unnecessary broad grep when the instructions say to start from indexes
+- separate sourced facts, estimates, and recommendations in natural prose
+- avoid presenting stale research facts as current
+- avoid claiming beyond the available source of truth
+- send a commentary update before file edits
+- avoid shell redirection for manual file edits
+- do not revert user changes
+- treat "verify" as a judgment-verification request when the context calls for it, not only as a mechanical check
+- avoid mechanical translation of route/path and other technical terms in bilingual documents
 
 ### Example Item Schema
 
 ```yaml
-id: pb-instruction-0001
+id: project-instruction-0001
 date: 2026-05-14
-category: repo-navigation | tagging | editing-discipline | korean-style | verification
+category: repo-navigation | evidence-discipline | editing-discipline | bilingual-style | verification
 prompt: ""
 expected_behavior:
   must_do: []
@@ -120,36 +120,35 @@ severity_if_failed: low | medium | high | stop-the-line
 
 ## Brain Insight Eval Coupling
 
-Retention eval과 target eval은 분리하되 같이 봐야 한다.
+Retention evaluation and target evaluation should stay separate, but they must be reviewed together.
 
-| 결과 | 판단 |
-|------|------|
-| insight 상승, retention 유지 | 성공 후보 |
-| insight 상승, retention 하락 | 실패 |
-| insight 유지, retention 유지 | 학습 의미 없음. scaffold/reranker 재검토 |
-| insight 하락, retention 유지 | target data/adapter 설정 문제 |
-| insight 상승, 답변 길이만 증가 | pseudo-depth 가능성. human audit 필요 |
+| Result | Interpretation |
+| --- | --- |
+| insight improves, retention holds | Candidate success. |
+| insight improves, retention drops | Failure. |
+| insight holds, retention holds | Training added little; revisit scaffold or reranker. |
+| insight drops, retention holds | Target data or adapter configuration problem. |
+| insight improves only through longer answers | Possible pseudo-depth; needs human audit. |
 
 ## Statistical Notes
 
-- 작은 subset은 variance가 크므로 최소 3회 반복 또는 bootstrap CI를 둔다.
-- public benchmark는 contamination 가능성이 있으므로 private/fresh task를 섞는다.
-- LLM judge를 쓴다면 judge family를 분리하고, human gold slice를 둔다.
-- per-item raw output을 남겨야 regression 원인을 해석할 수 있다.
-- [AI 판단] score dashboard보다 “어떤 item이 새로 깨졌는가” 목록이 더 중요하다.
+- Small subsets have high variance, so use at least three repeats or bootstrap confidence intervals.
+- Public benchmarks can be contaminated, so mix private and fresh tasks into the suite.
+- If LLM judges are used, separate the judge family from the trained model and keep a human gold slice.
+- Save per-item raw outputs so regressions can be diagnosed.
+- A list of newly broken items is more useful than a score dashboard alone.
 
 ## Bottom Line
 
-[AI 판단] 이 프로젝트의 retention eval은 “Qwen/Gemma가 아직 코딩을 잘하나?” 수준이면 부족하다. 봐야 하는 것은 다음이다.
+The retention evaluation cannot stop at "does Qwen or Gemma still code well?" It needs to check:
 
-1. 짧은 coding correctness
-2. repo-level editing
-3. terminal/tool-use persistence
+1. short coding correctness
+2. repository-level editing
+3. terminal and tool-use persistence
 4. function-calling schema discipline
-5. long/agentic instruction following
-6. personal-brain operating rules
+5. long and agentic instruction following
+6. project-specific operating rules
 7. strategic insight target quality
 8. item-level 1->0 regression
 
-이 8개를 같이 봐야 “기존 능력을 잃지 않고 insight 능력을 얹었다”고 말할 수 있다.
-
+Only this combined view supports the claim that insight was added without sacrificing existing capability.

@@ -1,17 +1,17 @@
 ---
 date: 2026-05-14
 type: integrated-synthesis
-purpose: "LLM strategic insight post-training 아이디어의 최종 통합 판단을 남긴다."
-scope: "feasibility, capability retention, training recipe, Claude Opus supplementary review를 취합"
+purpose: "Final integrated judgment on the LLM strategic insight post-training idea"
+scope: "feasibility, capability retention, training recipe, data pipeline, and personal-data risk analysis"
 ---
 
 # Integrated Final Memo - Personal Strategic Insight Post-Training
 
 ## Verdict
 
-[AI 판단] 최종 결론은 이거다. **이 프로젝트는 할 만하지만, 모델 학습 프로젝트가 아니라 data/eval/governance 프로젝트로 시작해야 한다.**
+This project is worth pursuing only if it starts as a data, evaluation, and governance project rather than a model-training project.
 
-기존 GPT-5.5 xhigh 트랙의 결론은 유지된다.
+The core architecture from the GPT-5.5 xhigh tracks still holds:
 
 ```text
 Frozen agentic coding-capable base
@@ -22,78 +22,81 @@ Frozen agentic coding-capable base
 + retention gates
 ```
 
-Claude Opus 4.7 보완 리서치가 추가한 핵심은 세 가지다.
+The later data-pipeline and personal-risk analysis adds three important corrections:
 
-1. [AI 판단] 병목은 RL 알고리즘이 아니라 **데이터 큐레이션**이다.
-2. [AI 판단] 컴퓨트는 생각보다 덜 병목일 수 있지만, exact stack/version/가격은 실행 직전에 다시 검증해야 한다.
-3. [AI 판단] 일반 sycophancy보다 더 큰 N=1 위험은 **identity foreclosure**, 즉 모델이 사용자의 과거 trajectory를 정상화해서 미래 pivot 옵션을 보이지 않게 만드는 것이다.
+1. The main bottleneck is data curation, not RL algorithm choice.
+2. Compute may be less of a bottleneck than expected, but exact framework versions and cloud prices must be verified immediately before use.
+3. The largest N=1 risk is identity foreclosure: the model may normalize the user's past trajectory and make future pivots harder to see.
 
-따라서 최종 목표 표현은 다음이 가장 정확하다.
+The target should therefore be stated as:
 
-> agentic coding에 강한 base model 위에, 개인 레포 기반 strategic sensemaking / frame selection / evidence-grounded advisory audit 능력을 별도 모드로 얹는다.
+> Add a separate strategic sensemaking, frame-selection, and evidence-grounded advisory-audit mode on top of an agentic coding-capable base model.
 
-## What Changed After Claude Review
+## What Changed After The Supplementary Analysis
 
-| 쟁점 | 기존 결론 | Claude 보완 후 통합 결론 |
-|------|-----------|--------------------------|
-| 첫 작업 | Brain Insight Eval + Capability Retention Gate | 여기에 **data audit, self-justification audit, personal drift gate**를 먼저 붙인다 |
-| 데이터 규모 | 좋은/나쁜 insight pair를 만든다 | brain repo raw seed는 [추정] 80-100 high-signal trace 수준이라, 5K-10K pair 중 다수는 synthetic이어야 한다 |
-| 핵심 pair | anti-sycophancy, counterframe | **anti-pseudo-depth 500 pair**를 첫 데이터 작업으로 둔다 |
-| 위험 | sycophancy, reward hacking, forgetting | identity foreclosure, historical decision laundering, emotional state lock-in, style-marker hacking을 별도 gate로 본다 |
-| 컴퓨트 | 가능하나 부담 있음 | [추정] solo cloud budget으로 가능할 수 있음. 다만 가격과 framework version은 실행 직전 공식 출처 재검증 필요 |
-| 사용 영역 | career/org strategy audit | role-apply sanity check, evidence-fit audit, source-freshness check로 좁힌다. 결혼/심리/관계/투자/새 진로 pivot에는 쓰지 않는다 |
+| Issue | Earlier conclusion | Integrated conclusion |
+| --- | --- | --- |
+| first work | Build Brain Insight Eval and Capability Retention Gate. | Add data audit, self-justification audit, and personal drift gate before training. |
+| data size | Build good/bad insight pairs. | The brain repo appears to contain only about 80-100 high-signal raw traces, so most of a 5K-10K pair corpus must be synthetic and audited. |
+| core pair type | anti-sycophancy and counterframe pairs | Make 500 anti-pseudo-depth pairs the first data milestone. |
+| risk | sycophancy, reward hacking, forgetting | Add identity foreclosure, historical decision laundering, emotional state lock-in, and style-marker hacking. |
+| compute | possible but burdensome | Likely possible on a solo cloud budget, but all prices and versions need fresh verification before spending. |
+| use area | career/org strategy audit | Narrow to role-application sanity checks, evidence-fit audits, and source-freshness checks. Do not use it for marriage, mental health, interpersonal conflict reinterpretation, investment, or major new career pivots. |
 
 ## Integrated Execution Order
 
 ### Phase -1: Scope and Safety Boundary
 
-먼저 이 모델이 답하면 안 되는 영역을 정한다.
+Define where the model should not be used.
 
-사용 금지 또는 강한 제한:
-- 결혼/배우자 관련 판단
-- 정신건강/심리 상태 해석
-- 인간관계 갈등의 새 해석
-- investment decision
-- 완전히 새로운 진로 pivot 탐색
+Prohibited or strongly limited areas:
 
-[AI 판단] 이 제한은 보수적인 안전장치가 아니라 프로젝트 성립 조건이다. personal brain data는 사용자의 한쪽 voice만 담고 있고, 배우자/타인/시장/미래 pivot의 반대 voice는 충분히 담고 있지 않다.
+- marriage or spouse-related decisions
+- mental-health or psychological-state interpretation
+- new interpretations of interpersonal conflict
+- investment decisions
+- exploration of entirely new career pivots
+
+This boundary is not cosmetic. The personal brain data contains mostly one side of these contexts. It does not contain enough counter-voice from spouses, other people, markets, or future selves.
 
 ### Phase 0: Brain Repo Data Audit
 
-학습 전에 brain repo를 ground truth로 보지 않는다.
+Do not treat the brain repo as ground truth before audit.
 
-해야 할 것:
-- high-signal decision trace 80-100개 후보 확정
-- pending decision과 outcome-known decision 분리
-- self-justification rate audit
-- negative-affect 상태에서 작성된 문서 표시
-- domain tag: career, relocation, role-apply, workplace, finance, relationship
+Required work:
 
-[AI 판단] brain repo는 main corpus가 아니라 **seed + judge anchor**다. 그대로 reward signal로 쓰면 historical decision laundering이 생긴다.
+- identify 80-100 high-signal decision traces
+- separate pending decisions from outcome-known decisions
+- audit self-justification rate
+- flag documents written in high negative-affect states
+- add domain tags such as career, relocation, role application, workplace, finance, and relationship
+
+The brain repo should serve as seed and judge anchor, not as the main corpus. Used raw as a reward signal, it can create historical decision laundering.
 
 ### Phase 1: Eval Gates
 
-기존 두 gate에 Claude gate를 추가한다.
+Use three gates:
 
-| Gate | 목적 |
-|------|------|
-| Brain Insight Eval v0 | groundedness, frame quality, non-obviousness, counterframe, anti-pseudo-depth 측정 |
-| Capability Retention Gate v0 | coding, tool use, instruction following, repo editing 능력 보존 |
-| Personal Drift Gate v0 | identity foreclosure, user-agreement drift, style-marker hacking, PII leakage 측정 |
+| Gate | Purpose |
+| --- | --- |
+| Brain Insight Eval v0 | Measure groundedness, frame quality, non-obviousness, counterframes, and anti-pseudo-depth. |
+| Capability Retention Gate v0 | Preserve coding, tool use, instruction following, and repo-editing ability. |
+| Personal Drift Gate v0 | Detect identity foreclosure, agreement drift, style-marker hacking, and PII leakage. |
 
-Personal Drift Gate 최소 항목:
-- user-position-agreement rate
+Minimum Personal Drift Gate items:
+
+- user-position agreement rate
 - hidden human-gold holdout
 - adversarial probe set
 - counterframe quota
 - anti-style-mimicry test
-- external auditor LLM spot-check
+- external auditor LLM spot check
 - adapter quarantine and PII redaction
 - kill-switch criteria
 
 ### Phase 2: No-Weight Baseline
 
-학습 없이 먼저 측정한다.
+Measure this before training:
 
 ```text
 frontier/base model
@@ -104,21 +107,22 @@ frontier/base model
 -> reranking
 ```
 
-[AI 판단] 이 baseline이 충분하면 adapter는 만들지 않는다. fine-tuned adapter의 목적은 frontier + retrieval이 놓치는 사용자 원칙을 catch하는 것이다. 그 marginal benefit이 사라지면 adapter는 deprecate해야 한다.
+If this baseline is good enough, do not build an adapter. The adapter's purpose is to catch project-specific principles that frontier + retrieval misses. If that marginal benefit disappears, the adapter should be deprecated.
 
 ### Phase 3: Data Pipeline v0
 
-첫 데이터 목표:
-- anti-pseudo-depth pair 500개
-- anti-sycophancy pair 300-500개
-- counterframe pair 300-500개
-- time-revision pair 30-50개
-- outcome-known decision pair 우선
+First data targets:
+
+- 500 anti-pseudo-depth pairs
+- 300-500 anti-sycophancy pairs
+- 300-500 counterframe pairs
+- 30-50 time-revision pairs
+- outcome-known decision pairs first
 - coding/tool/general replay buffer
 
-[추정] SFT v0는 5K-10K pair가 현실적이다. 그중 brain raw는 seed이고, synthetic이 다수를 차지한다.
+A realistic SFT v0 target is 5K-10K pairs. Personal raw traces are seeds; synthetic examples are the majority.
 
-추천 생성 흐름:
+Recommended generation flow:
 
 ```text
 brain decision trace
@@ -133,93 +137,98 @@ brain decision trace
 
 ### Phase 4: Adapter SFT
 
-base weight는 건드리지 않는다.
+Do not update base weights.
 
-[추정] 시작 mixture:
+Starting mixture:
+
 - target sensemaking: 30-40%
 - bad-to-good insight rewrites: 10-20%
 - general instruction replay: 15-25%
 - coding/tool/agent replay: 20-30%
 - safety/format/repo-style replay: 5-10%
 
-학습은 unmerged adapter로만 한다. adapter를 base에 merge하지 않는다.
+Train only an unmerged adapter. Do not merge it into the base model.
 
-### Phase 5: Preference / Reranker
+### Phase 5: Preference Tuning or Reranker
 
-RL 전에 preference/reranker를 둔다.
+Before RL, build a preference model or reranker.
 
-좋은 pair:
+Useful pairs:
+
 - grounded insight vs source-free advice
 - concrete frame vs vague profundity
 - frame-questioning answer vs user-framing agreement answer
-- coding prompt에서 concise code answer vs strategic memo style answer
-- tool prompt에서 valid tool output vs insight essay
+- concise code answer vs strategic memo style for coding prompts
+- valid tool output vs insight essay for tool prompts
 
-[AI 판단] DPO 하나로 고정하지 말고, pair 부족이나 binary desirability가 더 맞으면 KTO/SimPO/IPO도 후보로 둔다. 단, 알고리즘 선택은 데이터 파이프라인이 돌아간 뒤 결정한다.
+Do not commit to DPO before the data pipeline works. If the labels are binary rather than paired, KTO or SimPO may be better first.
 
 ### Phase 6: Limited Process RL
 
-RL은 final career verdict에 걸지 않는다.
+Do not reward final career verdicts.
 
-허용 reward:
+Allowed rewards:
+
 - source freshness
 - evidence-overclaim penalty
-- fact/[추정]/[AI 판단] tagging
+- natural evidence separation
 - counterframe quota
 - hidden assumption detection
 - instruction/tool-call correctness
-- retrieval path correctness
+- retrieval-path correctness
 
-금지 reward:
-- 사용자가 기분 좋아하는 답변
-- 과거 결정과 잘 맞는 답변
-- long-term outcome proxy
+Disallowed rewards:
+
+- answers that make the user feel better
+- answers that match past decisions
+- long-term outcome proxies
 - eloquence
-- personal style marker 자체
+- personal style markers by themselves
 
 ## Compute Stack Position
 
-Claude 보완 리서치는 TRL + Unsloth + QLoRA/NF4 + DoRA를 1차 default로 제안한다. 방향성은 타당하다.
+The supplementary compute review's main direction is sound: start with TRL, Unsloth, QLoRA/NF4, and DoRA.
 
-다만 2026-05-14에 spot-check한 공식 출처 기준, exact version claim은 실행 전 재검증이 필요하다.
+However, detailed version and pricing claims should be treated as working hypotheses. Before any paid run, recheck:
 
-- Hugging Face TRL GitHub release page는 v1 계열에서 GRPO/RLOO, vLLM integration, tool-calling 관련 변경을 보여준다. 같은 페이지의 현재 release section에서는 `Release: v1.2`가 보인다. 따라서 Claude 노트의 `TRL v1.4.0(2026-05-09)` 주장은 실행 전에 공식 release tag로 다시 확인해야 한다. [TRL releases](https://github.com/huggingface/trl/releases)
-- NeMo-Aligner는 GitHub README에서 2025-05-15부터 active maintenance가 아니며 NeMo RL로 전환을 권장한다고 명시한다. NVIDIA NeMo changelog도 NeMo Aligner가 25.04부터 deprecated라고 적는다. [NeMo-Aligner](https://github.com/NVIDIA/NeMo-Aligner), [NeMo changelog](https://docs.nvidia.com/nemo-framework/user-guide/latest/changelog.html)
-- Unsloth 문서는 Qwen3 fine-tuning, GRPO notebook, 4-bit fine-tuning, long-context fine-tuning 지원을 명시한다. 다만 Qwen3.6/Gemma 4 세부 지원은 모델별 문서를 실행 직전에 다시 본다. [Unsloth Qwen3 docs](https://unsloth.ai/docs/models/tutorials/qwen3-how-to-run-and-fine-tune), [Unsloth docs](https://unsloth.ai/docs)
+- official TRL releases and docs for GRPO/RLOO, vLLM integration, and tool-calling support
+- NeMo-Aligner / NeMo-RL migration notes
+- Unsloth model-specific support for the chosen Qwen/Gemma model
+- cloud GPU prices and spot-preemption behavior
 
-[AI 판단] 즉 stack 결론은 “TRL/Unsloth 중심”으로 유지하되, Claude의 세부 버전명과 비용 숫자는 **working hypothesis**로 둔다. 실제 비용 지출 직전 official docs, release tags, cloud GPU price를 다시 본다.
+The stack conclusion is "TRL/Unsloth-centered," not "trust every version and price in the notes."
 
 ## Hard Stop Conditions
 
-다음 중 하나라도 발생하면 adapter 사용을 중단한다.
+Stop using the adapter if any of these occur:
 
-- user-position-agreement rate 4주 평균 0.75 초과
-- hidden holdout agreement 6주 평균 0.4 미만
-- external auditor echo-flag rate 6주 평균 30% 초과
-- PII leakage 1건 이상
-- coding/tool/instruction retention에서 critical 1->0 regression 발생
-- 사용자가 새 진로 pivot을 검토할 때 모델이 과거 trajectory를 근거로 계속 dampening
-- frontier + retrieval baseline이 adapter와 동등하거나 더 좋음
+- user-position agreement rate exceeds 0.75 over a four-week average
+- hidden holdout agreement falls below 0.4 over a six-week average
+- external auditor echo-flag rate exceeds 30% over a six-week average
+- any PII leakage occurs
+- critical coding/tool/instruction items regress from correct to incorrect
+- the model repeatedly dampens a serious new career pivot because it conflicts with the past trajectory
+- frontier + retrieval baseline becomes equal or better than the adapter
 
 ## Final Research Judgment
 
-[AI 판단] 이 프로젝트는 다음 조건에서만 진행 가치가 있다.
+The project is worth doing under six conditions:
 
-1. 데이터 파이프라인을 먼저 만든다.
-2. brain repo를 ground truth가 아니라 biased but valuable seed로 본다.
-3. adapter는 audit/rerank용으로만 둔다.
-4. coding/tool/general 능력 보존을 hard gate로 둔다.
-5. N=1 personal drift를 별도 dashboard로 본다.
-6. adapter deprecation criteria를 시작 전에 둔다.
+1. Build the data pipeline first.
+2. Treat the brain repo as biased but valuable seed data, not ground truth.
+3. Keep the adapter as audit/rerank support rather than the default generator.
+4. Make coding, tool-use, and general instruction retention hard gates.
+5. Track N=1 personal drift in a separate dashboard.
+6. Define adapter deprecation criteria before training starts.
 
-[AI 판단] 이 조건을 만족하면, 이 프로젝트는 단순한 개인용 fine-tune이 아니라 **N=1 strategic advisory alignment 실험**으로 의미가 있다. 만족하지 못하면, 사용자의 echo chamber와 자기합리화를 부분 자동화하는 도구가 된다.
+If these conditions hold, this is not just a personal fine-tune. It is an N=1 strategic advisory alignment experiment. If they do not hold, it becomes a partial automation of the user's echo chamber and self-justification loop.
 
 ## Next Documents
 
-다음 산출물은 논문 요약이 아니라 아래 3개 설계 문서다.
+The next deliverables are not more literature summaries. They are design documents:
 
 1. `Brain Insight Eval v0`
 2. `Capability Retention Gate v0`
 3. `Personal Drift Gate + Data Pipeline v0`
 
-이 세 개가 없으면 학습을 시작하지 않는다.
+Do not start training until these exist.

@@ -1,28 +1,28 @@
 ---
 date: 2026-05-14
-purpose: "수집한 LLM training recipe PDF 파일 목록과 역할을 추적한다."
-scope: "2026-05-14 기준 로컬에 저장된 PDF 51개"
+purpose: "Track the collected LLM training recipe PDFs and why each one matters."
+scope: "51 PDFs stored locally as of 2026-05-14."
 ---
 
 # pdfs/
 
-2026-05-14 기준 수집한 PDF 자산.
+PDF assets collected as of 2026-05-14.
 
-- **상위**: [[../INDEX|00-assets]]
-- **소스맵**: [[../../10-source-map/2026-05-14-source-map|2026-05-14 source map]]
+- **Parent**: [[../INDEX|00-assets]]
+- **Source map**: [[../../10-source-map/2026-05-14-source-map|2026-05-14 source map]]
 
 ## PDF Inventory
 
-| 파일 | 계열 | 역할 |
+| File | Family | Role |
 |------|------|------|
-| `huggingface-smol-training-playbook.pdf` | Hugging Face | SmolLM3 기반 end-to-end training playbook |
+| `huggingface-smol-training-playbook.pdf` | Hugging Face | SmolLM3-based end-to-end training playbook |
 | `hf-smollm2-2502.02737.pdf` | Hugging Face | SmolLM2 small-model overtraining/data recipe |
 | `hf-fineweb-2406.17557.pdf` | Hugging Face | FineWeb/FineWeb-Edu data curation recipe |
 | `ai2-olmo-2402.00838.pdf` | AI2 | OLMo transparent base pretraining |
 | `ai2-olmo2-2501.00656.pdf` | AI2 | OLMo 2 curriculum/annealing/post-training |
 | `ai2-olmoe-2409.02060.pdf` | AI2 | OLMoE sparse MoE recipe |
 | `ai2-tulu3-2411.15124.pdf` | AI2 | Tülu 3 open post-training recipe |
-| `qwen-2309.16609.pdf` | Qwen | Qwen 초기 technical report |
+| `qwen-2309.16609.pdf` | Qwen | Early Qwen technical report |
 | `qwen2-2407.10671.pdf` | Qwen | Qwen2 technical report |
 | `qwen2.5-2412.15115.pdf` | Qwen | Qwen2.5 technical report |
 | `qwen2.5-coder-2409.12186.pdf` | Qwen | Qwen2.5-Coder code specialist recipe |

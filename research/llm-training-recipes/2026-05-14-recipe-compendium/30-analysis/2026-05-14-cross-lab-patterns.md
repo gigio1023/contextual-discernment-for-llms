@@ -1,75 +1,75 @@
 ---
 date: 2026-05-14
 type: analysis
-purpose: "랩별 recipe에서 반복되는 패턴을 추출한다."
-scope: "Hugging Face, AI2, Qwen, DeepSeek, Meta, Google, Cohere, NVIDIA, Microsoft, Apple, Databricks/MosaicML"
+purpose: "Extract patterns that repeat across public LLM training recipes."
+scope: "Hugging Face, AI2, Qwen, DeepSeek, Meta, Google, Cohere, NVIDIA, Microsoft, Apple, Databricks/MosaicML."
 ---
 
 # Cross-Lab Patterns
 
-## 1. Capability Target과 Eval이 먼저 온다
+## 1. Capability Target and Evaluation Come First
 
-Smol Training Playbook, Tülu 3, Qwen3, DeepSeek-R1, Command A는 모두 “무엇을 잘하게 만들 것인가”와 “무엇으로 볼 것인가”가 먼저다.
+Smol Training Playbook, Tülu 3, Qwen3, DeepSeek-R1, and Command A all start from a concrete target: what the model should do and how the team will measure it.
 
-[AI 판단] insight 모델도 “커리어 판단을 잘한다”로 시작하면 실패한다. 최소한 groundedness, frame quality, discriminative power, counterframe quality, action implication, anti-pseudo-depth, anti-sycophancy처럼 평가 축을 먼저 쪼개야 한다.
+For this project, "better career judgment" is too broad. The evaluation axes need to be decomposed first: groundedness, frame quality, discriminative power, counterframe quality, action implication, anti-pseudo-depth, and anti-sycophancy.
 
-## 2. Specialist Training에서도 Replay를 남긴다
+## 2. Specialist Training Keeps Replay
 
-Qwen2.5-Coder는 code/text/math mixture를 유지하고, DeepSeekMath는 math/code/natural language mixture를 유지한다. DeepSeek-Coder-V2도 code/math/natural language를 섞는다.
+Qwen2.5-Coder keeps code/text/math in the mixture. DeepSeekMath keeps math/code/natural language. DeepSeek-Coder-V2 keeps code/math/natural language.
 
-[AI 판단] 이 패턴은 기존 능력 보존 논의의 핵심이다. insight SFT/RL이 career/strategy 문서만 먹으면 모델은 agentic coding prompt에서도 길고 추상적인 판단문을 내놓는 쪽으로 밀릴 수 있다.
+This is the central retention pattern. If insight SFT/RL only sees career or strategy documents, the model may start answering agentic coding prompts with long abstract memos. Replay is not optional.
 
-## 3. Reasoning RL은 Staged Pipeline이다
+## 3. Reasoning RL Is a Staged Pipeline
 
-DeepSeek-R1은 cold-start SFT -> reasoning RL -> rejection sampling + SFT -> final RL이다. Qwen3는 long-CoT cold start -> reasoning RL -> thinking mode fusion -> general RL이다. Tülu 3는 SFT -> DPO -> RLVR이다.
+DeepSeek-R1 uses cold-start SFT, reasoning RL, rejection sampling plus SFT, then final RL. Qwen3 uses long-CoT cold start, reasoning RL, thinking-mode fusion, then general RL. Tülu 3 uses SFT, DPO, then RLVR.
 
-[AI 판단] “reward만 잘 주면 된다”가 아니다. format/readability/mode control을 먼저 잡고, RL 결과를 다시 SFT data로 정제하거나 mode fusion으로 통합한다.
+The lesson is that reward alone is not the system. Format, readability, mode control, post-RL data filtering, and integration all matter.
 
-## 4. Verifiable Reward가 있는 영역에서 RL이 강하다
+## 4. RL Works Best Where Rewards Are Verifiable
 
-DeepSeekMath, DeepSeek-R1, Qwen2.5-Math, DAPO, Tülu 3는 math/code/tool/format처럼 검증 가능한 reward를 활용한다.
+DeepSeekMath, DeepSeek-R1, Qwen2.5-Math, DAPO, and Tülu 3 rely on verifiable math, code, tool, or format rewards.
 
-[AI 판단] 조직 내 위치나 커리어 판단의 최종 결론은 검증 가능한 reward가 아니다. 대신 process reward를 써야 한다. 예: source freshness, evidence-overclaim penalty, fact/[추정]/[AI 판단] tagging, counterframe generation, tool-call correctness.
+The final conclusion of an organizational or career judgment is not verifiable in the same way. Use process rewards instead: source freshness, evidence-overclaim penalties, clear separation of facts from estimates and recommendations, counterframe generation, and tool-call correctness.
 
-## 5. Synthetic Data는 이제 표준 재료지만, Filtering이 본체다
+## 5. Synthetic Data Is Standard, but Filtering Is the Core Work
 
-Phi-4, Nemotron, Llama 3, Qwen3, DeepSeek-R1, Gemma 3는 모두 synthetic data 또는 distillation을 적극 사용한다.
+Phi-4, Nemotron, Llama 3, Qwen3, DeepSeek-R1, and Gemma 3 all use synthetic data or distillation.
 
-[AI 판단] synthetic insight trace를 만들 수는 있다. 다만 “좋은 말”을 대량 생성하면 모델은 pseudo-depth를 학습한다. adversarial rejection, source-grounded review, hidden eval, style containment가 없으면 역효과가 난다.
+Synthetic insight traces are possible, but large volumes of polished advice can teach pseudo-depth. The pipeline needs adversarial rejection, source-grounded review, hidden evaluation, and style containment.
 
-## 6. Thinking Mode와 Non-Thinking Mode를 분리한다
+## 6. Thinking and Non-Thinking Modes Are Separated
 
-Qwen3는 thinking/non-thinking을 통합하고, Qwen3.6은 Thinking Preservation을 강조한다. DeepSeek-V3.2도 thinking tool-use와 non-thinking tool-use를 함께 다룬다.
+Qwen3 explicitly handles thinking/non-thinking fusion. Qwen3.6 emphasizes thinking preservation. DeepSeek-V3.2 treats thinking and non-thinking tool use together.
 
-[AI 판단] insight 능력은 별도 모드로 둬야 한다. coding/tool request에서는 간결한 실행이 우선이고, career/org strategy request에서만 sensemaking mode가 켜져야 한다.
+Insight behavior should be a separate mode. Coding/tool requests should stay concise and executable; career or organizational strategy requests can activate sensemaking mode.
 
-## 7. Agentic 능력은 실행 환경으로 평가한다
+## 7. Agentic Ability Is Evaluated Through Execution
 
-Qwen3-Coder-Next와 DeepSeek-V3.2는 executable software task, Docker, test, search, tool feedback을 포함한다. 단순 code generation benchmark보다 repo-level, terminal, tool-call format이 중요해졌다.
+Qwen3-Coder-Next and DeepSeek-V3.2 include executable software tasks, Docker, tests, search, and tool feedback. Repo-level, terminal, and tool-call-format benchmarks are now more relevant than simple code-generation tasks.
 
-[AI 판단] 기존 agentic coding 능력을 보존하려면 release gate가 아니라 checkpoint gate로 LiveCodeBench, Aider, SWE-Bench Verified/Multilingual, Terminal-Bench, BFCL/function calling, long-context repo editing을 봐야 한다.
+Capability retention should be a checkpoint gate, not only a release gate. LiveCodeBench, Aider, SWE-Bench Verified or multilingual variants, Terminal-Bench, BFCL/function calling, and long-context repo editing should all be tracked.
 
-## 8. 공개도는 성능과 별개다
+## 8. Openness and Performance Are Different Axes
 
-Gemini/GPT-4/Grok은 성능이나 시장 중요도는 크지만 recipe 공개도는 낮다. OLMo/OpenELM/Nemotron 3/FineWeb/Tülu는 성능 최상위가 아니어도 recipe 자산으로는 더 가치 있다.
+Gemini, GPT-4, and Grok are important models, but their training recipes are not very open. OLMo, OpenELM, Nemotron 3, FineWeb, and Tülu may be less dominant in raw capability, but they are more valuable as recipe assets.
 
-[AI 판단] 이 compendium에서는 “강한 모델”과 “배울 수 있는 recipe”를 분리해야 한다. 후자가 이 프로젝트에는 더 중요하다.
+For this compendium, "strong model" and "learnable recipe" must be kept separate.
 
-## 9. Post-Training은 SFT 하나로 끝나지 않는다
+## 9. Post-Training Is Not One SFT Run
 
-Llama 3, Tülu 3, Command A, Qwen3, DeepSeek-R1은 여러 round의 SFT, rejection sampling, DPO/PPO/GRPO/RLVR, distillation, model merging을 조합한다.
+Llama 3, Tülu 3, Command A, Qwen3, and DeepSeek-R1 combine SFT rounds, rejection sampling, DPO/PPO/GRPO/RLVR, distillation, and sometimes model merging.
 
-[AI 판단] insight 능력도 single-shot SFT보다 `candidate generation -> critique -> preference/rerank -> limited process RL -> retention audit` 흐름이 맞다.
+Insight capability should follow a similar staged flow: candidate generation, critique, preference/rerank, limited process RL, and retention audit.
 
-## 10. Retention은 평균 점수가 아니라 Regression Item을 본다
+## 10. Retention Is Item-Level Regression, Not Only Average Score
 
-기존 능력 보존 연구와 post-training recipe를 합치면, 평균 benchmark 개선만으로는 충분하지 않다.
+The retention literature and the post-training recipes point to the same conclusion: average benchmark score is not enough.
 
-[AI 판단] capability retention gate는 “이전 checkpoint가 맞춘 item을 새 checkpoint가 틀린 경우”를 직접 세야 한다. 평균 점수 상승 속에 coding/tool format regression이 묻히면 안 된다.
+The capability-retention gate must count cases where an earlier checkpoint was correct and a later checkpoint is wrong. Coding and tool-format regressions should not be hidden inside aggregate gains.
 
 ## Pattern Summary
 
-[AI 판단] 랩별 차이는 있지만 반복되는 골격은 다음이다.
+The repeated structure across labs is:
 
 ```text
 target capability definition

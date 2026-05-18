@@ -5,13 +5,12 @@ type: index
 
 # 10-source-map/
 
-복합 가치판단 RL 타당성 검토에 사용한 외부 출처와 직접 교차확인 메모.
+External sources and cross-check notes used in the contextual-discernment RL feasibility review.
 
-**상위**: [[../INDEX]]
+**Parent**: [[../INDEX]]
 
-## 파일
+## Files
 
-| 파일 | 설명 |
+| File | Description |
 |------|------|
-| [[./2026-05-14-source-map|2026-05-14-source-map.md]] | RLHF/RLAIF, DPO, RLVR/GRPO, process reward, open-ended reward, 가치/사회 판단 평가, open model/infrastructure 출처 지도 |
-
+| [[./2026-05-14-source-map|2026-05-14-source-map.md]] | Source map for RLHF/RLAIF, DPO, RLVR/GRPO, process rewards, open-ended rewards, social judgment evaluation, and open-model infrastructure. |

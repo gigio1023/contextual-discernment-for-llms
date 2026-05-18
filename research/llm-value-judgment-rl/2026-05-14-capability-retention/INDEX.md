@@ -1,34 +1,33 @@
 ---
 date: 2026-05-14
 type: research-hub
-scope: "strategic insight post-training을 하면서 기존 coding/agentic/instruction 능력을 보존하는 방법"
+scope: "How to preserve coding, agentic, and instruction-following ability while adding strategic insight behavior."
 ---
 
 # 2026-05-14 Capability Retention
 
-2026-05-14 기준. 목적은 `Qwen/Qwen3.6-*`, `google/gemma-4-*` 같은 공개 모델에 abductive sensemaking / strategic insight 능력을 얹을 때, 기존 programming, agentic coding, tool use, instruction following 능력이 훼손되지 않게 하는 방법을 정리하는 것이다.
+As of 2026-05-14, this track studies how to add abductive sensemaking and strategic insight behavior to open models such as `Qwen/Qwen3.6-*` and `google/gemma-4-*` without damaging programming, agentic coding, tool-use, or instruction-following ability.
 
-## 결론 먼저
+## Short Conclusion
 
-[AI 판단] 기존 능력을 잃지 않으려면 “학습하면 좋아지겠지”가 아니라, **frozen base + adapter 격리 + replay/KL + capability retention gate**를 기본 운영 원칙으로 둬야 한다.
+The default operating principle should be frozen base, isolated adapter, replay/KL, and hard capability-retention gates. Training should not proceed on the assumption that a useful new behavior will leave existing behavior intact.
 
-[AI 판단] 처음부터 `Qwen/Qwen3.6-27B`, `Qwen/Qwen3.6-35B-A3B`, `google/gemma-4-31B-it`를 full fine-tuning/RL로 직접 건드리는 것은 좋지 않다. 먼저 작은 모델 또는 unmerged adapter에서 `Brain Insight Eval v0` 개선이 실제로 있는지 확인하고, 매 checkpoint마다 coding/tool/instruction 보존 gate를 통과시켜야 한다.
+The safer path is not to full fine-tune or run RL directly on `Qwen/Qwen3.6-27B`, `Qwen/Qwen3.6-35B-A3B`, or `google/gemma-4-31B-it`. First test smaller models or unmerged adapters, show measurable improvement on `Brain Insight Eval v0`, and require every checkpoint to pass coding, tool-use, and instruction-following gates.
 
-## 디렉터리
+## Directory
 
-| 경로 | 설명 |
+| Path | Description |
 |------|------|
-| [[./10-source-map/INDEX|10-source-map]] | catastrophic forgetting, alignment tax, evaluation benchmark, Qwen/Gemma/TRL/PEFT 관련 출처 지도 |
-| [[./20-agent-notes/INDEX|20-agent-notes]] | GPT-5.5 xhigh 병렬 서브에이전트별 연구 메모 |
-| [[./30-analysis/INDEX|30-analysis]] | 능력 보존 전략과 retention eval gate 설계 |
-| [[./90-synthesis/INDEX|90-synthesis]] | 최종 종합 메모 |
+| [[./10-source-map/INDEX|10-source-map]] | Sources on catastrophic forgetting, alignment tax, evaluation benchmarks, Qwen/Gemma, TRL, and PEFT. |
+| [[./20-agent-notes/INDEX|20-agent-notes]] | Parallel GPT-5.5 xhigh research notes. |
+| [[./30-analysis/INDEX|30-analysis]] | Capability-retention strategy and retention-gate design. |
+| [[./90-synthesis/INDEX|90-synthesis]] | Final synthesis memo. |
 
-## 핵심 산출물
+## Key Outputs
 
-| 파일 | 설명 |
+| File | Description |
 |------|------|
-| [[./90-synthesis/2026-05-14-final-memo|final memo]] | 기존 능력을 보존하면서 insight 능력을 얹는 최종 권장 아키텍처와 학습 순서 |
-| [[./30-analysis/2026-05-14-retention-strategy|retention strategy]] | adapter, replay, KL, model merging, RL 제한 조건을 묶은 실행 전략 |
-| [[./30-analysis/2026-05-14-evaluation-gates|evaluation gates]] | coding, agentic coding, tool use, instruction following 보존 평가 묶음 |
-| [[./10-source-map/2026-05-14-source-map|source map]] | 이번 조사에서 직접 확인한 주요 출처 |
-
+| [[./90-synthesis/2026-05-14-final-memo|final memo]] | Recommended architecture and training order for adding insight behavior without losing existing abilities. |
+| [[./30-analysis/2026-05-14-retention-strategy|retention strategy]] | Execution strategy covering adapters, replay, KL, model merging, and RL limits. |
+| [[./30-analysis/2026-05-14-evaluation-gates|evaluation gates]] | Evaluation bundles for preserving coding, agentic coding, tool use, and instruction following. |
+| [[./10-source-map/2026-05-14-source-map|source map]] | Key sources checked during this review. |

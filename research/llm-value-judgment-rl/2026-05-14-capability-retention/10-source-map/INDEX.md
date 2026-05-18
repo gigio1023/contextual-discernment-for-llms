@@ -5,13 +5,12 @@ type: index
 
 # 10-source-map/
 
-능력 보존 관련 출처 지도.
+Source map for capability retention.
 
-**상위**: [[../INDEX]]
+**Parent**: [[../INDEX]]
 
-## 파일
+## Files
 
-| 파일 | 설명 |
+| File | Description |
 |------|------|
-| [[./2026-05-14-source-map|2026-05-14-source-map.md]] | catastrophic forgetting, alignment tax, retention eval, Qwen/Gemma/TRL/PEFT 출처 정리 |
-
+| [[./2026-05-14-source-map|2026-05-14-source-map.md]] | Sources on catastrophic forgetting, alignment tax, retention evaluation, Qwen/Gemma, TRL, and PEFT. |

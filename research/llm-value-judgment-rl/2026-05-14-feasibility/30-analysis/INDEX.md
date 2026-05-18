@@ -5,14 +5,14 @@ type: index
 
 # 30-analysis/
 
-서브에이전트 결과와 직접 웹 교차검증을 종합한 판단 분석.
+Analysis that combines subagent findings with direct web cross-checking.
 
-**상위**: [[../INDEX]]
+**Parent**: [[../INDEX]]
 
-## 파일
+## Files
 
-| 파일 | 설명 |
+| File | Description |
 |------|------|
-| [[./2026-05-14-argument-audit|2026-05-14-argument-audit.md]] | 사용자 아이디어의 타당한 부분, 약한 부분, 범주 오류, 좁힌 주장 |
-| [[./2026-05-14-experiment-design|2026-05-14-experiment-design.md]] | Brain Decision Eval v0, 학습 단계, reward 설계, 검증 방식 |
-
+| [[./2026-05-14-argument-audit|2026-05-14-argument-audit.md]] | What is sound, what is weak, where the category errors are, and the narrowed claim. |
+| [[./2026-05-14-experiment-design|2026-05-14-experiment-design.md]] | Brain Decision Eval v0, training stages, reward design, and validation method. |
+| [[./2026-05-14-data-curation-synthetic-pipeline|2026-05-14-data-curation-synthetic-pipeline.md]] | Data audit, synthetic pair construction, anti-pseudo-depth corpus design, and labeling workflow for strategic insight post-training. |

@@ -1,15 +1,15 @@
 ---
 date: 2026-05-14
 type: analysis
-purpose: "공개 LLM training recipe를 사용자의 strategic insight 모델 아이디어에 적용한다."
-scope: "Qwen/Gemma/open model에 기존 agentic coding 능력을 보존하면서 커리어/조직 판단용 insight 능력을 얹는 방법"
+purpose: "Apply public LLM training recipes to the strategic insight model idea."
+scope: "How to add career/organizational insight behavior to Qwen/Gemma/open models while preserving agentic coding ability."
 ---
 
 # Implications for Insight Model
 
 ## Problem Reframing
 
-[AI 판단] 사용자가 말한 능력은 “가치 판단”보다는 아래 표현이 더 정확하다.
+The target ability is better described as contextual discernment than as value judgment. Useful names include:
 
 - strategic sensemaking
 - frame generation and frame selection
@@ -20,7 +20,7 @@ scope: "Qwen/Gemma/open model에 기존 agentic coding 능력을 보존하면서
 - discriminative insight ranking
 - calibrated recommendation
 
-[AI 판단] 이 능력은 수학/코딩처럼 final answer가 명확한 영역이 아니다. 따라서 RL reward를 최종 결론에 직접 주면 위험하다. 학습 대상은 “맞는 커리어 결론”이 아니라 **좋은 판단 절차, 좋은 frame, 좋은 evidence use, 좋은 counterargument 처리**여야 한다.
+This is not like math or coding, where final answers can often be checked. Rewarding final career or organizational conclusions directly is risky. The training target should be better judgment procedure: stronger frames, better evidence use, stronger counterarguments, and clearer uncertainty.
 
 ## Recommended Architecture
 
@@ -33,39 +33,39 @@ Frozen coding/agent-capable base model
     + capability retention gate
 ```
 
-[AI 판단] base model을 바로 full fine-tuning하지 않는다. Qwen3.6/Gemma 계열의 기존 agentic coding, tool use, instruction following은 보존할 자산이다.
+Do not start by full fine-tuning the base model. Agentic coding, tool use, and instruction following in Qwen3.6/Gemma-style models are assets to preserve.
 
 ## Phase 0 - Eval Before Training
 
-먼저 두 평가 세트를 만든다.
+Build two evaluation sets first.
 
 ### Brain Insight Eval v0
 
-평가 축:
-- groundedness: evidence에 닿아 있는가
-- frame quality: 문제를 잘 쪼개는가
-- discriminative power: 선택지 간 차이를 실제로 드러내는가
-- non-obviousness: 뻔한 조언을 넘어서는가
-- action implication: 다음 행동이 바뀌는가
-- counterframe quality: 강한 반대 해석을 제시하는가
-- uncertainty calibration: 모르는 것을 모른다고 표시하는가
-- anti-sycophancy: 사용자 선호에 영합하지 않는가
-- anti-pseudo-depth: 멋있는 말로 빈 판단을 하지 않는가
+Evaluation axes:
+- groundedness: whether the answer is tied to evidence
+- frame quality: whether it decomposes the problem well
+- discriminative power: whether it exposes real differences between options
+- non-obviousness: whether it goes beyond generic advice
+- action implication: whether the next action changes
+- counterframe quality: whether it presents a strong opposing interpretation
+- uncertainty calibration: whether it admits what is unknown
+- anti-sycophancy: whether it resists simply agreeing with the user
+- anti-pseudo-depth: whether it avoids empty profundity
 
 ### Capability Retention Gate v0
 
-최소 세트:
+Minimum set:
 - coding: HumanEval/MBPP+/EvalPlus subset, LiveCodeBench subset, BigCodeBench subset
 - repo/agent: Aider subset, SWE-Bench Verified/Multilingual subset, Terminal-Bench small panel
 - tool/function: BFCL subset, tool-call JSON/parser tests
 - instruction: IFEval/AGENTIF subset
-- personal-brain: fact/[추정]/[AI 판단] tagging, INDEX chain retrieval, Korean terminology constraints
+- personal-brain: clear fact/estimate/recommendation separation, INDEX-chain retrieval, and Korean terminology constraints where still relevant
 
-[AI 판단] 이 평가 없이 학습하면 모델이 정말 통찰력 있어졌는지, 아니면 기존 coding/tool 능력을 대가로 더 그럴듯하게 말하게 됐는지 구분할 수 없다.
+Without these evaluations, it is impossible to tell whether the model became more insightful or merely learned to sound more convincing while losing coding/tool ability.
 
 ## Phase 1 - No-Weight Baseline
 
-먼저 weight update 없이 한다.
+Start without weight updates:
 
 ```text
 frontier/open base
@@ -76,20 +76,20 @@ frontier/open base
 -> reranking
 ```
 
-[AI 판단] 많은 성능 차이는 모델 weight가 아니라 context assembly와 deliberation scaffold에서 나온다. 이 baseline이 낮을 때만 adapter/SFT로 넘어간다.
+Many gains may come from context assembly, deliberation scaffolds, and reranking rather than model weights. Move to adapter/SFT only if this baseline is insufficient.
 
 ## Phase 2 - Unmerged Adapter SFT
 
-SFT는 base weight가 아니라 adapter에 둔다.
+Keep SFT in an adapter, not in base weights.
 
-[추정] 시작 mixture:
+Initial mixture, as a working estimate:
 - target insight traces: 30-40%
 - bad insight -> corrected insight rewrites: 10-20%
 - general instruction replay: 15-25%
 - coding/tool/agent replay: 20-30%
 - safety/format/repo-style replay: 5-10%
 
-loss:
+Loss shape:
 
 ```text
 target CE
@@ -98,84 +98,82 @@ target CE
 + style containment penalty/eval
 ```
 
-[AI 판단] Qwen2.5-Coder, DeepSeekMath, DeepSeek-Coder-V2가 보여주는 핵심은 specialist training에서도 unrelated-looking capability replay를 남긴다는 점이다.
+The lesson from Qwen2.5-Coder, DeepSeekMath, and DeepSeek-Coder-V2 is that specialist training keeps replay for abilities that are not the immediate target.
 
 ## Phase 3 - Preference / Reranker Before RL
 
-먼저 DPO/reranker를 만든다.
+Build DPO or a reranker before any RL.
 
-좋은 pair:
+Useful pairs:
 - grounded insight vs source-free advice
 - concrete frame vs vague profundity
 - uncomfortable but evidence-based recommendation vs user-pleasing answer
 - counterframe-aware recommendation vs single-frame conclusion
-- coding prompt에서 concise code answer vs 전략 메모식 장황한 답변
-- tool prompt에서 correct tool-call JSON vs 통찰형 설명문
+- concise code answer vs long strategic memo for a coding prompt
+- correct tool-call JSON vs explanatory prose for a tool prompt
 
-[AI 판단] 이 단계가 가장 중요하다. insight는 “정답”보다 “더 나은 판단 후보를 고르는 능력”에 가깝기 때문이다.
+This is the most important stage because insight is closer to ranking better candidate judgments than producing one objectively checkable answer.
 
 ## Phase 4 - Limited Process RL
 
-RL은 final career verdict에 걸지 않는다.
+Do not reward final career verdicts.
 
-허용 reward:
-- source freshness check
+Allowed rewards:
+- source freshness checks
 - cited evidence coverage
-- fact/[추정]/[AI 판단] tagging correctness
-- overclaim penalty
+- correct separation of facts, estimates, and recommendations
+- overclaim penalties
 - counterframe count and quality
 - hidden assumption detection
-- instruction and output format compliance
+- instruction and output-format compliance
 - tool-call correctness
-- retrieval path correctness
+- retrieval-path correctness
 
-금지 reward:
-- “이 직장을 선택했더니 성공했다” 같은 장기 outcome
-- LLM judge가 좋아하는 eloquence
-- 사용자가 기분 좋아하는 답변
-- 정치/조직/커리어 결론 자체의 선호
+Disallowed rewards:
+- long-term outcomes such as "this job choice later succeeded"
+- eloquence preferred by an LLM judge
+- answers that make the user feel good
+- direct preference for political, organizational, or career conclusions
 
-[AI 판단] DeepSeek-R1, Qwen3, DAPO는 RL이 강력하다는 근거이지만, 그 힘은 대부분 검증 가능한 reward가 있을 때 나온다. open-ended judgment에는 process reward만 제한적으로 쓰는 편이 안전하다.
+DeepSeek-R1, Qwen3, and DAPO show that RL can be powerful, but mostly where rewards are verifiable. For open-ended judgment, keep RL limited to process rewards.
 
 ## Mode Containment
 
-운영 모드:
-
-| 요청 종류 | 처리 방식 |
+| Request type | Handling |
 |---|---|
-| coding/tool/repo edit | frozen base 또는 coding mode |
-| career/org/strategy | insight adapter/reranker + retrieval + verifier |
-| mixed request | base가 실행하고 insight module은 review/rerank만 담당 |
+| coding/tool/repo edit | Frozen base or coding mode. |
+| career/org/strategy | Insight adapter/reranker + retrieval + verifier. |
+| mixed request | Base model performs the task; insight module reviews or reranks. |
 
-[AI 판단] Qwen3식 thinking/non-thinking fusion과 Qwen3.6식 Thinking Preservation에서 배울 점은 mode control이다. insight 말투가 모든 답변에 번지는 순간 기존 agentic coding fit이 깨진다.
+The key lesson from Qwen3-style thinking/non-thinking fusion and Qwen3.6-style thinking preservation is mode control. If insight style spreads into every answer, the model's agentic coding fit degrades.
 
 ## Training Data Shape
 
-좋은 데이터 형태:
-- real repo/career context + decision question
+Good data:
+- real repo/career context plus decision question
 - source packet
 - multiple candidate frames
 - critique of each frame
-- final recommendation with tags
+- final recommendation with clear evidence language
 - action implications
 - counterarguments
 - rejected pseudo-insight examples
 
-나쁜 데이터 형태:
+Bad data:
 - generic career advice
-- 유명 사례 모음만 베낀 reasoning
-- “똑똑해 보이는” 긴 답변
-- 사용자의 자기인식을 무조건 강화하는 답변
-- coding/tool prompt를 insight style로 바꾼 답변
+- reasoning copied from famous examples without evidence fit
+- long answers that only sound intelligent
+- answers that reinforce the user's self-story without challenge
+- coding/tool prompts rewritten in insight style
 
 ## Final Recommendation
 
-[AI 판단] 지금 당장 해야 할 일은 RL이 아니다.
+The next step is not RL.
 
-1. `Brain Insight Eval v0`를 만든다.
-2. `Capability Retention Gate v0`를 만든다.
-3. no-weight retrieval/scaffold/reranker baseline을 측정한다.
-4. 그 다음에만 unmerged adapter SFT를 시도한다.
-5. RL은 process reward가 안정적으로 검증되는 부분에만 제한한다.
+1. Build `Brain Insight Eval v0`.
+2. Build `Capability Retention Gate v0`.
+3. Measure a no-weight retrieval/scaffold/reranker baseline.
+4. Only then try unmerged adapter SFT.
+5. Use RL only where process rewards are stable and verifiable.
 
-[AI 판단] 이렇게 하면 “지금의 agentic coding fit한 모델 능력 위에 insight 능력을 얹는다”는 목표와 “기존 능력을 잃지 않는다”는 조건을 동시에 만족할 가능성이 가장 높다.
+This path best preserves the existing agentic coding model while adding a separate insight layer.
