@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-05-18",
+  "updated_at": "2026-05-22",
   "state_doc": "docs/research/persistent-goal-state-v0.md",
   "mode": "ralph-lite-research",
   "active_goal": "Advance Contextual Discernment for LLMs by shifting the project center from static APD-style prompt studies to context-dependent judgment under underspecification in long-horizon agentic workflows.",
@@ -10,9 +10,18 @@
     "docs/research/agentic-contextual-judgment-agenda-v0.md",
     "docs/evals/agentic-contextual-judgment-benchmark-v0.md",
     "docs/research/research-goal-prompt-v0.md",
+    "docs/research/2026-05-22-hf-papers-agenda-review-v0.md",
     "docs/training/ml-intern-harness-adaptation-v0.md",
     "docs/research/hypothesis-registry-v0.md"
   ],
+  "latest_literature_review": {
+    "date": "2026-05-22",
+    "artifact": "docs/research/2026-05-22-hf-papers-agenda-review-v0.md",
+    "method": "HF CLI paper search, HF model info checks, targeted web checks, and parallel subagent reviews",
+    "summary": "Recent 2025-2026 long-horizon agent benchmarks, verifier/test-time-compute papers, RLVR work, trajectory distillation work, and runtime/model checks support the current episode-benchmark-first agenda. The main update is to make the 10-episode seed more explicit about controllable underspecification, state interference, source/tool capture, process/outcome split, judge-risk notes, and verifier audit fields.",
+    "decision": "Keep Agentic Contextual Judgment Benchmark Design v0 as the active batch. Do not start RL, adapters, rerankers, broad model selection, private traces, or static dataset expansion before the episode seed and no-weight episode smoke exist.",
+    "runtime_decision": "Use T4 only for plumbing and tiny smoke runs, with Qwen/Qwen3-4B-Instruct-2507 as the default smoke model candidate. Use provider-backed inference or A100-class hardware for paper-grade long-context A2-k/A3 evidence."
+  },
   "active_batch": {
     "name": "Agentic Contextual Judgment Benchmark Design v0",
     "kind": "design_gate_before_next_empirical_run",

@@ -6,6 +6,7 @@ Start here:
 
 - `research-goal-prompt-v0.md`
 - `agentic-contextual-judgment-agenda-v0.md`
+- `2026-05-22-hf-papers-agenda-review-v0.md`
 - `persistent-goal-state-v0.md`
 - `current-research-state-v0.json`
 - `research-process-review-v0.md`

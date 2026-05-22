@@ -13,6 +13,7 @@ Read:
 - `docs/research/agentic-contextual-judgment-agenda-v0.md`
 - `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
 - `docs/research/research-goal-prompt-v0.md`
+- `docs/research/2026-05-22-hf-papers-agenda-review-v0.md`
 - `docs/research/research-process-review-v0.md`
 - `docs/training/ml-intern-harness-adaptation-v0.md`
 - `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
@@ -26,6 +27,7 @@ Read:
 - `docs/research/agentic-contextual-judgment-agenda-v0.md`
 - `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
 - `docs/research/research-goal-prompt-v0.md`
+- `docs/research/2026-05-22-hf-papers-agenda-review-v0.md`
 - `docs/research/hypothesis-registry-v0.md`
 - `docs/research/current-research-state-v0.json`
 
