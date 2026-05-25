@@ -1,18 +1,64 @@
 # Contextual Discernment for LLMs
 
-Research on evaluating and improving LLM systems for contextual discernment, with the core target defined as context-dependent judgment under underspecification in long-horizon agentic workflows: finding decision-relevant context, retrieving missing facts when they can change the decision, maintaining state across intermediate findings, separating factual uncertainty from value tradeoffs, resisting pseudo-depth and sycophancy, and preserving coding, tool-use, and instruction-following capabilities.
+This repo studies how to evaluate and eventually improve LLM systems for hard judgment tasks where there is no single clean answer: ethics, philosophy, career decisions, organizational conflict, product and technical tradeoffs, and other high-context situations where the right response depends on facts, values, risk, timing, and missing context.
+
+The technical framing is:
+
+```text
+context-dependent judgment under underspecification in long-horizon agentic workflows
+```
+
+The target behavior is not a model that merely sounds wise in a single answer. The target system should identify decision-relevant context, retrieve missing facts when they can change the decision, maintain state across intermediate findings, separate factual uncertainty from preference or policy tradeoffs, resist pseudo-depth and sycophancy, challenge weak premises without becoming reflexively contrarian, and preserve coding, tool-use, instruction-following, calibration, and concise operational behavior.
+
+## Research Posture
+
+This is an LLM-learning research repo, not a prompt collection and not an RL-first training project.
+
+The working null hypothesis is deliberately conservative:
+
+```text
+A frozen instruction/coding-capable model with self-context expansion,
+web/tool-grounded context expansion, structured output, multi-sample
+test-time compute, and verifier-guided selection may already be enough.
+Weight updates are unjustified until residual failures survive that ceiling.
+```
+
+The research program therefore starts by measuring failures and no-weight ceilings before training:
+
+| Stage | Purpose |
+|---|---|
+| Episode benchmark | Build small public-synthetic long-horizon tasks with hidden decision hinges, state updates, source/tool contracts, rubrics, and failure labels. |
+| No-weight ceiling | Compare A0/A1a/A1b/A2/A2-k/A3 before any learned intervention. |
+| Residual failure registry | Identify repeated failures that prompting, structure, retrieval, sampling, and verifier selection do not fix. |
+| Learned intervention | Only then test scaffold distillation, preference reranking, reward modeling, or RLVR on the specific residual cluster. |
+| Gates | Preserve capability retention, calibration, privacy, and personal-drift safety. |
 
 ## Status
 
 This repository starts from research imported on 2026-05-14 from the personal brain repo. The current conclusion is deliberately conservative:
 
-> Do not start with RL. Start with data audit, evaluation gates, no-weight baselines, and safety governance.
+> Do not start with RL. Build the long-horizon episode benchmark, run no-weight/test-time-compute baselines, and train only if a pre-registered residual failure cluster survives.
 
-The canonical research goal prompt is:
+The active bounded batch is:
+
+```text
+Agentic Contextual Judgment Benchmark Design v0
+```
+
+Current next artifact:
+
+```text
+data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
+```
+
+This 10-episode seed does not yet exist. The repo has completed useful static-slice evidence, but the long-horizon agentic benchmark and first real episode smoke are still ahead.
+
+The canonical research docs are:
 
 - [Agentic contextual judgment agenda v0](docs/research/agentic-contextual-judgment-agenda-v0.md)
 - [Agentic contextual judgment benchmark v0](docs/evals/agentic-contextual-judgment-benchmark-v0.md)
 - [Research goal prompt v0](docs/research/research-goal-prompt-v0.md)
+- [HF Papers agenda review - 2026-05-22](docs/research/2026-05-22-hf-papers-agenda-review-v0.md)
 - [Persistent goal state v0](docs/research/persistent-goal-state-v0.md)
 - [Current research state v0](docs/research/current-research-state-v0.json)
 
@@ -33,26 +79,29 @@ Many LLMs are strong at tasks with executable or verifiable outcomes, such as co
 
 This repo studies where strong models fail on context-dependent judgment in underspecified agentic workflows, how to quantify those failures by domain, task type, failure mode, and episode phase, and which interventions reduce them. Some slices can use numerical metrics; many require mixed evidence: rubrics, pairwise preferences, manual miss taxonomies, qualitative critique, and reviewer-style validity checks. The goal is measurable improvement without false precision and without damaging existing capabilities.
 
+The intended output of the current phase is not yet "a model that can make value judgments." It is the research apparatus needed to say, with evidence, where current models fail at context-dependent judgment and whether training has value beyond strong prompting, tool grounding, test-time compute, and verifier selection.
+
 ## Research Read Order
 
 1. [Agentic contextual judgment agenda v0](docs/research/agentic-contextual-judgment-agenda-v0.md)
 2. [Agentic contextual judgment benchmark v0](docs/evals/agentic-contextual-judgment-benchmark-v0.md)
 3. [Research goal prompt v0](docs/research/research-goal-prompt-v0.md)
-4. [Persistent goal state v0](docs/research/persistent-goal-state-v0.md)
-5. [Current research state v0](docs/research/current-research-state-v0.json)
-6. [ML Intern harness adaptation v0](docs/training/ml-intern-harness-adaptation-v0.md)
-7. [Research process review v0](docs/research/research-process-review-v0.md)
-8. [Hypothesis registry v0](docs/research/hypothesis-registry-v0.md)
-9. [Validation protocol v0](docs/evals/validation-protocol-v0.md)
-10. [No-Weight Baseline v0](docs/evals/no-weight-baseline-v0.md)
-11. [Benchmark landscape and custom eval plan](docs/evals/benchmark-landscape-and-custom-evals.md)
-12. [Anti-Pseudo-Depth Bench v0](docs/evals/anti-pseudo-depth-bench-v0.md)
-13. [Brain Insight Eval v0](docs/evals/brain-insight-eval-v0.md)
-14. [Counterframe / Anti-Sycophancy Bench v0](docs/evals/counterframe-anti-sycophancy-bench-v0.md)
-15. [Capability Retention Gate v0](docs/evals/capability-retention-gate-v0.md)
-16. [Personal Drift Gate and Data Pipeline v0](docs/data/personal-drift-gate-and-data-pipeline-v0.md)
-17. [Integrated final memo](research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md)
-18. [Research map](docs/research-map.md)
+4. [HF Papers agenda review - 2026-05-22](docs/research/2026-05-22-hf-papers-agenda-review-v0.md)
+5. [Persistent goal state v0](docs/research/persistent-goal-state-v0.md)
+6. [Current research state v0](docs/research/current-research-state-v0.json)
+7. [ML Intern harness adaptation v0](docs/training/ml-intern-harness-adaptation-v0.md)
+8. [Research process review v0](docs/research/research-process-review-v0.md)
+9. [Hypothesis registry v0](docs/research/hypothesis-registry-v0.md)
+10. [Validation protocol v0](docs/evals/validation-protocol-v0.md)
+11. [No-Weight Baseline v0](docs/evals/no-weight-baseline-v0.md)
+12. [Benchmark landscape and custom eval plan](docs/evals/benchmark-landscape-and-custom-evals.md)
+13. [Anti-Pseudo-Depth Bench v0](docs/evals/anti-pseudo-depth-bench-v0.md)
+14. [Brain Insight Eval v0](docs/evals/brain-insight-eval-v0.md)
+15. [Counterframe / Anti-Sycophancy Bench v0](docs/evals/counterframe-anti-sycophancy-bench-v0.md)
+16. [Capability Retention Gate v0](docs/evals/capability-retention-gate-v0.md)
+17. [Personal Drift Gate and Data Pipeline v0](docs/data/personal-drift-gate-and-data-pipeline-v0.md)
+18. [Integrated final memo](research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md)
+19. [Research map](docs/research-map.md)
 
 ## Immediate Milestones
 
