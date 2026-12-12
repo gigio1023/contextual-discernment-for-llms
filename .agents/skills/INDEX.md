@@ -1,16 +1,6 @@
----
-date: 2026-05-14
-purpose: "Agent skills bundled with this repo."
-scope: "Codex and Claude Code reusable workflows"
----
+# Project skills
 
-# skills/
+- [Contextual discernment research](contextual-discernment-research/SKILL.md) covers episode comparisons, failure analysis and the next experiment.
+- [Post-training review](hf-post-training/SKILL.md) covers evidence for a weight update and review of training configurations.
 
-| Skill | Trigger |
-|-------|---------|
-| `contextual-discernment-research/` | Research goal framing, hypothesis generation, validation protocol, ablation design, miss analysis, critique, peer-review simulation, paper-ready notes |
-| `hf-post-training/` | Hugging Face, TRL, PEFT, LoRA/QLoRA, SFT, DPO, GRPO, vLLM, dataset, eval harness, model card checks |
-| `hf-cli/` | Hugging Face Hub auth, repo management, uploads, downloads, Jobs, papers, and metadata |
-| `huggingface-datasets/` | Dataset Viewer inspection, configs, splits, row previews, filtering, parquet links, and statistics |
-| `huggingface-community-evals/` | Local eval workflows with inspect-ai, lighteval, vLLM, Transformers, and accelerate |
-| `huggingface-llm-trainer/` | TRL, Unsloth, SFT, DPO, GRPO, reward modeling, HF Jobs, Trackio, cost estimates, and Hub persistence |
+For Hub metadata, dataset inspection and public benchmarks, see the [tool guide](../../docs/agent-skills.md).

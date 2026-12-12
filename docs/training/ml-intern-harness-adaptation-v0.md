@@ -12,7 +12,7 @@ Hugging Face's ML Intern is an agentic ML engineering project that emphasizes re
 
 For Contextual Discernment for LLMs, this means the default work loop is not "write a training script." It is "turn an idea into evidence." The loop should produce falsifiable hypotheses, reproducible evals, small experiments, interpretable miss analysis, and paper-ready research notes before any weight update. Because the core target is context-dependent judgment under underspecification in long-horizon agentic workflows, evidence can be mixed: quantitative scores where defensible, plus rubrics, pairwise preferences, manual miss taxonomy, and qualitative critique where exact scoring would be false precision.
 
-`hf-post-training` and the official Hugging Face skills are execution tools under this model. They are not the top-level strategy.
+Use [hf-post-training](../../.agents/skills/hf-post-training/SKILL.md) only to assess a proposed weight update or review a training configuration. The [tool guide](../agent-skills.md) covers Hub access and public benchmarks.
 
 Weight updates remain blocked until the eval gates and smoke runners are in place.
 
@@ -26,7 +26,7 @@ When instructions conflict, use this priority:
 2. `docs/research/research-goal-prompt-v0.md`.
 3. This ML Intern research operating model.
 4. Current integrated thesis and eval gate policy.
-5. Task-specific Hugging Face skills and library docs.
+5. Task-specific tools and library documentation.
 6. Convenience, speed, or local implementation preference.
 
 The practical rule is simple: first build the evidence loop, then use HF tools to execute the parts of that loop that need models, datasets, jobs, or training.
@@ -234,7 +234,9 @@ Every dataset or eval batch must be inspected before use. At minimum, check:
 - Obvious leakage from gold labels into judge or generation inputs.
 - Whether rows are public-synthetic, public-derived, or private.
 
-For Hugging Face Hub datasets, use the installed dataset skill or official Dataset Viewer APIs before assuming format. For local JSONL files, use deterministic validation scripts where available.
+For a public Hub dataset, list [configurations and splits](https://huggingface.co/docs/dataset-viewer/splits) before choosing a sample. Use the Dataset Viewer [rows endpoint](https://huggingface.co/docs/dataset-viewer/rows) with the exact dataset, config, split, offset and a length of at most 100. Record the observed row indices. Advance the offset by the count received and stop on an empty or repeated page.
+
+If the response indicates `partial: true`, pages are missing or cells are truncated, describe only what was inspected. Verify the affected fields or totals against a pinned source before drawing split-wide conclusions. Even a complete page can be a biased sample. For local JSONL files, use deterministic validation scripts where available.
 
 ## Model Validation Rule
 

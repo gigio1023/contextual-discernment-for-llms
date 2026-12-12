@@ -155,17 +155,7 @@ Codex agents should read [AGENTS.md](AGENTS.md). Claude Code should read [CLAUDE
 
 Contributors should follow [CONTRIBUTING.md](CONTRIBUTING.md) for commit scope and repository hygiene.
 
-The broader operating model comes first: [agentic contextual judgment agenda v0](docs/research/agentic-contextual-judgment-agenda-v0.md), [research goal prompt v0](docs/research/research-goal-prompt-v0.md), and [ML Intern research operating model](docs/training/ml-intern-harness-adaptation-v0.md). Use them before HF-specific skills to structure hypotheses, literature checks, data audits, smoke runs, ablations, miss analysis, critique, and paper-ready notes.
-
-For research planning, ablation design, miss analysis, and critique, use:
-
-- [.agents/skills/contextual-discernment-research/SKILL.md](.agents/skills/contextual-discernment-research/SKILL.md)
-
-For Hugging Face, TRL, PEFT, DPO, GRPO, LoRA/QLoRA, vLLM, dataset, or evaluation work, use the project policy skill after the operating model:
-
-- [.agents/skills/hf-post-training/SKILL.md](.agents/skills/hf-post-training/SKILL.md)
-
-Then use the official Hugging Face skills installed under `.agents/skills/` for Hub CLI, datasets, community evals, and TRL/Unsloth training workflows. See [Agent skills](docs/agent-skills.md).
+Use the [research process](AGENTS.md#primary-operating-model) for the project as a whole. The [skill and tool guide](docs/agent-skills.md) covers episode comparisons, post-training decisions, public benchmarks and Hub run records.
 
 ## Source of Truth
 

@@ -308,3 +308,17 @@ uv run --no-sync python scripts/evals/score_reranker_candidate_pool.py \
 ```
 
 The prediction rows must contain `id` and `winner` with `winner` set to `answer_1` or `answer_2`.
+
+## Public benchmarks
+
+Use [Lighteval](https://huggingface.co/docs/lighteval/en/index) or [Inspect AI](https://inspect.aisi.org.uk/) for a public benchmark supported by the chosen version. Keep the project's own episode protocol and scoring separate. Follow the [GPU notebook and runtime requirements](../../AGENTS.md#gpu-runtime-access) for model operation tests.
+
+For a small plumbing check, limit Inspect to 10 examples or Lighteval to 20 per task. For a backend comparison, use the same 20 item IDs per task in both runs. Verify the limit and selection options against the installed runner before launch. A capped sample does not measure the full benchmark.
+
+Preserve the command and these fields with each run.
+
+- Runner and task versions, benchmark revision, config, split, requested limit, selected IDs and actual completed count.
+- Model and tokenizer revisions, chat template, few-shot settings, decoding parameters, seed and scoring method.
+- Inference backend and version, precision, device, runtime versions, failures, skipped items and output location.
+
+If the backend changes, record a separate run and compare only shared items. Keep missing outputs visible. Report a runtime blocker when no approved environment is available.

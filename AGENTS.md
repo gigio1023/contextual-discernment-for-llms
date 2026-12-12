@@ -70,15 +70,9 @@ docs/research/current-research-state-v0.json
 
 This is not a general autonomous runtime. It records the active bounded research batch, phase, blocker, next decisive artifact, strict gate command, and completion gate. Use it to resume from evidence rather than repeating broad scans or drifting into new scaffolds.
 
-Current default: the active bounded batch is `Agentic Contextual Judgment Benchmark Design v0`. The next decisive artifacts are:
+Read the active batch, model candidate, next artifact and blockers from the state packet. Check them against the files present. If an artifact is missing, report its exact path and the blocker. Do not expand into unrelated model selection, training or infrastructure.
 
-```text
-docs/evals/agentic-contextual-judgment-benchmark-v0.md
-data/evals/agentic_contextual_judgment_v0/public_synthetic_episode_seed.jsonl
-experiments/agentic_contextual_judgment_v0/<run-id>/episode-results.jsonl
-```
-
-If the episode seed or run artifact is absent, state the blocker and exact next path; do not add model-selection work, training scripts, or adjacent infrastructure unless the benchmark/run exposes the need. If a new episode run artifact exists, run the strict gate named in the state packet and let the gate result drive the next decision.
+When the run artifact exists, verify that `strict_gate_command_template` names an actual project check for this run. Run the check if available and use its output to choose the next step. If it is missing or still describes future work, report the gate as unavailable. A placeholder cannot establish a pass.
 
 ## Direct Execution Bias
 
@@ -163,22 +157,9 @@ For any Hugging Face, TRL, PEFT, Transformers, datasets, SFT, DPO, GRPO, LoRA/QL
 - `docs/research/agentic-contextual-judgment-agenda-v0.md`
 - `docs/training/ml-intern-harness-adaptation-v0.md`
 
-For research planning, ablation design, miss analysis, critique, and paper-ready notes, use the project research skill:
+Use `.agents/skills/contextual-discernment-research/SKILL.md` for episode comparisons, miss analysis and experiment decisions. Use `.agents/skills/hf-post-training/SKILL.md` only to decide whether the evidence warrants a weight update or to review a training configuration.
 
-- `.agents/skills/contextual-discernment-research/SKILL.md`
-
-Then use the project policy skill as the Hugging Face execution guardrail:
-
-- `.agents/skills/hf-post-training/SKILL.md`
-
-Then use the official Hugging Face skills installed under `.agents/skills/` for the specific workflow:
-
-- `hf-cli`
-- `huggingface-datasets`
-- `huggingface-community-evals`
-- `huggingface-llm-trainer`
-
-See `docs/agent-skills.md` for the current skill map and usage order.
+Follow `docs/agent-skills.md` for current tool selection, including public benchmarks, dataset inspection and Hub run records. Its routing takes precedence over older handoff notes.
 
 LLM operation testing must run through `test.ipynb` on an actual GPU runtime. Do not use local Ollama runs as operation-test or model evidence for this project.
 
