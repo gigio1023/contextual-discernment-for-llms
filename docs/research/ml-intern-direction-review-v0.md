@@ -11,8 +11,8 @@ sources:
   - docs/research/no-weight-micro-study-v0.md
   - docs/evals/validation-protocol-v0.md
   - docs/training/model-basis-and-training-targets.md
-  - /Users/naem1023/git/ml-intern/agent/prompts/system_prompt_v3.yaml
-  - /Users/naem1023/git/ml-intern/agent/tools/research_tool.py
+  - ~/git/ml-intern/agent/prompts/system_prompt_v3.yaml
+  - ~/git/ml-intern/agent/tools/research_tool.py
 ---
 
 # ML Intern Direction Review v0

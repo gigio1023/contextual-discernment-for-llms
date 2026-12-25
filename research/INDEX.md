@@ -6,7 +6,7 @@ scope: "LLM value/judgment research and training recipe compendium copied from t
 
 # research/
 
-Research imported from `/Users/naem1023/git/brain` on 2026-05-14.
+Research imported from `~/git/brain` on 2026-05-14.
 
 ## Directories
 

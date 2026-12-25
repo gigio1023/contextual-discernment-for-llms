@@ -8,9 +8,9 @@ sources:
   - docs/research/hypothesis-registry-v0.md
   - docs/evals/benchmark-landscape-and-custom-evals.md
   - docs/training/model-basis-and-training-targets.md
-  - /Users/naem1023/git/archora-skills/skills/validation/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/stats/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/peer-review/SKILL.md
+  - ~/git/archora-skills/skills/validation/SKILL.md
+  - ~/git/archora-skills/skills/stats/SKILL.md
+  - ~/git/archora-skills/skills/peer-review/SKILL.md
 ---
 
 # Validation Protocol v0

@@ -9,13 +9,13 @@ sources:
   - docs/research/research-goal-prompt-v0.md
   - docs/training/ml-intern-harness-adaptation-v0.md
   - docs/research/no-weight-micro-study-v0.md
-  - /Users/naem1023/git/harness/knowledge-vault-ralph-beyond-ralph.md
-  - /Users/naem1023/git/harness/ralph-claude-code/README.md
-  - /Users/naem1023/git/harness/ralph-claude-code/CLAUDE.md
-  - /Users/naem1023/git/harness/oh-my-codex/docs/STATE_MODEL.md
-  - /Users/naem1023/git/harness/oh-my-codex/docs/contracts/autoresearch-command-contract.md
-  - /Users/naem1023/git/harness/oh-my-codex/docs/contracts/ralph-state-contract.md
-  - /Users/naem1023/git/harness/oh-my-claudecode/README.md
+  - ~/git/harness/knowledge-vault-ralph-beyond-ralph.md
+  - ~/git/harness/ralph-claude-code/README.md
+  - ~/git/harness/ralph-claude-code/CLAUDE.md
+  - ~/git/harness/oh-my-codex/docs/STATE_MODEL.md
+  - ~/git/harness/oh-my-codex/docs/contracts/autoresearch-command-contract.md
+  - ~/git/harness/oh-my-codex/docs/contracts/ralph-state-contract.md
+  - ~/git/harness/oh-my-claudecode/README.md
 ---
 
 # Persistent Goal State v0
@@ -82,11 +82,10 @@ Unknown phases should be treated as invalid until this document is updated.
 At the start of a research continuation:
 
 1. Read `docs/research/current-research-state-v0.json`.
-2. Read `docs/session-handoff.md` only for context that the state packet points to or that is needed to interpret the next artifact.
-3. If the `next_decisive_artifact` exists, inspect it and run the strict gate named in the state packet.
-4. If the artifact does not exist, report the missing seed, runner, runtime, or artifact blocker and the exact next artifact path. Do not add model-selection work, training scripts, static dataset expansion, or broad scaffolds unless the episode benchmark exposes the need.
-5. If the gate passes, write or update the study record, critique, and next-branch decision, then update the state packet.
-6. If the gate fails, update only the smallest blocker-specific repair path and keep the batch bounded.
+2. If the `next_decisive_artifact` exists, inspect it and run the strict gate named in the state packet.
+3. If the artifact does not exist, report the missing seed, runner, runtime, or artifact blocker and the exact next artifact path. Do not add model-selection work, training scripts, static dataset expansion, or broad scaffolds unless the episode benchmark exposes the need.
+4. If the gate passes, write or update the study record, critique, and next-branch decision, then update the state packet.
+5. If the gate fails, update only the smallest blocker-specific repair path and keep the batch bounded.
 
 The loop is allowed to be persistent across sessions, but each iteration must still be a bounded research batch.
 

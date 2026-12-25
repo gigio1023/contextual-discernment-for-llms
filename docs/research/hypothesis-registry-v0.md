@@ -9,10 +9,10 @@ sources:
   - docs/evals/benchmark-landscape-and-custom-evals.md
   - docs/training/model-basis-and-training-targets.md
   - docs/data/dataset-format-and-samples.md
-  - /Users/naem1023/git/archora-skills/skills/hypothesis/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/validation/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/counterargument/SKILL.md
-  - /Users/naem1023/git/archora-skills/skills/peer-review/SKILL.md
+  - ~/git/archora-skills/skills/hypothesis/SKILL.md
+  - ~/git/archora-skills/skills/validation/SKILL.md
+  - ~/git/archora-skills/skills/counterargument/SKILL.md
+  - ~/git/archora-skills/skills/peer-review/SKILL.md
 ---
 
 # Hypothesis Registry v0

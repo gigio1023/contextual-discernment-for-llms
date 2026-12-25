@@ -9,7 +9,6 @@ scope: "Docs for setup, handoff, research navigation, and Hugging Face onboardin
 | File | Description |
 |------|-------------|
 | `project-brief.md` | Durable project framing around context-sensitive value judgment |
-| `session-handoff.md` | How a fresh agent session should continue |
 | `research-map.md` | Where to read imported research by question |
 | `huggingface-quickstart.md` | Hugging Face auth and environment setup |
 | `agent-skills.md` | Project-level agent skill stack, usage order, and task-to-skill map |

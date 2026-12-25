@@ -1,12 +1,12 @@
 {
   "schema_version": "decontamination_report_v0",
   "train_files": [
-    "/Users/naem1023/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_sft_sample.jsonl",
-    "/Users/naem1023/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_preference_sample.jsonl",
-    "/Users/naem1023/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_preference_seed_batch_0001.jsonl"
+    "~/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_sft_sample.jsonl",
+    "~/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_preference_sample.jsonl",
+    "~/git/contextual-discernment-for-llms/data/processed/public_synthetic/contextual_discernment_preference_seed_batch_0001.jsonl"
   ],
   "eval_files": [
-    "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+    "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
   ],
   "train_segments": 95,
   "eval_segments": 99,

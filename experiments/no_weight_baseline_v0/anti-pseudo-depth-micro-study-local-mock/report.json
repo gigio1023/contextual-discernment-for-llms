@@ -5,7 +5,7 @@
       "eval_segments": 99,
       "match_count": 0,
       "name": "public_synthetic_lexical_decontamination",
-      "report_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/lexical_decontamination.json",
+      "report_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/lexical_decontamination.json",
       "required": true,
       "schema_version": "decontamination_report_v0",
       "status": "pass",
@@ -14,7 +14,7 @@
     },
     {
       "name": "public_synthetic_semantic_overlap",
-      "report_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/semantic_overlap.json",
+      "report_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/data_gates/semantic_overlap.json",
       "required": false,
       "status": "missing",
       "type": "semantic_overlap"
@@ -31,7 +31,7 @@
       },
       "items": 20,
       "name": "anti_pseudo_depth_seed_quality",
-      "report_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/seed_quality.json",
+      "report_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/seed_quality.json",
       "required": true,
       "status": "pass",
       "type": "pairwise_seed_quality"
@@ -56,7 +56,7 @@
       "items": 20,
       "manual_review_code_count": 9,
       "name": "anti_pseudo_depth_failure_taxonomy",
-      "report_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/failure_taxonomy.json",
+      "report_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/eval_gates/failure_taxonomy.json",
       "required": true,
       "status": "pass",
       "type": "failure_taxonomy"
@@ -83,7 +83,7 @@
         "technical_planning": 1,
         "vendor_selection": 1
       },
-      "eval_file": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+      "eval_file": "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
       "failure_types": {
         "abstract_reframing": 3,
         "generic_balance": 3,
@@ -102,7 +102,7 @@
           "arms_seen": {
             "a0": 20
           },
-          "converted_predictions": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
+          "converted_predictions": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
           "extra_predictions": [],
           "generated_win_rate": 0.6,
           "missing_predictions": [],
@@ -119,7 +119,7 @@
           "arms_seen": {
             "a2": 20
           },
-          "converted_predictions": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
+          "converted_predictions": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
           "extra_predictions": [],
           "generated_win_rate": 0.6,
           "missing_predictions": [],
@@ -196,11 +196,11 @@
         },
         "extra_predictions": [],
         "missing_predictions": [],
-        "prediction_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
+        "prediction_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
         "scored_items": 20,
         "status": "complete"
       },
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
+      "path": "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl"
     }
   ],
   "manifest_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/manifest.json",
@@ -233,7 +233,7 @@
   "prompt_contract": {
     "blockers": [],
     "files": 3,
-    "report_file": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/prompt_contract.json",
+    "report_file": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/prompt_contract.json",
     "required": true,
     "status": "pass"
   },

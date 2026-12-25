@@ -29,7 +29,7 @@
   },
   "miss_review_rows": 24,
   "record_file": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-local-mock/study-record.md",
-  "record_sha256": "c6b9c164f25c4851a560a9882bae236243923d65fe18d6bade0bb5a5045c512d",
+  "record_sha256": "073f1342b94738cf29e7f2de130e3eaaabce717a20bf3268bb99206c18f33b60",
   "schema_version": "micro_study_record_readiness_v0",
   "status": "not_ready"
 }

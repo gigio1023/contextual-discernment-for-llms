@@ -13,16 +13,15 @@ Write durable repo documentation in natural English. Notes imported from earlier
 Before doing substantive work, read in this order:
 
 1. `README.md`
-2. `docs/session-handoff.md`
-3. `docs/research/agentic-contextual-judgment-agenda-v0.md`
-4. `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
-5. `docs/research/research-goal-prompt-v0.md`
-6. `docs/research/persistent-goal-state-v0.md`
-7. `docs/research/current-research-state-v0.json`
-8. `docs/training/ml-intern-harness-adaptation-v0.md`
-9. `docs/research/research-process-review-v0.md`
-10. `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
-11. Relevant research INDEX files under `research/`
+2. `docs/research/agentic-contextual-judgment-agenda-v0.md`
+3. `docs/evals/agentic-contextual-judgment-benchmark-v0.md`
+4. `docs/research/research-goal-prompt-v0.md`
+5. `docs/research/persistent-goal-state-v0.md`
+6. `docs/research/current-research-state-v0.json`
+7. `docs/training/ml-intern-harness-adaptation-v0.md`
+8. `docs/research/research-process-review-v0.md`
+9. `research/llm-value-judgment-rl/2026-05-14-integrated-synthesis/2026-05-14-integrated-final-memo.md`
+10. Relevant research INDEX files under `research/`
 
 Do not broad-grep the whole repo first. Use INDEX files and `docs/research-map.md`.
 

@@ -5,7 +5,7 @@ Run id: anti-pseudo-depth-micro-study-local-mock
 Hypothesis: H1
 Model: mock-smoke
 Provider: unknown
-Eval file: /Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl
+Eval file: ~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl
 Item count: 20
 Arms: A0, A2, A3
 Promotion rule: This micro-study can justify a larger no-weight eval run, but cannot justify adapter or reranker training by itself.

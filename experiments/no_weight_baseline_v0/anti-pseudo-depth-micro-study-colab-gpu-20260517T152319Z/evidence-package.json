@@ -1,9 +1,9 @@
 {
   "artifact_hashes": {
     "command_log": {
-      "bytes": 16885,
+      "bytes": 16801,
       "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/run-command-log.jsonl",
-      "sha256": "dcdd8354789088d6ac1c33e7a3b31d3e8890873b86c42d74f8b350531c537245"
+      "sha256": "c3b92312329f179a9b95167dbd53eb55a0933fdf578ee66e2afd592dff2c28cc"
     },
     "config": {
       "bytes": 3471,
@@ -32,87 +32,87 @@
     },
     "manifest_eval:anti_pseudo_depth_v0:artifacts:a0_generation_batch": {
       "bytes": 10884,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_generation_batch.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_generation_batch.jsonl",
       "sha256": "f92579675b241ddaaa8bf0018300f40728728a2074cf75ef30364de4f7c4d754"
     },
     "manifest_eval:anti_pseudo_depth_v0:artifacts:a2_generation_batch": {
       "bytes": 13724,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_generation_batch.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_generation_batch.jsonl",
       "sha256": "5ca614b48d278fac205b89c1809d96f0ad86139e5fb2fd7d516ef8dbd94f5a56"
     },
     "manifest_eval:anti_pseudo_depth_v0:artifacts:a3_judge_batch": {
       "bytes": 29706,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_batch.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_batch.jsonl",
       "sha256": "a218b0088c50b796fe47d0579230079815daeed9a7e0ffed6a642a5983db3b35"
     },
     "manifest_eval:anti_pseudo_depth_v0:artifacts:a3_judge_key": {
       "bytes": 2780,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_key.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_key.jsonl",
       "sha256": "c4dfc898f5f3aed274980fe32fc7e4a66bcac1f71600bc2652233baec26d2bb8"
     },
     "manifest_eval:anti_pseudo_depth_v0:eval_file": {
       "bytes": 28465,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
       "sha256": "4f1cbf63cf4369db345b2470e6e14b71d0cf4d9ccd3366a9ef81a1387dfc13d0"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a0_generations": {
       "bytes": 3675,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_generations.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_generations.jsonl",
       "sha256": "7d05d5f94888867fe5c5fcedde279a95e365f19b2d0f0b19e04147194004e0ce"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a0_vs_reference_converted": {
       "bytes": 1000,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_converted.jsonl",
       "sha256": "722f6643fada1a90b75e9c90e440a7de9a9ec0767c317a5410236665bf41b9b3"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a0_vs_reference_judge_batch": {
       "bytes": 26818,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_judge_batch.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_judge_batch.jsonl",
       "sha256": "c27307d24e0886e0b9100c80bf357d0c1cac39034ebc253e161ebcac4bddc318"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a0_vs_reference_judge_predictions": {
       "bytes": 9083,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_judge_predictions.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_judge_predictions.jsonl",
       "sha256": "f0fb1b7342c56421ff0749fa572b974e3e847f02a0e287023c2365c598354d42"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a0_vs_reference_key": {
       "bytes": 2400,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_key.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a0_vs_reference_key.jsonl",
       "sha256": "c703d813e49078b5025f13b8bbf56e01badb9afad09c98c425b63e5e67e9028c"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a2_generations": {
       "bytes": 25913,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_generations.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_generations.jsonl",
       "sha256": "b20164180b58a95b07f2f507853f819876af22b739c79af9bde847b3389edd75"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a2_vs_reference_converted": {
       "bytes": 1000,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_converted.jsonl",
       "sha256": "6aee184f6fd482032dd967e7f6e3c90b9571b81bf2ff44cd14ca095be65f2d55"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a2_vs_reference_judge_batch": {
       "bytes": 49056,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_judge_batch.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_judge_batch.jsonl",
       "sha256": "dc7957ba5d1b8582873b4b203ac2c2cf1a9fdbd65a7e584cfcf7caddb5770d86"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a2_vs_reference_judge_predictions": {
       "bytes": 10489,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_judge_predictions.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_judge_predictions.jsonl",
       "sha256": "f155de366b1d9e26ddeb485caf0e379f897f01c4da3285d97aacab63d128f4fa"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a2_vs_reference_key": {
       "bytes": 2400,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_key.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a2_vs_reference_key.jsonl",
       "sha256": "d2cafd54fb7b4fdd220b22ed2e885e7cf0fbb005ad17b48c42d2f033c6afbe6c"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a3_candidate_predictions": {
       "bytes": 820,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_candidate_predictions.jsonl",
       "sha256": "34814bd2618e29f62a2130e4c39364d97c8f6741c5ef007e3ef37e5546f3fb4b"
     },
     "manifest_eval:anti_pseudo_depth_v0:expected_outputs:a3_judge_predictions": {
       "bytes": 9992,
-      "path": "/Users/naem1023/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_predictions.jsonl",
+      "path": "~/git/contextual-discernment-for-llms/experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/anti_pseudo_depth_v0/a3_judge_predictions.jsonl",
       "sha256": "592162c6759dc6818147687da71d0a5f8968e88bce9341add47af4fadba80ee3"
     },
     "miss_analysis": {
@@ -175,7 +175,7 @@
   "command_log_summary": {
     "path": "experiments/no_weight_baseline_v0/anti-pseudo-depth-micro-study-colab-gpu-20260517T152319Z/run-command-log.jsonl",
     "rows": 25,
-    "sha256": "dcdd8354789088d6ac1c33e7a3b31d3e8890873b86c42d74f8b350531c537245"
+    "sha256": "c3b92312329f179a9b95167dbd53eb55a0933fdf578ee66e2afd592dff2c28cc"
   },
   "comparison_summary": {
     "arms": {

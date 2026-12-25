@@ -5,7 +5,7 @@
   ],
   "blockers": [],
   "domain_count": 17,
-  "eval_file": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+  "eval_file": "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
   "failure_type_count": 10,
   "gold_positions": {
     "candidate_a": 10,

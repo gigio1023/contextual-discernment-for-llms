@@ -1,7 +1,7 @@
 {
   "allowed_failure_type_count": 10,
   "blockers": [],
-  "eval_file": "/Users/naem1023/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
+  "eval_file": "~/git/contextual-discernment-for-llms/data/evals/anti_pseudo_depth_v0/public_synthetic_seed.jsonl",
   "eval_name": "anti_pseudo_depth_v0",
   "failure_type_counts": {
     "abstract_reframing": 3,
@@ -20,5 +20,5 @@
   "schema_version": "eval_failure_taxonomy_report_v0",
   "status": "pass",
   "task_family": "anti_pseudo_depth",
-  "taxonomy_file": "/Users/naem1023/git/contextual-discernment-for-llms/configs/eval_taxonomies/anti_pseudo_depth_v0.json"
+  "taxonomy_file": "~/git/contextual-discernment-for-llms/configs/eval_taxonomies/anti_pseudo_depth_v0.json"
 }
